@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import letrero from "../assets/letrero.jpg";
+import { negocio, textosPedido } from "../content";
+---
+
+<section id="ven" aria-labelledby="titulo-ven" class="sobre-claro bg-crema text-tinta">
+  <div class="greca text-amarillo rotate-180" aria-hidden="true"></div>
+  <div class="contenedor py-14 md:py-20">
+    <h2 id="titulo-ven" class="font-capitulo! text-h2 text-rojo leading-tight">Ven por el tuyo</h2>
+    <div class="mt-6 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <Image
+        src={letrero}
+        alt="Fachada de Akari con su letrero iluminado: Akari, tu shawarma favorito"
+        widths={[390, 640, 960]}
+        sizes="(min-width: 1024px) 760px, 100vw"
+        class="h-auto w-full rounded-t-[3rem] rounded-b-2xl"
+      />
+      <div>
+        <dl class="space-y-4">
+          <div>
+            <dt class="font-titular text-2xl">Horario</dt>
+            <dd>De {negocio.horario}</dd>
+          </div>
+          <div>
+            <dt class="font-titular text-2xl">Dirección</dt>
+            <dd>{negocio.direccion}, {negocio.ciudad}</dd>
+          </div>
+          <div>
+            <dt class="font-titular text-2xl">Delivery o recojo en tienda</dt>
+            <dd>{textosPedido.delivery}</dd>
+          </div>
+        </dl>
+        <a href={negocio.mapa} target="_blank" rel="noopener" class="boton bg-rojo text-crema mt-6">
+          Abrir el mapa
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

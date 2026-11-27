@@ -1,0 +1,36 @@
+---
+import logo from "../assets/logo.svg";
+import { enlaces, negocio } from "../content";
+import BotonPedido from "./pedido/BotonPedido.tsx";
+---
+
+<div class="cabecera">
+<header class="contenedor flex h-full items-center justify-between gap-4">
+  <a href="#inicio" class="shrink-0 rounded-full">
+    <img
+      src={logo.src}
+      alt={`${negocio.nombre}, inicio`}
+      width="72"
+      height="72"
+      class="size-14 md:size-18"
+    />
+  </a>
+  <nav aria-label="Secciones" class="hidden md:block">
+    <ul class="flex gap-2 lg:gap-6">
+      {
+        enlaces.map((e) => (
+          <li>
+            <a
+              href={e.href}
+              class="flex min-h-11 items-center px-2 text-base font-extrabold underline-offset-8 hover:underline"
+            >
+              {e.texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <BotonPedido client:load />
+</header>
+</div>

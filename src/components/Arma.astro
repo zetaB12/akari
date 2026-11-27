@@ -1,0 +1,260 @@
+---
+// "Arma tu shawarma": vista desde arriba, capa por capa, dibujada en SVG.
+// Sin JavaScript o con movimiento reducido se ve el shawarma ya armado.
+import { capas } from "../content";
+
+// Relleno repartido en una franja central, siempre igual en cada compilación.
+const azar = (i: number) => {
+  const x = Math.sin(i * 91.7 + 13.1) * 43758.5453;
+  return x - Math.floor(x);
+};
+const franja = (n: number, semilla: number, ancho = 96) =>
+  Array.from({ length: n }, (_, i) => ({
+    x: 200 + (azar(i + semilla) - 0.5) * ancho,
+    y: 78 + ((i + 0.2 + azar(i + semilla + 50) * 0.6) / n) * 224,
+    g: Math.round(azar(i + semilla + 100) * 160 - 80),
+  }));
+const punto = (p: { x: number; y: number; g: number }) =>
+  `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.g})`;
+---
+
+<section id="arma" aria-labelledby="titulo-arma" class="arma">
+  <div class="arma-escena contenedor">
+    <div class="arma-texto">
+      <h2 id="titulo-arma" class="font-capitulo! text-h2 text-rojo leading-tight">Arma tu shawarma</h2>
+      <ol class="arma-pasos">
+        {capas.map((c) => <li data-paso>{c.nombre}</li>)}
+      </ol>
+      <div class="arma-barra" aria-hidden="true"><span data-barra></span></div>
+      <a href="#carta" class="boton boton-principal">Ir a la carta</a>
+    </div>
+
+    <svg
+      viewBox="0 0 400 400"
+      class="arma-dibujo"
+      role="img"
+      aria-label="Dibujo de un shawarma abierto: pan, carne, ensalada, papas al hilo y cremas"
+    >
+      <circle cx="200" cy="200" r="198" fill="var(--color-rojo)"></circle>
+      <g data-capa>
+        <circle cx="200" cy="200" r="184" fill="#e9c786"></circle>
+        <circle cx="200" cy="200" r="170" fill="#f3d9a3"></circle>
+        {franja(18, 7, 280).map((p) => (
+          <ellipse transform={punto(p)} rx="8" ry="5" fill="#c68b46" opacity="0.45" />
+        ))}
+      </g>
+      <g data-capa>
+        {franja(22, 200, 84).map((p, i) => (
+          <path
+            transform={punto(p)}
+            d="M-27 -6C-16 -18 8 -12 24 -14C32 -2 22 4 26 13C8 18 -6 8 -22 14C-30 6 -22 2 -27 -6Z"
+            fill={["#8a4a22", "#6b3416", "#a86530"][i % 3]}
+          />
+        ))}
+      </g>
+      <g data-capa>
+        {franja(11, 400, 100).map((p, i) => (
+          <path
+            transform={punto(p)}
+            d="M-30 4C-30 -12 -16 -8 -14 -18C-4 -14 2 -24 10 -15C20 -18 22 -6 31 -5C26 4 32 12 18 13C14 22 2 12 -6 19C-14 10 -26 18 -30 4Z"
+            fill={i % 2 ? "#4f8f2c" : "#7cb342"}
+          />
+        ))}
+        {franja(6, 600, 80).map((p) => (
+          <path transform={punto(p)} d="M-15 -9L13 -12L16 8L-9 13Z" fill="#d93a26" />
+        ))}
+        {franja(6, 800, 90).map((p) => (
+          <path transform={punto(p)} d="M-18 6C-10 -12 10 -12 18 6" fill="none" stroke="#7b2d6b" stroke-width="5" stroke-linecap="round" />
+        ))}
+      </g>
+      <g data-capa>
+        {franja(26, 1000, 90).map((p, i) => (
+          <path
+            transform={punto(p)}
+            d="M-19 0Q0 -5 19 1"
+            fill="none"
+            stroke={i % 3 ? "#f7c61c" : "#e0a100"}
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+        ))}
+      </g>
+      <g data-capa fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M172 88L186 118L166 148L188 180L168 214L186 246L170 286" stroke="#fffaf0"></path>
+        <path d="M204 92L220 126L198 156L222 190L200 222L218 256L204 288" stroke="#f2a51a"></path>
+        <path d="M236 106L224 138L240 170L222 202L240 236L226 270" stroke="#c4161c"></path>
+      </g>
+      {/* El pan se dobla: abajo y a los lados, como antes de entregarlo. */}
+      <g data-pliegue stroke="#c68b46" stroke-width="3">
+        <path d="M70 72C34 108 16 152 16 200C16 262 48 322 108 360C146 300 150 190 128 96C112 76 90 68 70 72Z" fill="#e9c786"></path>
+        <path d="M330 72C366 108 384 152 384 200C384 262 352 322 292 360C254 300 250 190 272 96C288 76 310 68 330 72Z" fill="#efd195"></path>
+        <path d="M108 360C128 318 156 288 200 282C244 288 272 318 292 360C264 376 234 384 200 384C166 384 136 376 108 360Z" fill="#dfb872"></path>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- La altura de la escena se fija antes de pintar, para que "La carta" llegue a su sitio. -->
+<script is:inline>
+  if (matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 600px)").matches) {
+    document.getElementById("arma").classList.add("animada");
+  }
+</script>
+
+<script>
+  const seccion = document.getElementById("arma")!;
+
+  // ScrollTrigger recalcula la página al crearse y cortaría un desplazamiento en curso.
+  const paginaQuieta = () =>
+    new Promise<void>((listo) => {
+      let reloj: number;
+      const esperar = () => {
+        window.clearTimeout(reloj);
+        reloj = window.setTimeout(() => {
+          window.removeEventListener("scroll", esperar);
+          listo();
+        }, 250);
+      };
+      window.addEventListener("scroll", esperar, { passive: true });
+      esperar();
+    });
+
+  async function animar() {
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+      import("gsap"),
+      import("gsap/ScrollTrigger"),
+    ]);
+    await paginaQuieta();
+    gsap.registerPlugin(ScrollTrigger);
+    const capas = seccion.querySelectorAll("[data-capa]");
+    const pasos = seccion.querySelectorAll("[data-paso]");
+    const barra = seccion.querySelector("[data-barra]");
+
+    const marcar = (n: number) =>
+      pasos.forEach((p, i) => p.classList.toggle("hecho", i < n));
+
+    const linea = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      scrollTrigger: {
+        trigger: seccion,
+        start: () => `top top+=${document.querySelector<HTMLElement>(".cabecera")!.offsetHeight}`,
+        end: "bottom bottom",
+        scrub: 0.4,
+        invalidateOnRefresh: true,
+      },
+    });
+    linea.eventCallback("onUpdate", () => marcar(1 + Math.floor(linea.time() + 0.001)));
+    // El pan ya está puesto; las demás capas caen una a una.
+    capas.forEach((capa, i) => {
+      if (i) linea.from(capa, { y: -70, opacity: 0, duration: 1 });
+    });
+    // El pan se dobla mientras caen las cremas.
+    linea.from(seccion.querySelector("[data-pliegue]"), { opacity: 0, scale: 1.08, transformOrigin: "50% 50%", duration: 0.5 }, linea.duration() - 0.5);
+    linea.fromTo(barra, { scaleX: 1 / capas.length }, { scaleX: 1, ease: "none", duration: capas.length - 1 }, 0);
+    marcar(1);
+  }
+
+  // GSAP solo se descarga al acercarse a la sección.
+  if (seccion.classList.contains("animada")) {
+    const ver = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) return;
+        ver.disconnect();
+        animar();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    ver.observe(seccion);
+  }
+</script>
+
+<style>
+  .arma {
+    background: var(--color-amarillo);
+  }
+  .arma-escena {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+    padding-block: 3.5rem;
+    text-align: center;
+  }
+  .arma-pasos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .arma-pasos li {
+    border: 2px solid var(--color-rojo);
+    border-radius: 999px;
+    padding: 0.25rem 0.875rem;
+    font-size: 1rem;
+    font-weight: 800;
+    background: var(--color-rojo);
+    color: var(--color-crema);
+  }
+  .arma-barra {
+    height: 0.625rem;
+    width: min(100%, 22rem);
+    margin: 1.25rem auto;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-crema);
+  }
+  .arma-barra span {
+    display: block;
+    height: 100%;
+    background: var(--color-rojo);
+    transform-origin: left;
+  }
+  .arma-dibujo {
+    width: min(100%, 20rem, 42svh);
+    height: auto;
+    overflow: visible;
+    order: -1;
+  }
+  .arma :global([data-capa]) {
+    transform-box: view-box;
+  }
+
+  .arma:global(.animada) {
+    height: 280svh;
+  }
+  .arma:global(.animada) .arma-escena {
+    position: sticky;
+    top: var(--alto-cabecera);
+    height: calc(100svh - var(--alto-cabecera));
+    align-content: center;
+    padding-block: 1rem;
+  }
+  .arma:global(.animada) .arma-pasos li {
+    border-style: dashed;
+    background: transparent;
+    color: var(--color-tinta);
+  }
+  .arma:global(.animada) .arma-pasos li:global(.hecho) {
+    background: var(--color-rojo);
+    color: var(--color-crema);
+    border-style: solid;
+  }
+
+  @media (min-width: 768px) {
+    .arma-escena {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      text-align: left;
+    }
+    .arma-pasos {
+      justify-content: flex-start;
+    }
+    .arma-barra {
+      margin-inline: 0;
+    }
+    .arma-dibujo {
+      order: 0;
+      width: min(100%, 32rem, 68svh);
+    }
+  }
+</style>

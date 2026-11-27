@@ -1,16 +1,32 @@
 ---
+import Base from "../layouts/Base.astro";
+import Carga from "../components/Carga.astro";
+import Cabecera from "../components/Cabecera.astro";
+import Portada from "../components/Portada.astro";
+import Destacados from "../components/Destacados.astro";
+import Arma from "../components/Arma.astro";
+import SeccionCarta from "../components/SeccionCarta.astro";
+import Somos from "../components/Somos.astro";
+import Ven from "../components/Ven.astro";
+import Pie from "../components/Pie.astro";
+import Pedido from "../components/pedido/Pedido.tsx";
+import { negocio, portada } from "../content";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  titulo={`${negocio.nombre}: shawarma en ${negocio.ciudad} | ${portada.titular}`}
+  descripcion={negocio.descripcion}
+>
+  <Carga />
+  <Cabecera />
+  <main>
+    <Portada />
+    <Destacados />
+    <Arma />
+    <SeccionCarta />
+    <Somos />
+    <Ven />
+  </main>
+  <Pie />
+  <Pedido client:load />
+</Base>

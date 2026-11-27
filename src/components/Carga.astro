@@ -1,0 +1,232 @@
+---
+// Carga "El encendido": el logo aparece apagado, el color sube como una llama
+// de abajo hacia arriba, las rayas del trompo giran sobre la varilla y la
+// pantalla se desvanece. El resto del logo no se mueve.
+// Dura unos 2,5 segundos desde que el logo está en pantalla.
+import logo from "../assets/logo.svg";
+// Cuerpo y rayas del trompo, medidos sobre logo.svg. Cada raya tiene un grosor
+// (g) y una línea central (p) de puntos [distancia en la varilla, centro del
+// cono, medio ancho, ángulo].
+import trompo from "./trompo.json";
+
+// Cuadros del borde ondulado: la onda avanza mientras el nivel sube.
+const CUADROS = 10;
+const llenado = Array.from({ length: CUADROS + 1 }, (_, i) => {
+  const t = i / CUADROS;
+  const nivel = 104 - 110 * t; // a ritmo constante, de abajo (104 %) hasta arriba (-6 %)
+  const borde = Array.from({ length: 21 }, (_, j) => {
+    const x = j * 5;
+    const y = nivel + 3.5 * Math.sin((x / 100) * Math.PI * 3 + i * 1.7);
+    return `${x}% ${y.toFixed(1)}%`;
+  });
+  return `${(t * 100).toFixed(1)}%{clip-path:polygon(${[...borde, "100% 112%", "0% 112%"].join(",")})}`;
+}).join("");
+---
+
+<style is:inline set:html={`@keyframes carga-llenar{${llenado}}`}></style>
+
+<dialog id="carga" aria-label="Cargando Akari">
+  <div class="logo" aria-hidden="true">
+    {
+      ["apagado", "encendido"].map((capa) => (
+        <div class={`capa ${capa}`}>
+          <img src={logo.src} alt="" width="288" height="288" />
+          {/* Tapa las rayas fijas y dibuja encima las que giran. */}
+          <svg viewBox={trompo.viewBox}>
+            <clipPath id={`trompo-${capa}`}>
+              <path d={trompo.cuerpo} />
+            </clipPath>
+            <path d={trompo.cuerpo} fill="#fdcc65" stroke="#fdcc65" stroke-width="5" />
+            <g clip-path={`url(#trompo-${capa})`} fill="none" stroke="#5f0602" stroke-linecap="round" stroke-linejoin="round">
+              {trompo.rayas.map((r) => <path class="raya" stroke-width={r.g} />)}
+            </g>
+          </svg>
+        </div>
+      ))
+    }
+  </div>
+  <button type="button" class="saltar" autofocus>Saltar</button>
+</dialog>
+
+<script
+  type="application/json"
+  id="trompo-datos"
+  is:inline
+  set:html={JSON.stringify({ origen: trompo.origen, eje: trompo.eje, rayas: trompo.rayas })}
+/>
+
+<script is:inline>
+  (() => {
+    const d = document.getElementById("carga");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      if (sessionStorage.getItem("akari:carga")) return;
+      sessionStorage.setItem("akari:carga", "1");
+    } catch {
+      // Sin almacenamiento no se puede mostrar solo una vez: se omite.
+      return;
+    }
+    // Giro del trompo: cada raya se proyecta sobre un cono alrededor de la varilla.
+    const { origen, eje, rayas } = JSON.parse(document.getElementById("trompo-datos").textContent);
+    const capas = [...d.querySelectorAll(".capa")].map((c) => c.querySelectorAll(".raya"));
+    const MEDIA = Math.PI / 2;
+    const dibujar = (giro) => {
+      rayas.forEach((raya, n) => {
+        let ruta = "";
+        // La raya puede asomar desde cualquiera de las vueltas vecinas.
+        for (let vuelta = -2; vuelta <= 1; vuelta++) {
+          const puntos = raya.p.map(([t, centro, ancho, a]) => [t, centro, ancho, a + giro + vuelta * 2 * Math.PI]);
+          let abierta = false;
+          // Cada tramo se recorta a la mitad visible del cono, de -90° a 90°.
+          for (let i = 1; i < puntos.length; i++) {
+            const A = puntos[i - 1], B = puntos[i];
+            let desde = 0, hasta = 1;
+            const avance = B[3] - A[3];
+            if (avance === 0) {
+              if (Math.abs(A[3]) > MEDIA) { abierta = false; continue; }
+            } else {
+              const u = (-MEDIA - A[3]) / avance, v = (MEDIA - A[3]) / avance;
+              desde = Math.max(0, Math.min(u, v));
+              hasta = Math.min(1, Math.max(u, v));
+              if (desde >= hasta) { abierta = false; continue; }
+            }
+            const enPantalla = (x) => {
+              const [t, centro, ancho, a] = A.map((valor, j) => valor + (B[j] - valor) * x);
+              const v = centro + ancho * Math.sin(a);
+              return (origen[0] + t * eje[0] - v * eje[1]).toFixed(0) + " " + (origen[1] + t * eje[1] + v * eje[0]).toFixed(0);
+            };
+            if (!abierta || desde > 0) ruta += "M" + enPantalla(desde);
+            ruta += "L" + enPantalla(hasta);
+            abierta = hasta === 1;
+          }
+        }
+        capas.forEach((trazos) => trazos[n].setAttribute("d", ruta));
+      });
+    };
+    // Empieza cuando el color alcanza el trompo y termina en la posición original.
+    const INICIO = 1000, DURACION = 1150;
+    d.girarTrompo = (ms) => {
+      const x = Math.max(0, Math.min(1, (ms - INICIO) / DURACION));
+      dibujar(((1 - Math.cos(Math.PI * x)) / 2) * 2 * Math.PI);
+    };
+    dibujar(0);
+    d.showModal();
+    const cerrar = () => d.open && d.close();
+    d.querySelector(".saltar").addEventListener("click", cerrar);
+    // Nada se mueve hasta que el logo está cargado y ya se pintó en pantalla:
+    // así el color siempre se ve subir desde abajo. En una pestaña en segundo
+    // plano, requestAnimationFrame espera a que la persona la abra.
+    let empezada = false;
+    const empezar = () => {
+      if (empezada || !d.open) return;
+      empezada = true;
+      d.classList.add("empezar");
+      const arranque = performance.now();
+      const paso = () => {
+        const ms = performance.now() - arranque;
+        d.girarTrompo(ms);
+        if (d.open && ms < INICIO + DURACION) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+      setTimeout(cerrar, 2530);
+    };
+    const pintado = () => requestAnimationFrame(() => requestAnimationFrame(empezar));
+    Promise.all([...d.querySelectorAll("img")].map((img) => img.decode())).then(pintado, pintado);
+    // Si el logo no llega, la página no se queda tapada.
+    setTimeout(pintado, 2500);
+  })();
+</script>
+
+<style>
+  #carga {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--color-tinta);
+  }
+  #carga[open] {
+    display: grid;
+    place-items: center;
+  }
+  #carga.empezar[open] {
+    animation: desvanecer 250ms ease-in 2.25s forwards;
+  }
+  #carga::backdrop {
+    background: transparent;
+  }
+  .logo {
+    display: grid;
+    width: min(64vw, 60vh, 18rem);
+    opacity: 0;
+  }
+  .empezar .logo {
+    animation: aparecer 220ms ease-out forwards;
+  }
+  /* El halo es un círculo propio: un filtro drop-shadow se recorta en cuadrado con GPU. */
+  .logo::before {
+    content: "";
+    grid-area: 1 / 1;
+    border-radius: 50%;
+    box-shadow: 0 0 2.75rem 0.25rem var(--color-brasa);
+    opacity: 0;
+  }
+  .empezar .logo::before {
+    animation: iluminar 1600ms ease-in 350ms both;
+  }
+  .capa {
+    grid-area: 1 / 1;
+    display: grid;
+  }
+  .capa > * {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+  }
+  .capa > img {
+    border-radius: 50%;
+  }
+  .capa > svg {
+    height: 100%;
+  }
+  .apagado {
+    filter: grayscale(1) brightness(0.45);
+  }
+  /* Hasta que empieza, la capa de color está oculta por completo. */
+  .encendido {
+    clip-path: inset(100% 0 0 0);
+  }
+  .empezar .encendido {
+    animation: carga-llenar 1600ms linear 350ms both;
+  }
+  .saltar {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border: 2px solid var(--color-crema);
+    border-radius: 999px;
+    color: var(--color-crema);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .saltar:focus-visible {
+    outline-color: var(--color-crema);
+  }
+  @keyframes iluminar {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes aparecer {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes desvanecer {
+    to { opacity: 0; }
+  }
+</style>

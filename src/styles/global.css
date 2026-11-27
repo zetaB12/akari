@@ -1,0 +1,429 @@
+@import "tailwindcss";
+@import "@fontsource/lilita-one/400.css";
+@import "@fontsource/nunito-sans/400.css";
+@import "@fontsource/nunito-sans/600.css";
+@import "@fontsource/nunito-sans/800.css";
+@import "@fontsource/rakkas/400.css";
+
+@theme {
+  --color-rojo: #9e0f25; /* botón principal, títulos y franja de la carta */
+  --color-amarillo: #f7c61c; /* dominante: portada, cabeceras y panel del pedido */
+  --color-crema: #fff4d6; /* tarjetas y texto sobre rojo */
+  --color-tinta: #2a0a10; /* texto principal y pie */
+  --color-blanco: #ffffff; /* fondo de la carta */
+  --color-brasa: #ef4b0d; /* solo fuego, brillos y detalles del logo */
+  --color-rojo-hondo: #771005; /* sombras y estados activos */
+  --color-wsp: #25d366; /* solo el botón de WhatsApp */
+  --color-wsp-tinta: #08210f;
+
+  --font-titular: "Lilita One", sans-serif;
+  --font-texto: "Nunito Sans", sans-serif;
+  --font-capitulo: "Rakkas", serif;
+
+  --text-h1: clamp(3.5rem, 1.9rem + 5vw, 7rem); /* 56 a 112 px */
+  --text-h2: clamp(2.25rem, 1.5rem + 2.4vw, 4rem); /* 36 a 64 px */
+  --text-producto: 1.5rem;
+  --text-cuerpo: clamp(1rem, 0.92rem + 0.3vw, 1.25rem); /* 16 a 20 px */
+}
+
+@layer base {
+  :root {
+    --alto-cabecera: 5rem;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --alto-cabecera: 6.5rem;
+    }
+  }
+  html {
+    scroll-padding-top: var(--alto-cabecera);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    accent-color: var(--color-rojo);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-amarillo);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    font-size: var(--text-cuerpo);
+    line-height: 1.5;
+    font-variant-numeric: lining-nums;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-titular);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body.con-barra {
+    padding-bottom: 5.5rem;
+  }
+  @media (min-width: 1024px) {
+    body.con-barra {
+      padding-bottom: 0;
+    }
+  }
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rojo-hondo) transparent;
+  }
+  html {
+    scrollbar-color: var(--color-rojo-hondo) var(--color-crema);
+  }
+  .opcion input {
+    appearance: none;
+    border: 2px solid var(--color-tinta);
+    border-radius: 0.375rem;
+    background: var(--color-blanco) center / 100% no-repeat;
+    cursor: inherit;
+  }
+  .opcion input[type="radio"] {
+    border-radius: 999px;
+  }
+  .opcion input:checked {
+    background-color: var(--color-rojo);
+    border-color: var(--color-rojo);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fff4d6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: var(--color-rojo);
+    color: var(--color-crema);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+  .sobre-claro :focus-visible {
+    outline-color: var(--color-tinta);
+  }
+  .sobre-oscuro :focus-visible {
+    outline-color: var(--color-crema);
+  }
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.5rem 1.75rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .boton:hover {
+    transform: translateY(-2px);
+  }
+  .boton:active {
+    transform: translateY(0);
+  }
+  .boton-principal {
+    background: var(--color-rojo);
+    color: var(--color-crema);
+    font-family: var(--font-titular);
+    font-weight: 400;
+    font-size: 1.25rem;
+  }
+  .boton-secundario {
+    border-color: var(--color-tinta);
+    color: var(--color-tinta);
+  }
+  .boton-secundario:hover,
+  .boton-secundario:active {
+    background: var(--color-crema);
+  }
+
+  /* Ventana del asador: foto real de los quemadores encendidos de Akari. */
+  .brasa {
+    background: var(--color-tinta) url("../assets/quemadores.jpg") center / cover;
+    box-shadow: inset 0 -1.5rem 1.5rem -0.75rem var(--color-brasa);
+  }
+
+  /* Greca escalonada, como la del mural. Hereda el color del texto. */
+  .greca {
+    height: 24px;
+    background: currentColor;
+    --greca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24'%3E%3Cpath d='M0 24V18H12V12H24V6H30V0H42V6H48V12H60V18H72V24Z'/%3E%3C/svg%3E");
+    mask: var(--greca) repeat-x bottom center / 72px 24px;
+  }
+
+  /* Foto enmarcada en un arco apuntado. */
+  .arco-foto {
+    overflow: hidden;
+    clip-path: url(#arco-apuntado);
+  }
+
+  /* Corte diagonal del alfanje. */
+  .corte {
+    --corte: clamp(1.5rem, 5vw, 4.5rem);
+    clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@layer components {
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: var(--alto-cabecera);
+    background: var(--color-amarillo);
+  }
+
+  /* ---------- Carta ---------- */
+  .categorias {
+    position: sticky;
+    top: var(--alto-cabecera);
+    z-index: 10;
+    background: var(--color-blanco);
+    padding-block: 0.5rem;
+  }
+  .categorias ul {
+    scrollbar-width: none;
+  }
+  .categoria {
+    /* Deja libre la barra de categorías; la cabecera ya la cubre scroll-padding. */
+    scroll-margin-top: 4.5rem;
+    padding-top: 1.5rem;
+  }
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .tarjeta:has(.agregar-tarjeta):hover > div {
+    box-shadow: 0 6px 12px -6px rgb(42 10 16 / 0.35);
+  }
+  .agregar-tarjeta {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--color-rojo);
+    color: var(--color-crema);
+    cursor: pointer;
+  }
+  /* Toda la tarjeta responde al toque. */
+  .agregar-tarjeta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .agregar-tarjeta:active {
+    background: var(--color-rojo-hondo);
+  }
+  .panel-pedido {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + 0.5rem);
+    max-height: calc(100dvh - var(--alto-cabecera) - 1rem);
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    border-radius: 3rem 3rem 1rem 1rem;
+    background: var(--color-amarillo);
+    padding: 1.5rem 0.375rem 0.5rem;
+  }
+  .panel-cuerpo {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0.875rem 0.75rem;
+  }
+
+  /* ---------- Hoja de producto y pedido ---------- */
+  .dialogo {
+    border: 0;
+    padding: 0;
+    background: var(--color-crema);
+    color: var(--color-tinta);
+    overflow: hidden;
+  }
+  .dialogo::backdrop {
+    background: rgb(42 10 16 / 0.72);
+  }
+  .hoja {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 1.75rem 1.75rem 0 0;
+  }
+  .pedido-completo {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+  }
+  @media (min-width: 768px) {
+    .hoja {
+      max-width: 32rem;
+      max-height: min(90dvh, 52rem);
+      margin: auto;
+      border-radius: 1.75rem;
+    }
+  }
+  .dialogo[open] {
+    animation: subir 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes subir {
+    from {
+      transform: translateY(1.5rem);
+      opacity: 0.6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dialogo[open] {
+      animation: none;
+    }
+  }
+  .cerrar {
+    min-height: 2.75rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    border-width: 2px;
+    border-radius: 999px;
+    padding-inline: 1rem;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .subtitulo {
+    font-family: var(--font-titular);
+    font-size: 1.25rem;
+  }
+  .opcion {
+    display: flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .opcion:has(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .extras > summary {
+    display: flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: 0.75rem;
+    padding-inline: 0.875rem;
+    font-size: 1rem;
+    font-weight: 800;
+    list-style: none;
+  }
+  .extras > summary::after {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    rotate: 45deg;
+    border: solid currentColor;
+    border-width: 0 2.5px 2.5px 0;
+  }
+  .extras[open] > summary::after {
+    rotate: 225deg;
+  }
+
+  /* ---------- Datos del pedido ---------- */
+  .campo {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.25rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: 0.75rem;
+    background: var(--color-blanco);
+    padding: 0.625rem 0.75rem;
+    font-size: 1rem;
+  }
+  .campo[aria-invalid="true"] {
+    border-color: var(--color-rojo);
+    border-width: 3px;
+  }
+  .error-campo {
+    margin-top: 0.25rem;
+    border-radius: 0.5rem;
+    background: var(--color-blanco);
+    padding: 0.25rem 0.5rem;
+    color: var(--color-rojo);
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .boton-wsp {
+    border-color: var(--color-wsp-tinta);
+    background: var(--color-wsp);
+    color: var(--color-wsp-tinta);
+    font-size: 1.125rem;
+  }
+  /* En el panel de PC, total y botón quedan siempre a la vista. */
+  .panel-pedido .pie-pedido {
+    position: sticky;
+    bottom: -0.75rem;
+    margin-bottom: -0.75rem;
+    padding-bottom: 0.75rem;
+    background: var(--color-amarillo);
+  }
+
+  .aviso {
+    position: fixed;
+    inset-inline: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    max-width: 24rem;
+    margin-inline: auto;
+    border: 2px solid var(--color-amarillo);
+    border-radius: 1rem;
+    background: var(--color-tinta);
+    color: var(--color-crema);
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 800;
+    pointer-events: none;
+  }
+  .aviso:empty {
+    padding: 0;
+    border: 0;
+  }
+}

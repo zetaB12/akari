@@ -1,0 +1,18 @@
+---
+import Carta from "./Carta.tsx";
+---
+
+<section id="carta" aria-labelledby="titulo-carta" class="bg-amarillo relative">
+  <div class="corte bg-rojo text-crema">
+    <div class="contenedor pt-20 pb-8">
+      <h2 id="titulo-carta" class="font-capitulo! text-h2 text-amarillo leading-tight">
+        Los maestros del fuego
+      </h2>
+      <p class="mt-2 font-semibold">Elige, arma tu pedido y mándalo por WhatsApp.</p>
+    </div>
+    <div class="greca text-blanco" aria-hidden="true"></div>
+  </div>
+  <div class="sobre-claro bg-blanco text-tinta pt-4 pb-16">
+    <Carta client:load />
+  </div>
+</section>

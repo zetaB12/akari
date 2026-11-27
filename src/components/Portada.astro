@@ -1,0 +1,166 @@
+---
+import { Image, getImage } from "astro:assets";
+import wrap from "../assets/wrap.webp";
+import trompo from "../assets/trompo.webp";
+import { negocio, portada } from "../content";
+import SelectorCarne from "./SelectorCarne.tsx";
+
+const trompoChico = await getImage({ src: trompo, width: 144 });
+---
+
+<section id="inicio" aria-labelledby="titular" class="portada contenedor">
+  <div class="p-titular">
+    <h1 id="titular" class="text-h1 text-rojo leading-[0.98]">
+      {portada.titular}
+    </h1>
+    <p class="text-tinta mt-3 font-extrabold">{portada.apoyo}</p>
+  </div>
+
+  <div class="p-acciones max-md:hidden">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href="#selector" data-ir-selector class="boton boton-secundario">Pedir ahora</a>
+      <a href="#carta" class="flex min-h-11 items-center text-base font-extrabold underline underline-offset-8 hover:decoration-2">Ver la carta</a>
+    </div>
+    <p class="mt-4 text-base font-semibold">{portada.entrega}</p>
+    <p class="mt-1 text-base">{negocio.ciudad}, de {negocio.horario}</p>
+  </div>
+
+  <div class="p-arco">
+    <div class="relative mx-auto aspect-[10/11] w-full max-w-[15rem] md:max-w-[30rem]">
+      <svg viewBox="0 0 400 440" class="absolute inset-0 size-full" aria-hidden="true">
+        <path
+          d="M12 440V212C12 112 128 96 200 6C272 96 388 112 388 212V440"
+          fill="none"
+          stroke="var(--color-rojo)"
+          stroke-width="3"></path>
+        <path
+          d="M30 440V218C30 130 136 112 200 34C264 112 370 130 370 218V440Z"
+          fill="var(--color-rojo)"></path>
+        <linearGradient id="luz-brasa" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="var(--color-brasa)"></stop>
+          <stop offset="0.45" stop-color="var(--color-brasa)" stop-opacity="0"></stop>
+        </linearGradient>
+        <path
+          d="M30 440V218C30 130 136 112 200 34C264 112 370 130 370 218V440Z"
+          fill="url(#luz-brasa)"></path>
+        <circle cx="200" cy="262" r="142" fill="var(--color-amarillo)"></circle>
+      </svg>
+      <Image
+        src={wrap}
+        alt={portada.altShawarma}
+        widths={[320, 500]}
+        sizes="(min-width: 768px) 440px, 250px"
+        loading="eager"
+        fetchpriority="high"
+        class="shawarma"
+      />
+    </div>
+  </div>
+
+  <div class="p-selector">
+    <SelectorCarne client:load trompoSrc={trompoChico.src} />
+  </div>
+
+  <div class="p-acciones-movil md:hidden">
+    <a href="#carta" class="boton boton-secundario w-full">Ver la carta</a>
+    <p class="mt-4 text-base font-semibold">{portada.entrega}</p>
+    <p class="mt-1 text-base">{negocio.ciudad}, de {negocio.horario}</p>
+  </div>
+</section>
+
+<script>
+  // "Pedir ahora" lleva al selector y deja el foco en la carne elegida.
+  document.querySelector("[data-ir-selector]")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const selector = document.getElementById("selector")!;
+    selector.scrollIntoView({ block: "nearest" });
+    selector.querySelector<HTMLInputElement>("input:checked")?.focus({ preventScroll: true });
+  });
+</script>
+
+<style>
+  .portada {
+    display: grid;
+    grid-template-areas: "titular" "arco" "selector" "movil";
+    gap: 0.75rem;
+    padding-bottom: 5rem;
+    text-align: center;
+  }
+  .p-titular {
+    grid-area: titular;
+  }
+  .p-arco {
+    grid-area: arco;
+  }
+  .p-selector {
+    grid-area: selector;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+  }
+  .p-acciones {
+    grid-area: acciones;
+  }
+  .p-acciones-movil {
+    grid-area: movil;
+  }
+  .p-arco :global(.shawarma) {
+    position: absolute;
+    width: 104%;
+    max-width: 440px;
+    height: auto;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+    filter: saturate(1.2) contrast(1.05)
+      drop-shadow(0 18px 14px rgb(42 10 16 / 0.45));
+  }
+
+  @media (min-width: 768px) {
+    .portada {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "titular titular"
+        "acciones arco"
+        "selector arco";
+      grid-template-rows: auto auto auto;
+      column-gap: 2rem;
+      row-gap: 1.5rem;
+      align-items: start;
+      padding-top: 1rem;
+      text-align: left;
+    }
+    .p-arco {
+      align-self: end;
+      margin-bottom: -5rem;
+    }
+    .p-selector {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .portada {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 0.8fr);
+      grid-template-areas:
+        ". arco selector"
+        "titular arco selector"
+        "acciones arco selector"
+        ". arco selector";
+      grid-template-rows: 1fr auto auto 1fr;
+      row-gap: 0;
+      padding-top: 0;
+    }
+    .p-titular h1 {
+      /* Dos líneas: "Tu shawarma / favorito". */
+      font-size: clamp(4.5rem, 5.4vw, 5.25rem);
+    }
+    .p-acciones {
+      margin-top: 2rem;
+    }
+    .p-selector {
+      align-self: center;
+      justify-content: flex-end;
+    }
+  }
+</style>

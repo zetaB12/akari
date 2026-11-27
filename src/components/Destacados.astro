@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import fuego from "../assets/trompo-fuego.jpg";
+import { destacado, formatoSoles, productoPorId, promo } from "../content";
+import { enlaceWhatsApp } from "../cart/mensaje";
+import BotonElegir from "./pedido/BotonElegir.tsx";
+
+const triple = productoPorId(destacado.productoId)!;
+---
+
+<section aria-labelledby="titulo-destacado" class="sobre-claro bg-crema text-tinta">
+  <div class="greca text-amarillo rotate-180" aria-hidden="true"></div>
+  <div class="contenedor grid items-center gap-8 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-20">
+    <div>
+      <h2 id="titulo-destacado" class="text-h2 text-rojo leading-none">{destacado.titulo}</h2>
+      <p class="font-titular mt-6 text-3xl">{triple.nombre}</p>
+      <p class="bg-rojo text-crema mt-2 inline-block rounded-full px-3 py-0.5 text-base font-extrabold">
+        {triple.etiqueta}
+      </p>
+      <p class="mt-3 max-w-md">{triple.descripcion}</p>
+      <p class="font-titular text-rojo mt-4 text-5xl tabular-nums">{formatoSoles(triple.precio!)}</p>
+      <BotonElegir client:load productoId={triple.id} texto={destacado.boton} />
+    </div>
+    <div class="arco-foto mx-auto w-full max-w-[17rem] md:max-w-[22rem]">
+      <Image
+        src={fuego}
+        alt="Trompo de Akari con tres capas de carne junto a las rejillas encendidas"
+        widths={[320, 480]}
+        sizes="(min-width: 768px) 352px, 272px"
+        class="h-auto w-full"
+      />
+    </div>
+  </div>
+
+  {
+    promo.activa && (
+      <div class="contenedor pb-14">
+        <div class="bg-amarillo flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6">
+          <div>
+            <h3 class="text-3xl">{promo.nombre}</h3>
+            <p>{promo.detalle}</p>
+          </div>
+          <p class="font-titular text-5xl">{formatoSoles(promo.precio)}</p>
+          <a href={enlaceWhatsApp(promo.mensaje)} target="_blank" rel="noopener" class="boton bg-rojo text-crema">
+            Pedir la promo por WhatsApp
+          </a>
+        </div>
+      </div>
+    )
+  }
+</section>

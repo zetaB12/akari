@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T21:43:51.640Z",
+  "title": "Design System: Akari",
+  "extensions": {
+    "colorMeta": {
+      "rojo": {
+        "role": "primary",
+        "displayName": "Rojo Akari",
+        "canonical": "#9e0f25",
+        "tonalRamp": [
+          "oklch(15% 0.059 22)",
+          "oklch(27% 0.119 22)",
+          "oklch(38% 0.170 22)",
+          "oklch(50% 0.170 22)",
+          "oklch(62% 0.170 22)",
+          "oklch(74% 0.170 22)",
+          "oklch(85% 0.119 22)",
+          "oklch(95% 0.059 22)"
+        ]
+      },
+      "amarillo": {
+        "role": "secondary",
+        "displayName": "Amarillo de acción",
+        "canonical": "#f7c61c",
+        "tonalRamp": [
+          "oklch(15% 0.058 88)",
+          "oklch(27% 0.115 88)",
+          "oklch(38% 0.165 88)",
+          "oklch(50% 0.165 88)",
+          "oklch(62% 0.165 88)",
+          "oklch(74% 0.165 88)",
+          "oklch(85% 0.115 88)",
+          "oklch(95% 0.058 88)"
+        ]
+      },
+      "crema": {
+        "role": "neutral",
+        "displayName": "Crema",
+        "canonical": "#fff4d6",
+        "tonalRamp": [
+          "oklch(15% 0.016 90)",
+          "oklch(27% 0.032 90)",
+          "oklch(38% 0.045 90)",
+          "oklch(50% 0.045 90)",
+          "oklch(62% 0.045 90)",
+          "oklch(74% 0.045 90)",
+          "oklch(85% 0.032 90)",
+          "oklch(95% 0.016 90)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#2a0a10",
+        "tonalRamp": [
+          "oklch(15% 0.019 15)",
+          "oklch(27% 0.038 15)",
+          "oklch(38% 0.055 15)",
+          "oklch(50% 0.055 15)",
+          "oklch(62% 0.055 15)",
+          "oklch(74% 0.055 15)",
+          "oklch(85% 0.038 15)",
+          "oklch(95% 0.019 15)"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "brasa": {
+        "role": "tertiary",
+        "displayName": "Brasa",
+        "canonical": "#ef4b0d",
+        "tonalRamp": [
+          "oklch(15% 0.070 38)",
+          "oklch(27% 0.140 38)",
+          "oklch(38% 0.200 38)",
+          "oklch(50% 0.200 38)",
+          "oklch(62% 0.200 38)",
+          "oklch(74% 0.200 38)",
+          "oklch(85% 0.140 38)",
+          "oklch(95% 0.070 38)"
+        ]
+      },
+      "rojo-hondo": {
+        "role": "neutral",
+        "displayName": "Rojo hondo",
+        "canonical": "#771005",
+        "tonalRamp": [
+          "oklch(15% 0.049 31)",
+          "oklch(27% 0.098 31)",
+          "oklch(38% 0.140 31)",
+          "oklch(50% 0.140 31)",
+          "oklch(62% 0.140 31)",
+          "oklch(74% 0.140 31)",
+          "oklch(85% 0.098 31)",
+          "oklch(95% 0.049 31)"
+        ]
+      },
+      "wsp": {
+        "role": "tertiary",
+        "displayName": "Verde WhatsApp",
+        "canonical": "#25d366",
+        "tonalRamp": [
+          "oklch(15% 0.066 150)",
+          "oklch(27% 0.133 150)",
+          "oklch(38% 0.190 150)",
+          "oklch(50% 0.190 150)",
+          "oklch(62% 0.190 150)",
+          "oklch(74% 0.190 150)",
+          "oklch(85% 0.133 150)",
+          "oklch(95% 0.066 150)"
+        ]
+      },
+      "wsp-tinta": {
+        "role": "tertiary",
+        "displayName": "Tinta WhatsApp",
+        "canonical": "#08210f",
+        "tonalRamp": [
+          "oklch(15% 0.017 150)",
+          "oklch(27% 0.035 150)",
+          "oklch(38% 0.050 150)",
+          "oklch(50% 0.050 150)",
+          "oklch(62% 0.050 150)",
+          "oklch(74% 0.050 150)",
+          "oklch(85% 0.035 150)",
+          "oklch(95% 0.017 150)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 de la portada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titular del destacado."
+      },
+      "chapter": {
+        "displayName": "Capítulo",
+        "purpose": "Solo nombres de capítulo."
+      },
+      "section-title": {
+        "displayName": "Título de sección",
+        "purpose": "Categorías, pedido y hoja de producto."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Productos y datos del local."
+      },
+      "action": {
+        "displayName": "Acción",
+        "purpose": "Botón principal y subtítulos de la hoja."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lectura."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navegación, opciones y etiquetas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "peso-shawarma",
+        "value": "drop-shadow(0 18px 14px rgb(42 10 16 / 0.45))",
+        "purpose": "Filtro del recorte del shawarma de la portada."
+      },
+      {
+        "name": "tarjeta-hover",
+        "value": "0 6px 12px -6px rgb(42 10 16 / 0.35)",
+        "purpose": "Tarjeta pedible en hover."
+      },
+      {
+        "name": "brillo-asador",
+        "value": "inset 0 -1.5rem 1.5rem -0.75rem #ef4b0d",
+        "purpose": "Ventana del asador."
+      },
+      {
+        "name": "brillo-encendido",
+        "value": "0 0 2.75rem 0.25rem #ef4b0d",
+        "purpose": "Logo de la carga."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Botones (180ms), diálogos (240ms)."
+      },
+      {
+        "name": "capas-scroll",
+        "value": "power3.out, scrub 0.4",
+        "purpose": "Capas de Arma tu shawarma con GSAP ScrollTrigger."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Agregar y acción de la barra de pedido.",
+      "html": "<button class=\"ds-btn-p\">Agregar</button>",
+      "css": ".ds-btn-p{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.75rem;border:2px solid transparent;border-radius:999px;font-family:var(--font-texto, 'Nunito Sans', sans-serif);font-size:1rem;font-weight:800;line-height:1.2;cursor:pointer;transition:transform 180ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-p:hover{transform:translateY(-2px)}.ds-btn-p:active{transform:translateY(0)}.ds-btn-p{background:var(--color-amarillo, #f7c61c);color:var(--color-tinta, #2a0a10);border-color:var(--color-tinta, #2a0a10);font-family:var(--font-titular, 'Lilita One', sans-serif);font-weight:400;font-size:1.25rem}.ds-btn-p:focus-visible{outline:3px solid var(--color-tinta, #2a0a10);outline-offset:3px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria sobre rojo.",
+      "html": "<div class=\"ds-sobre-rojo\"><button class=\"ds-btn-s\">Pedir ahora</button></div>",
+      "css": ".ds-sobre-rojo{background:var(--color-rojo, #9e0f25);padding:1rem}.ds-btn-s{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.75rem;border:2px solid transparent;border-radius:999px;font-family:var(--font-texto, 'Nunito Sans', sans-serif);font-size:1rem;font-weight:800;line-height:1.2;cursor:pointer;transition:transform 180ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-s:hover{transform:translateY(-2px)}.ds-btn-s:active{transform:translateY(0)}.ds-btn-s{background:transparent;color:var(--color-crema, #fff4d6);border-color:var(--color-crema, #fff4d6)}.ds-btn-s:hover,.ds-btn-s:active{background:var(--color-rojo-hondo, #771005)}.ds-btn-s:focus-visible{outline:3px solid var(--color-crema, #fff4d6);outline-offset:3px}"
+    },
+    {
+      "name": "Botón sólido rojo",
+      "kind": "button",
+      "refersTo": "button-solid-red",
+      "description": "Acción sobre superficies claras.",
+      "html": "<button class=\"ds-btn-r\">Pedir el Triple</button>",
+      "css": ".ds-btn-r{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.75rem;border:2px solid transparent;border-radius:999px;font-family:var(--font-texto, 'Nunito Sans', sans-serif);font-size:1rem;font-weight:800;line-height:1.2;cursor:pointer;transition:transform 180ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-r:hover{transform:translateY(-2px)}.ds-btn-r:active{transform:translateY(0)}.ds-btn-r{background:var(--color-rojo, #9e0f25);color:var(--color-crema, #fff4d6);font-family:var(--font-titular, 'Lilita One', sans-serif);font-weight:400;font-size:1.25rem}.ds-btn-r:focus-visible{outline:3px solid var(--color-tinta, #2a0a10);outline-offset:3px}"
+    },
+    {
+      "name": "Botón WhatsApp",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Solo para enviar el pedido.",
+      "html": "<button class=\"ds-btn-w\">Enviar por WhatsApp</button>",
+      "css": ".ds-btn-w{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.75rem;border:2px solid transparent;border-radius:999px;font-family:var(--font-texto, 'Nunito Sans', sans-serif);font-size:1rem;font-weight:800;line-height:1.2;cursor:pointer;transition:transform 180ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-w:hover{transform:translateY(-2px)}.ds-btn-w:active{transform:translateY(0)}.ds-btn-w{background:var(--color-wsp, #25d366);color:var(--color-wsp-tinta, #08210f);border-color:var(--color-wsp-tinta, #08210f);font-size:1.125rem}.ds-btn-w:focus-visible{outline:3px solid var(--color-tinta, #2a0a10);outline-offset:3px}"
+    },
+    {
+      "name": "Selector de carne",
+      "kind": "chip",
+      "refersTo": "meat-option",
+      "description": "Radios en medio arco sobre rojo.",
+      "html": "<div class=\"ds-carnes\"><label><input type=\"radio\" name=\"ds-c\"><span>Pollo</span></label><label><input type=\"radio\" name=\"ds-c\" checked><span>Triple</span></label></div>",
+      "css": ".ds-carnes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;background:var(--color-rojo, #9e0f25);padding:1rem;font-family:var(--font-texto, 'Nunito Sans', sans-serif);}.ds-carnes label{cursor:pointer}.ds-carnes input{position:absolute;opacity:0}.ds-carnes span{display:flex;min-height:3rem;align-items:center;justify-content:center;border:2px solid color-mix(in srgb, var(--color-crema, #fff4d6) 60%, transparent);border-radius:1.5rem 1.5rem .5rem .5rem;color:var(--color-crema, #fff4d6);font-weight:800}.ds-carnes span:hover{background:var(--color-rojo-hondo, #771005)}.ds-carnes input:checked+span{background:var(--color-crema, #fff4d6);border-color:var(--color-crema, #fff4d6);color:var(--color-tinta, #2a0a10)}.ds-carnes input:focus-visible+span{outline:3px solid var(--color-crema, #fff4d6);outline-offset:3px}"
+    },
+    {
+      "name": "Categorías de la carta",
+      "kind": "nav",
+      "refersTo": "category-tab",
+      "description": "Pestañas en medio arco; la visible va rellena.",
+      "html": "<nav class=\"ds-cats\"><a href=\"#\" aria-current=\"true\">Shawarmas</a><a href=\"#\">Bebidas</a></nav>",
+      "css": ".ds-cats{display:flex;gap:.5rem;background:var(--color-blanco, #ffffff);padding:.5rem;font-family:var(--font-texto, 'Nunito Sans', sans-serif);}.ds-cats a{display:flex;align-items:center;min-height:2.75rem;padding:0 1rem;border:2px solid var(--color-rojo, #9e0f25);border-radius:1.5rem 1.5rem .5rem .5rem;color:var(--color-rojo, #9e0f25);font-weight:800;text-decoration:none}.ds-cats a[aria-current]{background:var(--color-rojo, #9e0f25);color:var(--color-crema, #fff4d6)}.ds-cats a:focus-visible{outline:3px solid var(--color-tinta, #2a0a10);outline-offset:3px}"
+    },
+    {
+      "name": "Tarjeta de producto",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Tope en arco apuntado, precio y agregar.",
+      "html": "<article class=\"ds-card\"><svg viewBox=\"0 0 400 48\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 48C0 20 150 30 200 0C250 30 400 20 400 48Z\"/></svg><div><h4>Shawarma Triple</h4><em>El más pedido</em><p>Pollo, res y cerdo en un solo bocado.</p><footer><strong>S/ 20.00</strong><button aria-label=\"Elegir Shawarma Triple\"><svg viewBox=\"0 0 16 16\" width=\"20\" height=\"20\"><path d=\"M2 8h12M8 2v12\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg></button></footer></div></article>",
+      "css": ".ds-card{max-width:18rem;color:var(--color-tinta, #2a0a10);font-family:var(--font-texto, 'Nunito Sans', sans-serif);}.ds-card>svg{display:block;width:100%;height:3rem;fill:var(--color-crema, #fff4d6)}.ds-card>div{background:var(--color-crema, #fff4d6);border-radius:0 0 1rem 1rem;padding:.25rem 1.25rem 1.25rem;margin-top:-1px}.ds-card:hover>div{box-shadow:0 6px 12px -6px rgb(42 10 16 / .35)}.ds-card h4{margin:0;font-family:var(--font-titular, 'Lilita One', sans-serif);font-weight:400;font-size:1.5rem;line-height:1.25}.ds-card em{display:inline-block;margin-top:.5rem;border-radius:999px;background:var(--color-rojo, #9e0f25);color:var(--color-crema, #fff4d6);padding:.125rem .75rem;font-style:normal;font-weight:800}.ds-card footer{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-top:1rem}.ds-card strong{font-family:var(--font-titular, 'Lilita One', sans-serif);font-weight:400;font-size:1.5rem;color:var(--color-rojo, #9e0f25);font-variant-numeric:tabular-nums}.ds-card button{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;border:0;border-radius:999px;background:var(--color-rojo, #9e0f25);color:var(--color-crema, #fff4d6);cursor:pointer}.ds-card button:active{background:var(--color-rojo-hondo, #771005)}.ds-card button:focus-visible{outline:3px solid var(--color-tinta, #2a0a10);outline-offset:3px}"
+    },
+    {
+      "name": "Campo con error",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de los datos del pedido, en reposo y con error.",
+      "html": "<div class=\"ds-campo\"><label>Tu nombre<input></label><label>Dirección<input aria-invalid=\"true\"></label></div>",
+      "css": ".ds-campo{color:var(--color-tinta, #2a0a10);font-family:var(--font-texto, 'Nunito Sans', sans-serif);font-weight:800}.ds-campo label{display:block;margin-bottom:1rem}.ds-campo input{display:block;width:100%;min-height:3rem;margin-top:.25rem;border:2px solid var(--color-tinta, #2a0a10);border-radius:.75rem;background:var(--color-blanco, #ffffff);padding:.625rem .75rem;font-size:1rem}.ds-campo input[aria-invalid=\"true\"]{border:3px solid var(--color-rojo, #9e0f25)}.ds-campo input:focus-visible{outline:3px solid var(--color-tinta, #2a0a10);outline-offset:3px}"
+    },
+    {
+      "name": "Greca escalonada",
+      "kind": "custom",
+      "description": "Separador de secciones tomado del mural.",
+      "html": "<div class=\"ds-greca-caja\"><div class=\"ds-greca\" aria-hidden=\"true\"></div></div>",
+      "css": ".ds-greca-caja{background:var(--color-crema, #fff4d6)}.ds-greca{height:24px;color:var(--color-rojo, #9e0f25);background:currentColor;transform:rotate(180deg);-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24'%3E%3Cpath d='M0 24V18H12V12H24V6H30V0H42V6H48V12H60V18H72V24Z'/%3E%3C/svg%3E\") repeat-x bottom center / 72px 24px;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24'%3E%3Cpath d='M0 24V18H12V12H24V6H30V0H42V6H48V12H60V18H72V24Z'/%3E%3C/svg%3E\") repeat-x bottom center / 72px 24px}"
+    },
+    {
+      "name": "Arco apuntado",
+      "kind": "custom",
+      "description": "Marco de la portada, con círculo amarillo y resplandor de brasa.",
+      "html": "<div class=\"ds-arco\"><svg viewBox=\"0 0 400 440\" aria-hidden=\"true\"><linearGradient id=\"ds-luz\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" class=\"ds-luz-a\"/><stop offset=\".45\" class=\"ds-luz-b\"/></linearGradient><path class=\"ds-filete\" d=\"M12 440V212C12 112 128 96 200 6C272 96 388 112 388 212V440\"/><path class=\"ds-hondo\" d=\"M30 440V218C30 130 136 112 200 34C264 112 370 130 370 218V440Z\"/><path fill=\"url(#ds-luz)\" d=\"M30 440V218C30 130 136 112 200 34C264 112 370 130 370 218V440Z\"/><circle class=\"ds-sol\" cx=\"200\" cy=\"262\" r=\"142\"/></svg></div>",
+      "css": ".ds-arco{background:var(--color-rojo, #9e0f25);padding:1rem}.ds-arco svg{display:block;width:100%;max-width:15rem;margin:auto}.ds-filete{fill:none;stroke:var(--color-amarillo, #f7c61c);stroke-width:3}.ds-hondo{fill:var(--color-rojo-hondo, #771005)}.ds-sol{fill:var(--color-amarillo, #f7c61c)}.ds-luz-a{stop-color:var(--color-brasa, #ef4b0d)}.ds-luz-b{stop-color:var(--color-brasa, #ef4b0d);stop-opacity:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El fuego que enciende el trompo",
+    "overview": "Akari significa luz en japonés, pero aquí la luz es la brasa, y el estilo oriental es árabe. El rojo ocupa la página y es el fondo de partida; la crema, el amarillo y el blanco abren bandas claras donde se lee, se elige y se pide. La comida y el local se muestran con fotos reales de Akari.\n\nLa identidad sale de tres formas: el arco apuntado, la greca escalonada como la del mural y el corte diagonal del alfanje. El arco enmarca fotos y la portada, y su tope remata cada tarjeta de producto. La greca y el corte separan secciones. Los controles son grandes, redondeados y de texto en peso fuerte, pensados para el dedo.\n\nLa voz visual es cercana, peruana y con humor ligero: titulares gruesos en Lilita One, lectura en Nunito Sans y Rakkas reservada para los nombres de capítulo.",
+    "keyCharacteristics": [
+      "Rojo dominante, con bandas de crema, amarillo, blanco y tinta.",
+      "Arco apuntado, greca escalonada y corte de alfanje como geometría propia.",
+      "Fotografía real de Akari: shawarma, trompo, quemadores, mural y letrero.",
+      "Superficies planas, separadas por color y silueta.",
+      "Texto mínimo de 1rem y controles de al menos 2.75rem de alto."
+    ],
+    "rules": [
+      {
+        "name": "La regla de la brasa",
+        "body": "La brasa es luz, nunca un color de interfaz: no va en texto, botones ni fondos de sección.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del verde",
+        "body": "El verde aparece una sola vez, en el botón que envía el pedido por WhatsApp.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del foco",
+        "body": "El foco es un contorno de 3px separado 3px: crema sobre fondos oscuros, tinta dentro de superficies claras (`sobre-claro`).",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de Rakkas",
+        "body": "Rakkas se usa solo en nombres de capítulo (\"Los maestros del fuego\", \"Arma tu shawarma\", \"Somos Akari\", \"Ven por el tuyo\").",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del peso real",
+        "body": "Lilita One y Rakkas van siempre en 400.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del 1rem",
+        "body": "Ningún texto de la interfaz baja de 1rem.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de la sombra con motivo",
+        "body": "Una superficie en reposo no lleva sombra. La sombra dice que algo es comida con volumen, que hay fuego o que una tarjeta responde.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** mantener el rojo como color dominante y alternar bandas claras para leer y pedir.",
+      "**Do** usar el arco apuntado, la greca escalonada y el corte de alfanje como geometría de la marca.",
+      "**Do** usar fotografía real de Akari y el logo como imagen.",
+      "**Do** poner los precios en Lilita One con cifras tabulares.",
+      "**Do** dar a cada control al menos 2.75rem de alto y un foco visible de 3px.",
+      "**Do** marcar la superficie clara para que el foco pase a tinta.",
+      "**Do** ofrecer una versión quieta de toda animación con `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** usar motivos japoneses, katanas ni kanjis: el estilo oriental es árabe.",
+      "**Don't** usar la brasa fuera del fuego y los brillos, ni el verde fuera del botón de WhatsApp.",
+      "**Don't** usar Rakkas fuera de los nombres de capítulo.",
+      "**Don't** redibujar el logo con texto.",
+      "**Don't** usar fotos de stock."
+    ]
+  }
+}
