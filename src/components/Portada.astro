@@ -1,166 +1,351 @@
 ---
-import { Image, getImage } from "astro:assets";
-import wrap from "../assets/wrap.webp";
-import trompo from "../assets/trompo.webp";
+// Portada de cine: video del trompo a pantalla completa y, abajo, el mostrador
+// amarillo con borde escalonado donde se elige la carne y se agrega al pedido.
 import { negocio, portada } from "../content";
 import SelectorCarne from "./SelectorCarne.tsx";
 
-const trompoChico = await getImage({ src: trompo, width: 144 });
+// El titular entra en dos líneas: la última palabra va aparte, en amarillo.
+const corte = portada.titular.lastIndexOf(" ");
+const lineas = [portada.titular.slice(0, corte), portada.titular.slice(corte + 1)];
+// Misma condición para la foto fija y para el video: en vertical se usa el recorte centrado.
+const VERTICAL = "(max-width: 767px), (orientation: portrait)";
 ---
 
-<section id="inicio" aria-labelledby="titular" class="portada contenedor">
-  <div class="p-titular">
-    <h1 id="titular" class="text-h1 text-rojo leading-[0.98]">
-      {portada.titular}
-    </h1>
-    <p class="text-tinta mt-3 font-extrabold">{portada.apoyo}</p>
-  </div>
-
-  <div class="p-acciones max-md:hidden">
-    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a href="#selector" data-ir-selector class="boton boton-secundario">Pedir ahora</a>
-      <a href="#carta" class="flex min-h-11 items-center text-base font-extrabold underline underline-offset-8 hover:decoration-2">Ver la carta</a>
+<section id="inicio" aria-labelledby="titular" class="portada">
+  <div class="escena sobre-oscuro">
+    <div class="medios">
+      <picture>
+        <source media={VERTICAL} srcset="/video/hero-movil.webp" width="720" height="926" />
+        <img src="/video/hero-pc.webp" alt={portada.altVideo} width="1920" height="980" fetchpriority="high" />
+      </picture>
+      <video
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+        data-vertical={VERTICAL}
+        data-pc="/video/hero-pc.mp4"
+        data-movil="/video/hero-movil.mp4"></video>
+      <div class="capa-color"></div>
+      <div class="capa-grano"></div>
     </div>
-    <p class="mt-4 text-base font-semibold">{portada.entrega}</p>
-    <p class="mt-1 text-base">{negocio.ciudad}, de {negocio.horario}</p>
-  </div>
 
-  <div class="p-arco">
-    <div class="relative mx-auto aspect-[10/11] w-full max-w-[15rem] md:max-w-[30rem]">
-      <svg viewBox="0 0 400 440" class="absolute inset-0 size-full" aria-hidden="true">
-        <path
-          d="M12 440V212C12 112 128 96 200 6C272 96 388 112 388 212V440"
-          fill="none"
-          stroke="var(--color-rojo)"
-          stroke-width="3"></path>
-        <path
-          d="M30 440V218C30 130 136 112 200 34C264 112 370 130 370 218V440Z"
-          fill="var(--color-rojo)"></path>
-        <linearGradient id="luz-brasa" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stop-color="var(--color-brasa)"></stop>
-          <stop offset="0.45" stop-color="var(--color-brasa)" stop-opacity="0"></stop>
-        </linearGradient>
-        <path
-          d="M30 440V218C30 130 136 112 200 34C264 112 370 130 370 218V440Z"
-          fill="url(#luz-brasa)"></path>
-        <circle cx="200" cy="262" r="142" fill="var(--color-amarillo)"></circle>
+    <div class="texto ancho">
+      <div class="columna">
+        <h1 id="titular">
+          <span class="linea"><span>{lineas[0]}</span></span>{" "}
+          <span class="linea ultima"><span>{lineas[1]}</span></span>
+        </h1>
+        <p class="apoyo">{portada.apoyo}</p>
+        <a href="#carta" class="boton ver-carta">Ver la carta</a>
+        <p class="datos">
+          {portada.entrega}
+          <span>{negocio.ciudad}, de {negocio.horario}</span>
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="pausa" aria-label="Pausar el video" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="i-pausa" d="M7 5h4v14H7zM13 5h4v14h-4z"></path>
+        <path class="i-play" d="M8 5l11 7-11 7z"></path>
       </svg>
-      <Image
-        src={wrap}
-        alt={portada.altShawarma}
-        widths={[320, 500]}
-        sizes="(min-width: 768px) 440px, 250px"
-        loading="eager"
-        fetchpriority="high"
-        class="shawarma"
-      />
+    </button>
+
+    <div class="greca borde text-amarillo" aria-hidden="true"></div>
+  </div>
+
+  <div class="mostrador sobre-claro">
+    <div class="ancho">
+      <SelectorCarne client:load />
     </div>
-  </div>
-
-  <div class="p-selector">
-    <SelectorCarne client:load trompoSrc={trompoChico.src} />
-  </div>
-
-  <div class="p-acciones-movil md:hidden">
-    <a href="#carta" class="boton boton-secundario w-full">Ver la carta</a>
-    <p class="mt-4 text-base font-semibold">{portada.entrega}</p>
-    <p class="mt-1 text-base">{negocio.ciudad}, de {negocio.horario}</p>
   </div>
 </section>
 
 <script>
-  // "Pedir ahora" lleva al selector y deja el foco en la carne elegida.
-  document.querySelector("[data-ir-selector]")?.addEventListener("click", (e) => {
-    e.preventDefault();
-    const selector = document.getElementById("selector")!;
-    selector.scrollIntoView({ block: "nearest" });
-    selector.querySelector<HTMLInputElement>("input:checked")?.focus({ preventScroll: true });
+  const portada = document.getElementById("inicio")!;
+  const video = portada.querySelector("video")!;
+  const boton = portada.querySelector<HTMLButtonElement>(".pausa")!;
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+  // La persona manda: si lo pausa, no vuelve a arrancar solo.
+  let quiere = !sinMovimiento && !ahorro;
+  let aLaVista = true;
+  let cargada = false;
+
+  const rotular = () => {
+    boton.dataset.estado = quiere ? "andando" : "parado";
+    boton.setAttribute("aria-label", quiere ? "Pausar el video" : "Reproducir el video");
+  };
+  const aplicar = () => {
+    rotular();
+    if (!cargada) return;
+    if (!quiere || !aLaVista) {
+      video.pause();
+      return;
+    }
+    if (!video.getAttribute("src")) {
+      video.src = matchMedia(video.dataset.vertical!).matches ? video.dataset.movil! : video.dataset.pc!;
+    }
+    video.muted = true;
+    video.play().catch((error: DOMException) => {
+      // Si el navegador no permite el inicio automático, queda la foto fija.
+      if (error.name !== "NotAllowedError") return;
+      quiere = false;
+      rotular();
+    });
+  };
+
+  video.addEventListener("playing", () => video.classList.add("visible"));
+  boton.addEventListener("click", () => {
+    quiere = !quiere;
+    cargada = true;
+    aplicar();
   });
+  boton.hidden = false;
+  rotular();
+
+  new IntersectionObserver(([e]) => {
+    aLaVista = e.isIntersecting;
+    aplicar();
+  }).observe(portada);
+
+  // El video se descarga después de lo necesario para ver y pedir.
+  const alCargar = () => {
+    cargada = true;
+    aplicar();
+  };
+  if (document.readyState === "complete") alCargar();
+  else window.addEventListener("load", alCargar, { once: true });
+
+  // Entrada del titular: una sola vez, cuando ya no la tapa la pantalla de carga.
+  const entrar = () => portada.classList.add("entrar");
+  const carga = document.querySelector<HTMLDialogElement>("#carga");
+  if (carga?.open) carga.addEventListener("close", entrar, { once: true });
+  else entrar();
 </script>
 
 <style>
   .portada {
-    display: grid;
-    grid-template-areas: "titular" "arco" "selector" "movil";
-    gap: 0.75rem;
-    padding-bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    /* Pasa por debajo de la cabecera, que aquí es transparente. */
+    margin-top: calc(-1 * var(--alto-cabecera));
+    height: 100svh;
+    min-height: 40rem;
+    background: var(--color-tinta);
+  }
+  .escena {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: var(--color-crema);
+    isolation: isolate;
+  }
+  .medios {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .medios img,
+  .medios video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  .medios video {
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+  .medios video.visible {
+    opacity: 1;
+  }
+  /* El color cálido ya viene grabado en el video y su foto fija: filtrarlo en
+     vivo frenaba la reproducción. Aquí solo van capas ligeras.
+     Tinte vino de la marca y bordes oscurecidos hacia el centro de la carne. */
+  .capa-color,
+  .capa-grano {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .capa-color {
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 75% 70% at 50% 42%, transparent 30%, rgb(24 5 8 / 0.62) 100%),
+      linear-gradient(rgb(110 18 22 / 0.26), rgb(110 18 22 / 0.26));
+  }
+  .capa-grano {
+    z-index: 2;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+    opacity: 0.07;
+  }
+  /* Velo para que el texto se lea sin apagar la carne. */
+  .medios::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(to top, rgb(24 5 8 / 0.95) 0%, rgb(24 5 8 / 0.82) 28%, rgb(24 5 8 / 0.35) 46%, transparent 62%);
+  }
+
+  .texto {
+    padding-bottom: 2.25rem;
     text-align: center;
   }
-  .p-titular {
-    grid-area: titular;
+  h1 {
+    font-size: clamp(2.75rem, 13vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--color-crema);
+    text-shadow: 0 2px 24px rgb(24 5 8 / 0.55);
   }
-  .p-arco {
-    grid-area: arco;
+  /* Cada línea sube desde detrás de su propio borde. */
+  .linea {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.06em 0.12em;
+    margin-block: -0.03em -0.08em;
   }
-  .p-selector {
-    grid-area: selector;
-    display: flex;
-    justify-content: center;
-    text-align: left;
+  .linea > span {
+    display: block;
   }
-  .p-acciones {
-    grid-area: acciones;
+  .ultima {
+    color: var(--color-amarillo);
   }
-  .p-acciones-movil {
-    grid-area: movil;
+  .apoyo {
+    margin-top: 0.5rem;
+    font-weight: 800;
   }
-  .p-arco :global(.shawarma) {
-    position: absolute;
-    width: 104%;
-    max-width: 440px;
-    height: auto;
-    left: 50%;
-    top: 60%;
-    transform: translate(-50%, -50%);
-    filter: saturate(1.2) contrast(1.05)
-      drop-shadow(0 18px 14px rgb(42 10 16 / 0.45));
+  .ver-carta {
+    margin-top: 0.75rem;
+    min-height: 2.75rem;
+    border-color: var(--color-crema);
+    background: rgb(24 5 8 / 0.4);
+    color: var(--color-crema);
+  }
+  .ver-carta:hover {
+    background: var(--color-crema);
+    color: var(--color-tinta);
+  }
+  .datos {
+    margin-top: 0.625rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .datos span {
+    display: block;
   }
 
-  @media (min-width: 768px) {
-    .portada {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas:
-        "titular titular"
-        "acciones arco"
-        "selector arco";
-      grid-template-rows: auto auto auto;
-      column-gap: 2rem;
-      row-gap: 1.5rem;
-      align-items: start;
-      padding-top: 1rem;
+  .pausa {
+    position: absolute;
+    top: calc(var(--alto-cabecera) + 0.25rem);
+    right: var(--margen);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid rgb(255 244 214 / 0.7);
+    border-radius: 999px;
+    background: rgb(24 5 8 / 0.55);
+    cursor: pointer;
+  }
+  .pausa[hidden] {
+    display: none;
+  }
+  .pausa svg {
+    width: 1.1rem;
+    fill: var(--color-crema);
+  }
+  .pausa:global([data-estado="andando"]) .i-play,
+  .pausa:global([data-estado="parado"]) .i-pausa {
+    display: none;
+  }
+
+  .borde {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+  }
+  .mostrador {
+    background: var(--color-amarillo);
+    color: var(--color-tinta);
+    padding-block: 0.5rem 1rem;
+  }
+
+  @media (min-width: 1024px) and (orientation: landscape) {
+    .escena {
+      align-items: center;
+    }
+    /* El video se corre a la izquierda y deja el humo para el titular. */
+    .medios img,
+    .medios video {
+      left: -15%;
+      width: 116%;
+      max-width: none;
+      object-position: 50% 62%;
+    }
+    .capa-color {
+      background:
+        radial-gradient(ellipse 70% 85% at 38% 48%, transparent 28%, rgb(24 5 8 / 0.66) 100%),
+        linear-gradient(rgb(110 18 22 / 0.26), rgb(110 18 22 / 0.26));
+    }
+    .medios::after {
+      background: linear-gradient(270deg, rgb(24 5 8 / 0.94) 0%, rgb(24 5 8 / 0.82) 26%, rgb(24 5 8 / 0.4) 42%, transparent 56%);
+    }
+    .texto {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: var(--alto-cabecera);
+      padding-bottom: 1.5rem;
       text-align: left;
     }
-    .p-arco {
-      align-self: end;
-      margin-bottom: -5rem;
+    .columna {
+      width: min(40%, 34rem);
     }
-    .p-selector {
-      justify-content: flex-start;
+    h1 {
+      font-size: clamp(3.25rem, 5.7vw, 6rem);
+    }
+    .apoyo {
+      margin-top: 1.25rem;
+      font-size: 1.375rem;
+    }
+    .ver-carta {
+      margin-top: 1.5rem;
+      min-height: 3.25rem;
+    }
+    .datos {
+      margin-top: 1.5rem;
+    }
+    .pausa {
+      top: auto;
+      bottom: 2.5rem;
+    }
+    .mostrador {
+      padding-block: 0.5rem 1.25rem;
     }
   }
 
-  @media (min-width: 1280px) {
-    .portada {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 0.8fr);
-      grid-template-areas:
-        ". arco selector"
-        "titular arco selector"
-        "acciones arco selector"
-        ". arco selector";
-      grid-template-rows: 1fr auto auto 1fr;
-      row-gap: 0;
-      padding-top: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    .portada:global(.entrar) .linea > span {
+      animation: subir-linea 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    .p-titular h1 {
-      /* Dos líneas: "Tu shawarma / favorito". */
-      font-size: clamp(4.5rem, 5.4vw, 5.25rem);
+    .portada:global(.entrar) .ultima > span {
+      animation-delay: 110ms;
     }
-    .p-acciones {
-      margin-top: 2rem;
-    }
-    .p-selector {
-      align-self: center;
-      justify-content: flex-end;
+  }
+  @keyframes subir-linea {
+    from {
+      transform: translateY(110%);
     }
   }
 </style>

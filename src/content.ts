@@ -50,6 +50,7 @@ export const enlaces = [
 ];
 
 export const portada = {
+  altVideo: "Un cuchillo corta láminas de carne de un trompo que se asa junto al fuego.",
   titular: "Tu shawarma favorito", // [CONFIRMAR ESLOGAN]
   apoyo: "El trompo ya está girando.",
   entrega: "Delivery o recojo en tienda. Pides por WhatsApp.",

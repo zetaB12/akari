@@ -29,6 +29,7 @@
 @layer base {
   :root {
     --alto-cabecera: 5rem;
+    --margen: clamp(1rem, 2.5vw, 2.5rem); /* cabecera y portada, de borde a borde */
   }
   @media (min-width: 768px) {
     :root {
@@ -123,6 +124,11 @@
     padding-inline: clamp(1rem, 4vw, 4rem);
   }
 
+  .ancho {
+    width: 100%;
+    padding-inline: var(--margen);
+  }
+
   .boton {
     display: inline-flex;
     align-items: center;
@@ -158,12 +164,6 @@
     background: var(--color-crema);
   }
 
-  /* Ventana del asador: foto real de los quemadores encendidos de Akari. */
-  .brasa {
-    background: var(--color-tinta) url("../assets/quemadores.jpg") center / cover;
-    box-shadow: inset 0 -1.5rem 1.5rem -0.75rem var(--color-brasa);
-  }
-
   /* Greca escalonada, como la del mural. Hereda el color del texto. */
   .greca {
     height: 24px;
@@ -192,6 +192,19 @@
     z-index: 30;
     height: var(--alto-cabecera);
     background: var(--color-amarillo);
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+  /* Sobre el video de portada: transparente, con un velo para que se lea. */
+  .cabecera.sobre-video {
+    background: linear-gradient(to bottom, rgb(24 5 8 / 0.78), rgb(24 5 8 / 0));
+    color: var(--color-crema);
+  }
+  .cabecera.sobre-video :focus-visible {
+    outline-color: var(--color-crema);
+  }
+  .cabecera.sobre-video button {
+    background: var(--color-crema);
+    color: var(--color-tinta);
   }
 
   /* ---------- Carta ---------- */
