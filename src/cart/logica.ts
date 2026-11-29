@@ -73,8 +73,14 @@ export const quitar = (lineas: Linea[], clave: string) =>
 // Se suma en céntimos para no arrastrar errores de decimales.
 const centimos = (soles: number) => Math.round(soles * 100);
 
-export function precioUnitario(productoId: string, extrasIds: string[]): number {
-  const base = centimos(productoPorId(productoId)?.precio ?? 0);
+/** Precio sin extras: algunos sabores tienen el suyo. */
+export function precioBase(productoId: string, sabor = ""): number {
+  const p = productoPorId(productoId);
+  return p?.preciosPorSabor?.[sabor] ?? p?.precio ?? 0;
+}
+
+export function precioUnitario(productoId: string, extrasIds: string[], sabor = ""): number {
+  const base = centimos(precioBase(productoId, sabor));
   const adicionales = extras
     .filter((e) => extrasIds.includes(e.id))
     .reduce((suma, e) => suma + centimos(e.precio), 0);
@@ -82,7 +88,7 @@ export function precioUnitario(productoId: string, extrasIds: string[]): number 
 }
 
 export const subtotal = (l: Linea) =>
-  (centimos(precioUnitario(l.productoId, l.extras)) * l.cantidad) / 100;
+  (centimos(precioUnitario(l.productoId, l.extras, l.sabor)) * l.cantidad) / 100;
 
 export const total = (lineas: Linea[]) =>
   lineas.reduce((suma, l) => suma + centimos(subtotal(l)), 0) / 100;

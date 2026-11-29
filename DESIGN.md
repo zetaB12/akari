@@ -52,6 +52,6 @@ Titular que sube al entrar, aparición de secciones con `animation-timeline`, ta
 ## Do's and Don'ts
 
 - Usar solo datos confirmados; lo que va entre [CORCHETES] no se muestra.
-- No mostrar la foto de un sabor en otro producto: sin foto, va el dibujo.
+- Las fotos de internet son referenciales: se avisa en la carta y se muestran sus créditos. Un shawarma sin foto muestra el dibujo.
 - No usar pixel art, efectos de cómic exagerados ni sombras pesadas.
 - No redibujar el logo con texto.

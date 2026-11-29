@@ -5,7 +5,7 @@ import BotonPedido from "./pedido/BotonPedido.tsx";
 ---
 
 <div class="cabecera">
-<header class="ancho flex h-full items-center justify-between gap-4">
+<header class="ancho flex h-full items-center gap-4 lg:gap-8">
   <a href="#inicio" class="shrink-0 rounded-full">
     <img
       src={logo.src}
@@ -15,8 +15,10 @@ import BotonPedido from "./pedido/BotonPedido.tsx";
       class="size-14 md:size-18"
     />
   </a>
-  <div class="flex items-center gap-4 lg:gap-8">
-  <nav aria-label="Secciones" class="hidden md:block">
+  <nav
+    aria-label="Secciones"
+    class="hidden md:block"
+  >
     <ul class="flex gap-2 lg:gap-6">
       {
         enlaces.map((e) => (
@@ -32,10 +34,21 @@ import BotonPedido from "./pedido/BotonPedido.tsx";
       }
     </ul>
   </nav>
-  <BotonPedido client:load />
+  <div class="ml-auto shrink-0">
+    <BotonPedido client:load />
   </div>
 </header>
   <svg viewBox="0 0 1440 12" preserveAspectRatio="none" aria-hidden="true" class="text-rojo pointer-events-none absolute inset-x-0 top-full h-3 w-full">
     <path fill="currentColor" d="M0 0H1440V3C1180 14 940 0 700 6S240 14 0 5Z"></path>
   </svg>
 </div>
+
+<!-- Transparente mientras se está arriba; roja al bajar. Sin JavaScript queda roja. -->
+<script is:inline>
+  (() => {
+    const cabecera = document.querySelector(".cabecera");
+    const revisar = () => cabecera.classList.toggle("sobre-video", scrollY < 40);
+    revisar();
+    addEventListener("scroll", revisar, { passive: true });
+  })();
+</script>

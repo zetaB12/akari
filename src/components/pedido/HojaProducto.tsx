@@ -6,7 +6,7 @@ import {
   formatoSoles,
   type Producto,
 } from "../../content";
-import { MAX_NOTA, precioUnitario, sinOpciones } from "../../cart/logica";
+import { MAX_NOTA, precioBase, precioUnitario, sinOpciones } from "../../cart/logica";
 import { agregarAlPedido, cerrarHoja } from "../../cart/almacen";
 import Cantidad from "./Cantidad";
 
@@ -23,6 +23,8 @@ function Opcion(props: {
   marcada: boolean;
   bloqueada?: boolean;
   precio?: number;
+  /** Precio propio de la opción (no es un adicional). */
+  cuesta?: number;
   alCambiar: () => void;
 }) {
   return (
@@ -38,6 +40,9 @@ function Opcion(props: {
       <span className="flex-1">{props.texto}</span>
       {props.precio !== undefined && (
         <span className="tabular-nums">+ {formatoSoles(props.precio)}</span>
+      )}
+      {props.cuesta !== undefined && (
+        <span className="tabular-nums">{formatoSoles(props.cuesta)}</span>
       )}
     </label>
   );
@@ -74,7 +79,9 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
     agregarAlPedido(producto.id, opciones, cantidad);
   };
 
-  const monto = precioUnitario(producto.id, opciones.extras) * cantidad;
+  const monto = precioUnitario(producto.id, opciones.extras, opciones.sabor) * cantidad;
+  // Si el precio depende del sabor, no se muestra un monto antes de escogerlo.
+  const faltaSaberPrecio = !!producto.preciosPorSabor && !opciones.sabor;
   const mensajeError = error && (
     <p role="alert" className="mt-2 font-extrabold text-rojo">
       {error}
@@ -128,6 +135,7 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
                 tipo="radio"
                 nombre="sabor"
                 texto={s}
+                cuesta={producto.preciosPorSabor && precioBase(producto.id, s)}
                 marcada={opciones.sabor === s}
                 alCambiar={() => {
                   setError("");
@@ -202,7 +210,13 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
       <div className="flex flex-wrap items-center gap-3 border-t-2 border-tinta/15 p-4">
         <Cantidad valor={cantidad} nombre={producto.nombre} alCambiar={setCantidad} />
         <button type="submit" className="boton boton-principal min-w-40 flex-1 flex-wrap gap-x-2 border-tinta! px-3!">
-          <span>Agregar ·</span> <span className="whitespace-nowrap">{formatoSoles(monto)}</span>
+          {faltaSaberPrecio ? (
+            "Agregar"
+          ) : (
+            <>
+              <span>Agregar ·</span> <span className="whitespace-nowrap">{formatoSoles(monto)}</span>
+            </>
+          )}
         </button>
       </div>
     </form>

@@ -208,6 +208,17 @@
   .cabecera :focus-visible {
     outline-color: var(--color-crema);
   }
+  .cabecera,
+  .cabecera > svg {
+    transition: background-color 250ms ease, opacity 250ms ease;
+  }
+  /* Arriba del todo: transparente, con un velo suave para que se lea. */
+  .cabecera.sobre-video {
+    background: linear-gradient(to bottom, rgb(24 5 8 / 0.6), rgb(24 5 8 / 0));
+  }
+  .cabecera.sobre-video > svg {
+    opacity: 0;
+  }
   .insignia {
     display: grid;
     place-items: center;

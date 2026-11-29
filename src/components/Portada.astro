@@ -171,8 +171,10 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   .portada {
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--alto-cabecera));
-    min-height: 35rem;
+    /* Pasa por detrás de la cabecera, que arriba es transparente. */
+    margin-top: calc(-1 * var(--alto-cabecera));
+    height: 100svh;
+    min-height: 40rem;
     background: var(--color-crema);
   }
   .escena {
@@ -291,9 +293,9 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   .trazos {
     position: absolute;
     top: -0.3em;
-    left: calc(100% - 0.16em);
-    width: 0.62em;
-    height: 0.62em;
+    left: calc(100% - 0.22em);
+    width: 0.56em;
+    height: 0.56em;
     overflow: visible;
     fill: none;
     stroke: var(--color-amarillo);
@@ -332,7 +334,7 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
 
   .pausa {
     position: absolute;
-    top: 0.75rem;
+    top: calc(var(--alto-cabecera) + 0.5rem);
     right: var(--margen);
     display: grid;
     place-items: center;
@@ -363,7 +365,7 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
 
   @media (min-width: 1024px) and (orientation: landscape) {
     .portada {
-      min-height: 33rem;
+      min-height: 39rem;
     }
     .escena {
       align-items: center;
@@ -398,7 +400,7 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
     .texto {
       display: flex;
       justify-content: flex-start;
-      padding-block: 1rem 2.5rem;
+      padding-block: var(--alto-cabecera) 2.5rem;
       padding-left: clamp(2rem, 7vw, 8rem);
       text-align: left;
     }

@@ -34,7 +34,8 @@ Akari: shawarma fusión árabe-peruana en Trujillo, Perú. El Shawarma Triple (p
 
 - Carta, precios, opciones, carrito, validaciones y formato del mensaje: secciones 7 y 8 del brief. Los precios van en soles en `src/content.ts`.
 - Cremas: el cliente escoge las que quiera entre ajo, tocino, huancaína y rocoto, sin costo; los S/ 2.00 son por una porción adicional. El Mixto admite cualquier par, incluido Res + Cerdo, a S/ 19.00 (confirmado por el usuario el 2026-11-27).
-- Pendientes: [MEDIOS DE PAGO] (no mostrar el campo hasta confirmarlos), [PRECIO DE RES: 21.00, más que el Triple], [OTROS SABORES DE GASEOSA], [PRESENTACIÓN DE CRUSH/FANTA/SPRITE A 3.00 Y 3.50], [SABORES DE ALOE Y AGUAS], [VIGENCIA DE LA PROMO DÚO MIXTO, S/ 45.00].
+- Gaseosas (confirmado por el usuario el 2026-11-29): Coca-Cola e Inca Kola S/ 4.00, Crush S/ 3.00, Fanta y Sprite S/ 3.50.
+- Pendientes: [MEDIOS DE PAGO] (no mostrar el campo hasta confirmarlos), [PRECIO DE RES: 21.00, más que el Triple], [OTROS SABORES DE GASEOSA], [SABORES DE ALOE Y AGUAS], [VIGENCIA DE LA PROMO DÚO MIXTO, S/ 45.00].
 - Stack existente: Astro, React, TypeScript y Tailwind CSS v4. El brief suma GSAP (ScrollTrigger) y pide respetar el stack existente.
 - El brief fija arquitectura, fases con pausa, rendimiento (Lighthouse 90+) y SEO (`es-PE`, Open Graph, JSON-LD `Restaurant` solo con datos confirmados).
 

@@ -75,7 +75,6 @@ test("descarta datos dañados o productos que no se pueden pedir", () => {
       JSON.stringify([
         null,
         { ...base, productoId: "no-existe" },
-        { ...base, productoId: "crush-fanta-sprite" },
         { ...base, productoId: "shawarma-mixto", carnes: ["res"] },
         { ...base, productoId: "natural", sabor: "Fresa" },
         { ...base, productoId: "aloe", cantidad: -2 },

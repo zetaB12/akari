@@ -11,8 +11,14 @@ import { sinOpciones } from "../cart/logica";
 import { enlaceWhatsApp } from "../cart/mensaje";
 import { abrirHoja, agregarAlPedido, useAlmacen } from "../cart/almacen";
 import ListaPedido from "./pedido/ListaPedido";
-import { fotos } from "../fotos";
+import { creditosFotos, fotos } from "../fotos";
 import dibujo from "../assets/carta/dibujo-shawarma.svg";
+
+/** Con varios precios por sabor, la tarjeta anuncia el menor. */
+function precioDeTarjeta(p: Producto) {
+  if (!p.preciosPorSabor) return formatoSoles(p.precio!);
+  return `Desde ${formatoSoles(Math.min(p.precio!, ...Object.values(p.preciosPorSabor)))}`;
+}
 
 function Tarjeta({ p }: { p: Producto }) {
   const conHoja = p.shawarma || !!p.sabores;
@@ -21,7 +27,7 @@ function Tarjeta({ p }: { p: Producto }) {
 
   return (
     <li className="tarjeta">
-      {p.shawarma && (
+      {(fotos[p.id] || p.shawarma) && (
         <div className="foto-tarjeta">
           {fotos[p.id] ? (
             // El nombre del producto ya describe la foto.
@@ -46,7 +52,7 @@ function Tarjeta({ p }: { p: Producto }) {
         <p className="mt-2 text-base">{p.descripcion}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           <p className={`font-titular text-rojo tabular-nums ${pedible ? "text-2xl" : "text-xl"}`}>
-            {pedible ? formatoSoles(p.precio!) : p.precioTexto}
+            {pedible ? precioDeTarjeta(p) : p.precioTexto}
           </p>
           {pedible ? (
             // El pseudoelemento hace que toda la tarjeta responda al toque.
@@ -83,6 +89,30 @@ const lineasExtras = [
   { nombre: "Porción extra de crema", detalle: "Ajo, tocino, huancaína o rocoto.", grupo: "crema" },
   { nombre: "Papas al hilo", detalle: "Porción extra.", grupo: "papas" },
 ];
+
+function CreditosFotos() {
+  const enlace = "underline underline-offset-2";
+  return (
+    <details className="mt-6 text-sm">
+      <summary className="flex min-h-11 cursor-pointer items-center font-extrabold">Créditos de las fotos</summary>
+      <p>Recortadas y ajustadas. Cada una conserva la licencia indicada.</p>
+      <ul className="mt-2 space-y-1">
+        {creditosFotos.map((f) => (
+          <li key={f.pagina} className="break-words">
+            {productos.find((p) => p.id === f.productoId)?.nombre}:{" "}
+            <a href={f.pagina} target="_blank" rel="noopener" className={enlace}>
+              {f.titulo}
+            </a>
+            , de {f.autor},{" "}
+            <a href={f.enlaceLicencia} target="_blank" rel="noopener" className={enlace}>
+              {f.licencia}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 function useCategoriaVisible() {
   const [visible, setVisible] = useState<CategoriaId>("shawarmas");
@@ -174,6 +204,7 @@ export default function Carta() {
             )}
           </section>
         ))}
+        <CreditosFotos />
       </div>
 
       <aside

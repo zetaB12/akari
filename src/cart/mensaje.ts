@@ -1,6 +1,6 @@
 // Datos del pedido, validación y mensaje de WhatsApp. Lógica pura.
 import { extras, cremas, carnes, negocio, productoPorId } from "../content.ts";
-import { total, type Linea } from "./logica.ts";
+import { precioBase, total, type Linea } from "./logica.ts";
 
 export type Entrega = "delivery" | "recojo";
 
@@ -45,7 +45,7 @@ function lineaDelMensaje(l: Linea): string[] {
     lista.filter((x) => ids.includes(x.id)).map((x) => x.nombre).join(", ");
 
   const filas = [
-    `${l.cantidad} x ${nombre}: ${soles(Math.round(p.precio! * 100) * l.cantidad)}`,
+    `${l.cantidad} x ${nombre}: ${soles(Math.round(precioBase(p.id, l.sabor) * 100) * l.cantidad)}`,
   ];
   if (l.carnes.length) filas.push(`   Carnes: ${nombres(l.carnes, carnes)}`);
   if (p.shawarma)

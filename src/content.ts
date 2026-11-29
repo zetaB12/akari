@@ -30,7 +30,6 @@ export const somos = {
 };
 
 export const enlaces = [
-  { texto: "Inicio", href: "#inicio" },
   { texto: "La carta", href: "#carta" },
   { texto: "Nosotros", href: "#somos" },
   { texto: "Ubicación", href: "#ven" },
@@ -112,6 +111,8 @@ export interface Producto {
   sabores?: string[];
   /** Nombre en el mensaje cuando hay sabor. */
   nombreConSabor?: string;
+  /** Sabores que no cuestan lo mismo que `precio`. */
+  preciosPorSabor?: Record<string, number>;
 }
 
 export const productos: Producto[] = [
@@ -183,19 +184,11 @@ export const productos: Producto[] = [
     id: "gaseosa",
     categoria: "bebidas",
     nombre: "Gaseosas",
-    descripcion: "Coca-Cola o Inca Kola.", // [OTROS SABORES]
+    descripcion: "Coca-Cola, Inca Kola, Crush, Fanta o Sprite.", // [OTROS SABORES]
     precio: 4,
-    sabores: ["Coca-Cola", "Inca Kola"],
+    sabores: ["Coca-Cola", "Inca Kola", "Crush", "Fanta", "Sprite"],
     nombreConSabor: "{sabor}",
-  },
-  {
-    id: "crush-fanta-sprite",
-    categoria: "bebidas",
-    nombre: "Crush, Fanta o Sprite",
-    descripcion: "Consulta presentaciones y sabores por WhatsApp.",
-    // [QUÉ PRESENTACIÓN CUESTA CADA PRECIO]
-    // Espacios de no separación para que cada monto no se parta.
-    precioTexto: "S/\u00a03.00 o S/\u00a03.50",
+    preciosPorSabor: { Crush: 3, Fanta: 3.5, Sprite: 3.5 },
   },
   {
     id: "aloe",

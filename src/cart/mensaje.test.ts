@@ -82,3 +82,16 @@ test("el enlace codifica el mensaje completo", () => {
   assert.equal(url.host + url.pathname, "wa.me/51928600705");
   assert.equal(url.searchParams.get("text"), texto);
 });
+
+test("cada gaseosa cobra el precio de su sabor", () => {
+  let l: Linea[] = [];
+  for (const sabor of ["Coca-Cola", "Inca Kola", "Crush", "Fanta", "Sprite"])
+    l = agregar(l, "gaseosa", con({ sabor }), 2);
+  const m = armarMensaje(l, { ...datosVacios, nombre: "Ana", entrega: "recojo" });
+  assert.match(m, /2 x Coca-Cola: S\/ 8\.00/);
+  assert.match(m, /2 x Inca Kola: S\/ 8\.00/);
+  assert.match(m, /2 x Crush: S\/ 6\.00/);
+  assert.match(m, /2 x Fanta: S\/ 7\.00/);
+  assert.match(m, /2 x Sprite: S\/ 7\.00/);
+  assert.match(m, /\*Total productos: S\/ 36\.00\*/);
+});
