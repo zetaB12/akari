@@ -202,10 +202,6 @@
   .cabecera.sobre-video :focus-visible {
     outline-color: var(--color-crema);
   }
-  .cabecera.sobre-video button {
-    background: var(--color-crema);
-    color: var(--color-tinta);
-  }
 
   /* ---------- Carta ---------- */
   .categorias {
