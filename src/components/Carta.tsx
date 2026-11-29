@@ -32,7 +32,7 @@ function Tarjeta({ p }: { p: Producto }) {
         </div>
       )}
       <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
-        <h4 className="text-producto leading-tight text-balance text-rojo-hondo">{p.nombre}</h4>
+        <h4 className="text-producto leading-tight text-balance text-rojo">{p.nombre}</h4>
         {p.etiqueta && (
           <p className="sello">
             {p.etiqueta === "El más pedido" && (

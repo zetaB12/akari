@@ -11,7 +11,6 @@
   --color-tinta: #5a1008; /* marrón oscuro: texto y contraste */
   --color-blanco: #fffbf2; /* tarjetas */
   --color-brasa: #e9430b; /* naranja: fondos y detalles, no texto pequeño */
-  --color-rojo-hondo: #7d0b16; /* cabecera, pie y estados activos */
   --color-wsp: #25d366; /* solo el botón de WhatsApp */
   --color-wsp-tinta: #08210f;
 
@@ -78,10 +77,10 @@
   }
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-rojo-hondo) transparent;
+    scrollbar-color: var(--color-rojo) transparent;
   }
   html {
-    scrollbar-color: var(--color-rojo-hondo) var(--color-crema);
+    scrollbar-color: var(--color-rojo) var(--color-crema);
   }
   .opcion input {
     appearance: none;
@@ -203,7 +202,7 @@
     top: 0;
     z-index: 30;
     height: var(--alto-cabecera);
-    background: var(--color-rojo-hondo);
+    background: var(--color-rojo);
     color: var(--color-crema);
   }
   .cabecera :focus-visible {
@@ -322,7 +321,7 @@
     inset: 0;
   }
   .agregar-tarjeta:active {
-    background: var(--color-rojo-hondo);
+    background: var(--color-tinta);
   }
   .panel-pedido {
     position: sticky;

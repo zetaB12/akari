@@ -215,19 +215,6 @@ export const productos: Producto[] = [
 
 export const productoPorId = (id: string) => productos.find((p) => p.id === id);
 
-/* ---------- Selector de la portada ---------- */
-
-export type CarneId = "pollo" | "res" | "cerdo" | "triple";
-
-export const selectorCarnes: { id: CarneId; corto: string }[] = [
-  { id: "pollo", corto: "Pollo" },
-  { id: "res", corto: "Res" },
-  { id: "cerdo", corto: "Cerdo" },
-  { id: "triple", corto: "Triple" },
-];
-
-export const carneInicial: CarneId = "triple";
-
 export const textosPedido = {
   delivery: "El costo de delivery se confirma por WhatsApp.",
   vacio: "Tu pedido está vacío. El trompo ya está girando.",

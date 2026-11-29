@@ -4,7 +4,6 @@ colors:
   amarillo: "#fbcb21"
   naranja: "#e9430b"
   rojo: "#a80f1f"
-  rojo-hondo: "#7d0b16"
   tinta: "#5a1008"
   crema: "#fff1d5"
   blanco: "#fffbf2"
@@ -23,11 +22,10 @@ typography:
 ## Colors
 
 - **Amarillo:** botones principales, promos, sellos y franja final.
-- **Rojo:** precios, títulos y botones de acción en la carta.
-- **Rojo hondo:** cabecera, pie y estados activos (tono añadido a la paleta pedida).
+- **Rojo:** el único rojo. Cabecera, pie, secciones, botones, precios y títulos. No añadir otros tonos de rojo.
 - **Naranja (token `brasa`):** fondos y detalles gráficos. No se usa en texto pequeño.
 - **Crema:** fondo de lectura. **Blanco cálido:** tarjetas.
-- **Tinta (marrón):** texto y contraste.
+- **Tinta (marrón):** texto, contraste, contorno del titular y botón presionado.
 - **Verde WhatsApp:** solo el botón que envía el pedido armado.
 - La portada usa un marrón casi negro (`#180508`) detrás del video.
 
@@ -37,7 +35,7 @@ Lilita One para títulos, precios y botones principales. Nunito Sans para el res
 
 ## Layout
 
-Orden: cabecera, portada con selector de carne, carta, "¿Por qué elegir Akari?", "Más que un shawarma", ubicación, llamada a pedir y pie. Desde 1024px la carta muestra el panel "Tu pedido" fijo; en pantallas chicas hay barra inferior y pedido a pantalla completa.
+Orden: cabecera, portada, carta, "¿Por qué elegir Akari?", "Más que un shawarma", ubicación, llamada a pedir y pie. Desde 1024px la carta muestra el panel "Tu pedido" fijo; en pantallas chicas hay barra inferior y pedido a pantalla completa.
 
 ## Shapes and components
 
