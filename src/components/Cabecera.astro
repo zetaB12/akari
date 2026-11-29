@@ -23,7 +23,7 @@ import BotonPedido from "./pedido/BotonPedido.tsx";
           <li>
             <a
               href={e.href}
-              class="flex min-h-11 items-center px-2 text-base font-extrabold underline-offset-8 hover:underline"
+              class="flex min-h-11 items-center px-2 text-base font-extrabold underline decoration-transparent decoration-4 underline-offset-8 hover:decoration-amarillo"
             >
               {e.texto}
             </a>
@@ -35,14 +35,7 @@ import BotonPedido from "./pedido/BotonPedido.tsx";
   <BotonPedido client:load />
   </div>
 </header>
+  <svg viewBox="0 0 1440 12" preserveAspectRatio="none" aria-hidden="true" class="text-rojo-hondo pointer-events-none absolute inset-x-0 top-full h-3 w-full">
+    <path fill="currentColor" d="M0 0H1440V3C1180 14 940 0 700 6S240 14 0 5Z"></path>
+  </svg>
 </div>
-
-<!-- Transparente mientras se está sobre la portada; amarilla al bajar. Sin JavaScript queda amarilla. -->
-<script is:inline>
-  (() => {
-    const cabecera = document.querySelector(".cabecera");
-    const revisar = () => cabecera.classList.toggle("sobre-video", scrollY < 40);
-    revisar();
-    addEventListener("scroll", revisar, { passive: true });
-  })();
-</script>

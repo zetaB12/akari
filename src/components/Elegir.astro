@@ -1,0 +1,40 @@
+---
+// Solo atributos confirmados en la carta y en el contenido del negocio.
+import dibujo from "../assets/carta/dibujo-shawarma.svg";
+import Destellos from "./Destellos.astro";
+import Icono from "./Icono.astro";
+import Onda from "./Onda.astro";
+
+const razones = [
+  { icono: "fuego", titulo: "Trompo de tres capas", detalle: "Se asa junto al fuego." },
+  { icono: "crema", titulo: "Tus cremas, sin costo", detalle: "Ajo, tocino, huancaína y rocoto." },
+  { icono: "moto", titulo: "Delivery o recojo", detalle: "Pides por WhatsApp." },
+] as const;
+---
+
+<section aria-labelledby="titulo-elegir" class="sobre-oscuro bg-rojo text-crema">
+  <Onda clase="bg-crema text-rojo!" />
+  <div class="contenedor aparece grid items-center gap-6 py-10 md:grid-cols-[auto_1fr] md:gap-12 md:py-14">
+    <img src={dibujo.src} alt="" width="200" height="240" loading="lazy" class="mx-auto h-40 w-auto md:h-60" />
+    <div class="text-center">
+      <div class="flex items-start justify-center gap-2">
+        <h2 id="titulo-elegir" class="text-h2 leading-tight">
+          ¿Por qué elegir <span class="text-amarillo">Akari?</span>
+        </h2>
+        <Destellos clase="-scale-x-100 max-sm:hidden" />
+      </div>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x-2 sm:divide-crema/30">
+        {
+          razones.map((r) => (
+            <li class="flex flex-col items-center px-3">
+              <Icono nombre={r.icono} clase="size-11 text-amarillo" />
+              <h3 class="mt-2 text-2xl leading-tight">{r.titulo}</h3>
+              <p class="mt-1 text-base">{r.detalle}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <Onda clase="rotate-180 bg-crema text-rojo!" />
+</section>

@@ -32,7 +32,7 @@ const restaurante = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={descripcion} />
-    <meta name="theme-color" content="#F7C61C" />
+    <meta name="theme-color" content="#7D0B16" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{titulo}</title>
@@ -49,11 +49,6 @@ const restaurante = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(restaurante)} />
   </head>
   <body>
-    <svg width="0" height="0" class="absolute" aria-hidden="true">
-      <clipPath id="arco-apuntado" clipPathUnits="objectBoundingBox">
-        <path d="M0 1V0.26C0 0.15 0.31 0.13 0.5 0C0.69 0.13 1 0.15 1 0.26V1Z"></path>
-      </clipPath>
-    </svg>
     <slot />
   </body>
 </html>

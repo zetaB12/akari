@@ -29,7 +29,7 @@ export default function SelectorCarne() {
                 onChange={() => setElegida(c.id)}
                 className="peer sr-only"
               />
-              <span className="flex min-h-12 items-center justify-center rounded-t-3xl rounded-b-lg border-2 border-tinta/60 text-base font-extrabold hover:bg-crema peer-checked:border-rojo peer-checked:bg-rojo peer-checked:text-crema peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tinta">
+              <span className="flex min-h-12 items-center justify-center rounded-t-3xl rounded-b-lg border-2 border-tinta/60 text-base font-extrabold hover:bg-amarillo/40 peer-checked:border-rojo peer-checked:bg-rojo peer-checked:text-crema peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-tinta">
                 {c.corto}
               </span>
             </label>

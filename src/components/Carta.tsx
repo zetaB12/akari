@@ -11,6 +11,8 @@ import { sinOpciones } from "../cart/logica";
 import { enlaceWhatsApp } from "../cart/mensaje";
 import { abrirHoja, agregarAlPedido, useAlmacen } from "../cart/almacen";
 import ListaPedido from "./pedido/ListaPedido";
+import { fotos } from "../fotos";
+import dibujo from "../assets/carta/dibujo-shawarma.svg";
 
 function Tarjeta({ p }: { p: Producto }) {
   const conHoja = p.shawarma || !!p.sabores;
@@ -19,14 +21,25 @@ function Tarjeta({ p }: { p: Producto }) {
 
   return (
     <li className="tarjeta">
-      {/* Tope en arco apuntado. */}
-      <svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true" className="block h-12 w-full">
-        <path d="M0 48C0 20 150 30 200 0C250 30 400 20 400 48Z" fill="var(--color-crema)" />
-      </svg>
-      <div className="flex flex-1 flex-col rounded-b-2xl bg-crema px-5 pt-1 pb-5">
-        <h4 className="text-producto leading-tight text-balance">{p.nombre}</h4>
+      {p.shawarma && (
+        <div className="foto-tarjeta">
+          {fotos[p.id] ? (
+            // El nombre del producto ya describe la foto.
+            <img src={fotos[p.id].src} alt="" width="272" height="124" loading="lazy" />
+          ) : (
+            <img src={dibujo.src} alt="" width="200" height="240" loading="lazy" className="dibujo" />
+          )}
+        </div>
+      )}
+      <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
+        <h4 className="text-producto leading-tight text-balance text-rojo-hondo">{p.nombre}</h4>
         {p.etiqueta && (
-          <p className="mt-2 self-start rounded-full bg-rojo px-3 py-0.5 text-base font-extrabold text-crema">
+          <p className="sello">
+            {p.etiqueta === "El más pedido" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true" className="size-5">
+                <path d="M3 8l5 4 4-7 4 7 5-4-2 11H5z" />
+              </svg>
+            )}
             {p.etiqueta}
           </p>
         )}
@@ -40,12 +53,13 @@ function Tarjeta({ p }: { p: Producto }) {
             <button
               type="button"
               onClick={elegir}
-              aria-label={`${conHoja ? "Elegir" : "Agregar"} ${p.nombre}`}
+              aria-label={`Agregar ${p.nombre}`}
               className="agregar-tarjeta"
             >
-              <svg viewBox="0 0 16 16" className="size-5" aria-hidden="true">
-                <path d="M2 8h12M8 2v12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
+                <path d="M2 3h3l2.5 12h11L21 7H6M9 20h.01M17 20h.01" />
               </svg>
+              Agregar
             </button>
           ) : (
             <a
@@ -118,7 +132,7 @@ export default function Carta() {
                 <a
                   href={`#cat-${c.id}`}
                   aria-current={visible === c.id ? "true" : undefined}
-                  className="flex min-h-11 items-center rounded-t-3xl rounded-b-lg border-2 border-rojo px-4 text-base font-extrabold text-rojo aria-[current]:bg-rojo aria-[current]:text-crema"
+                  className="flex min-h-11 items-center rounded-full border-2 border-rojo px-4 text-base font-extrabold text-rojo aria-[current]:bg-rojo aria-[current]:text-crema"
                 >
                   {c.nombre}
                 </a>
@@ -135,7 +149,7 @@ export default function Carta() {
             {c.id === "extras" ? (
               <>
                 <p className="mt-1">Se agregan al elegir tu shawarma.</p>
-                <ul className="mt-3 divide-y-2 divide-tinta/15 rounded-2xl bg-crema px-5">
+                <ul className="mt-3 divide-y-2 divide-tinta/15 rounded-2xl bg-blanco px-5">
                   {lineasExtras.map((x) => (
                     <li key={x.grupo} className="flex items-baseline justify-between gap-4 py-3">
                       <div>

@@ -3,22 +3,20 @@
 @import "@fontsource/nunito-sans/400.css";
 @import "@fontsource/nunito-sans/600.css";
 @import "@fontsource/nunito-sans/800.css";
-@import "@fontsource/rakkas/400.css";
 
 @theme {
-  --color-rojo: #9e0f25; /* botón principal, títulos y franja de la carta */
-  --color-amarillo: #f7c61c; /* dominante: portada, cabeceras y panel del pedido */
-  --color-crema: #fff4d6; /* tarjetas y texto sobre rojo */
-  --color-tinta: #2a0a10; /* texto principal y pie */
-  --color-blanco: #ffffff; /* fondo de la carta */
-  --color-brasa: #ef4b0d; /* solo fuego, brillos y detalles del logo */
-  --color-rojo-hondo: #771005; /* sombras y estados activos */
+  --color-rojo: #a80f1f; /* acciones, precios y títulos */
+  --color-amarillo: #fbcb21; /* botones principales, promos y destacados */
+  --color-crema: #fff1d5; /* superficies de lectura y texto sobre rojo */
+  --color-tinta: #5a1008; /* marrón oscuro: texto y contraste */
+  --color-blanco: #fffbf2; /* tarjetas */
+  --color-brasa: #e9430b; /* naranja: fondos y detalles, no texto pequeño */
+  --color-rojo-hondo: #7d0b16; /* cabecera, pie y estados activos */
   --color-wsp: #25d366; /* solo el botón de WhatsApp */
   --color-wsp-tinta: #08210f;
 
   --font-titular: "Lilita One", sans-serif;
   --font-texto: "Nunito Sans", sans-serif;
-  --font-capitulo: "Rakkas", serif;
 
   --text-h1: clamp(3.5rem, 1.9rem + 5vw, 7rem); /* 56 a 112 px */
   --text-h2: clamp(2.25rem, 1.5rem + 2.4vw, 4rem); /* 36 a 64 px */
@@ -48,7 +46,7 @@
     }
   }
   body {
-    background: var(--color-amarillo);
+    background: var(--color-crema);
     color: var(--color-tinta);
     font-family: var(--font-texto);
     font-size: var(--text-cuerpo);
@@ -164,24 +162,38 @@
     background: var(--color-crema);
   }
 
-  /* Greca escalonada, como la del mural. Hereda el color del texto. */
-  .greca {
-    height: 24px;
-    background: currentColor;
-    --greca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24'%3E%3Cpath d='M0 24V18H12V12H24V6H30V0H42V6H48V12H60V18H72V24Z'/%3E%3C/svg%3E");
-    mask: var(--greca) repeat-x bottom center / 72px 24px;
+  /* Destellos dibujados junto a los títulos, como en el logo. */
+  .destellos {
+    width: 2.25rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--color-amarillo);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .boton-amarillo {
+    background: var(--color-amarillo);
+    color: var(--color-tinta);
+    font-family: var(--font-titular);
+    font-weight: 400;
+    font-size: 1.25rem;
   }
 
-  /* Foto enmarcada en un arco apuntado. */
-  .arco-foto {
-    overflow: hidden;
-    clip-path: url(#arco-apuntado);
+  /* Aparición suave al bajar; donde no hay soporte, se ve todo desde el inicio. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .aparece {
+        animation: aparece linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
   }
-
-  /* Corte diagonal del alfanje. */
-  .corte {
-    --corte: clamp(1.5rem, 5vw, 4.5rem);
-    clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
   }
 }
 
@@ -191,16 +203,33 @@
     top: 0;
     z-index: 30;
     height: var(--alto-cabecera);
-    background: var(--color-amarillo);
-    transition: background-color 250ms ease, color 250ms ease;
-  }
-  /* Sobre el video de portada: transparente, con un velo para que se lea. */
-  .cabecera.sobre-video {
-    background: linear-gradient(to bottom, rgb(24 5 8 / 0.78), rgb(24 5 8 / 0));
+    background: var(--color-rojo-hondo);
     color: var(--color-crema);
   }
-  .cabecera.sobre-video :focus-visible {
+  .cabecera :focus-visible {
     outline-color: var(--color-crema);
+  }
+  .insignia {
+    display: grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--color-rojo);
+    padding-inline: 0.35rem;
+    color: var(--color-crema);
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .insignia {
+      animation: brinco 360ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+  @keyframes brinco {
+    40% {
+      scale: 1.35;
+    }
   }
 
   /* ---------- Carta ---------- */
@@ -208,7 +237,7 @@
     position: sticky;
     top: var(--alto-cabecera);
     z-index: 10;
-    background: var(--color-blanco);
+    background: var(--color-crema);
     padding-block: 0.5rem;
   }
   .categorias ul {
@@ -229,20 +258,61 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--color-blanco);
+    box-shadow: 0 4px 14px -8px rgb(90 16 8 / 0.35);
+    transition: translate 200ms ease, box-shadow 200ms ease;
   }
-  .tarjeta:has(.agregar-tarjeta):hover > div {
-    box-shadow: 0 6px 12px -6px rgb(42 10 16 / 0.35);
+  .tarjeta:has(.agregar-tarjeta):hover {
+    translate: 0 -3px;
+    box-shadow: 0 12px 20px -12px rgb(90 16 8 / 0.45);
+  }
+  .foto-tarjeta {
+    position: relative;
+    aspect-ratio: 2.2;
+    overflow: hidden;
+    background: var(--color-brasa);
+  }
+  .foto-tarjeta img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .foto-tarjeta img.dibujo {
+    object-fit: contain;
+    padding-block: 0.375rem;
+  }
+  .sello {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    rotate: 3deg;
+    border-radius: 0.75rem;
+    background: var(--color-amarillo);
+    padding: 0.25rem 0.75rem;
+    color: var(--color-tinta);
+    font-size: 1rem;
+    font-weight: 800;
   }
   .agregar-tarjeta {
     display: flex;
-    width: 3rem;
-    height: 3rem;
+    min-height: 2.75rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
+    gap: 0.4rem;
     border-radius: 999px;
     background: var(--color-rojo);
+    padding-inline: 1.125rem;
     color: var(--color-crema);
+    font-size: 1rem;
+    font-weight: 800;
     cursor: pointer;
   }
   /* Toda la tarjeta responde al toque. */
@@ -262,7 +332,7 @@
     flex-direction: column;
     margin-top: 0.5rem;
     overflow: hidden;
-    border-radius: 3rem 3rem 1rem 1rem;
+    border-radius: 1.5rem;
     background: var(--color-amarillo);
     padding: 1.5rem 0.375rem 0.5rem;
   }

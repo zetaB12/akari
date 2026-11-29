@@ -1,0 +1,35 @@
+---
+import { enlaceWhatsApp } from "../cart/mensaje";
+import Destellos from "./Destellos.astro";
+import Icono from "./Icono.astro";
+---
+
+<section aria-labelledby="titulo-pide" class="sobre-claro bg-amarillo text-tinta">
+  <div class="contenedor aparece flex flex-col items-center gap-6 py-10 text-center lg:flex-row lg:justify-between lg:text-left">
+    <div class="flex flex-col items-center gap-4 sm:flex-row">
+      <Icono nombre="moto" clase="size-24 shrink-0 text-rojo" />
+      <div>
+        <h2 id="titulo-pide" class="text-h2 leading-tight">
+          ¡Pide el tuyo <span class="text-rojo">ahora!</span>
+        </h2>
+        <p class="font-extrabold">Delivery o recojo en tienda.</p>
+      </div>
+    </div>
+    <div class="flex flex-col items-center gap-1">
+      <div class="flex items-center gap-3">
+        <a
+          href={enlaceWhatsApp("Hola Akari, quiero hacer un pedido.")}
+          target="_blank"
+          rel="noopener"
+          class="boton boton-principal gap-3"
+        >
+          <Icono nombre="whatsapp" /> Pedir por WhatsApp
+        </a>
+        <Destellos clase="-scale-x-100 stroke-rojo! max-sm:hidden" />
+      </div>
+      <a href="#carta" class="flex min-h-11 items-center text-base font-extrabold underline underline-offset-4">
+        O arma tu pedido en la carta
+      </a>
+    </div>
+  </div>
+</section>

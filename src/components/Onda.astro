@@ -1,0 +1,22 @@
+---
+// Separador curvo con filete amarillo. El relleno toma el color del texto.
+interface Props {
+  clase?: string;
+}
+const { clase = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" class:list={["onda", clase]}>
+  <path fill="var(--color-amarillo)" d="M0 14C170-4 330 40 560 34S980-6 1200 12s200 12 240 4v48H0Z"></path>
+  <path fill="currentColor" d="M0 32C180 14 340 56 570 50S990 14 1200 30s200 10 240 2v32H0Z"></path>
+</svg>
+
+<style>
+  .onda {
+    display: block;
+    width: 100%;
+    height: clamp(1.75rem, 4vw, 3.5rem);
+    color: var(--color-crema);
+    pointer-events: none;
+  }
+</style>

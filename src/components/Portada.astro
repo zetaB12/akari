@@ -1,12 +1,18 @@
 ---
-// Portada de cine: video del trompo a pantalla completa y, abajo, el mostrador
-// amarillo con borde escalonado donde se elige la carne y se agrega al pedido.
+// Portada: video del trompo con el titular a un lado, separador curvo y, abajo,
+// la franja donde se elige la carne y se agrega al pedido.
 import { negocio, portada } from "../content";
 import SelectorCarne from "./SelectorCarne.tsx";
+import Onda from "./Onda.astro";
+import Icono from "./Icono.astro";
 
-// El titular entra en dos líneas: la última palabra va aparte, en amarillo.
-const corte = portada.titular.lastIndexOf(" ");
-const lineas = [portada.titular.slice(0, corte), portada.titular.slice(corte + 1)];
+// El titular entra una palabra por línea; la última va en amarillo.
+const palabras = portada.titular.split(" ");
+const ventajas = [
+  { icono: "moto", texto: "Delivery" },
+  { icono: "tienda", texto: "Recojo en tienda" },
+  { icono: "whatsapp", texto: "Pide por WhatsApp" },
+] as const;
 // Misma condición para la foto fija y para el video: en vertical se usa el recorte centrado.
 const VERTICAL = "(max-width: 767px), (orientation: portrait)";
 ---
@@ -15,8 +21,19 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   <div class="escena sobre-oscuro">
     <div class="medios">
       <picture>
-        <source media={VERTICAL} srcset="/video/hero-movil.webp" width="720" height="926" />
-        <img src="/video/hero-pc.webp" alt={portada.altVideo} width="1600" height="818" fetchpriority="high" />
+        <source
+          media={VERTICAL}
+          srcset="/video/hero-movil.webp"
+          width="720"
+          height="926"
+        />
+        <img
+          src="/video/hero-pc.webp"
+          alt={portada.altVideo}
+          width="1600"
+          height="818"
+          fetchpriority="high"
+        />
       </picture>
       <video
         muted
@@ -27,7 +44,8 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
         tabindex="-1"
         data-vertical={VERTICAL}
         data-pc="/video/hero-pc.mp4"
-        data-movil="/video/hero-movil.mp4"></video>
+        data-movil="/video/hero-movil.mp4"
+      ></video>
       <div class="capa-color"></div>
       <div class="capa-grano"></div>
     </div>
@@ -35,14 +53,30 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
     <div class="texto ancho">
       <div class="columna">
         <h1 id="titular">
-          <span class="linea"><span>{lineas[0]}</span></span>{" "}
-          <span class="linea ultima"><span>{lineas[1]}</span></span>
+          {palabras.map((palabra, i) => (
+            <>
+              <span
+                class:list={["linea", { ultima: i === palabras.length - 1 }]}
+              >
+                <span>{palabra}</span>
+              </span>{" "}
+            </>
+          ))}
         </h1>
         <p class="apoyo">{portada.apoyo}</p>
-        <a href="#carta" class="boton ver-carta">Ver la carta</a>
+        <a href="#carta" class="boton boton-amarillo ver-carta">
+          Ver la carta <span aria-hidden="true">→</span>
+        </a>
+        <ul class="ventajas">
+          {ventajas.map((v) => (
+            <li>
+              <Icono nombre={v.icono} />
+              {v.texto}
+            </li>
+          ))}
+        </ul>
         <p class="datos">
-          {portada.entrega}
-          <span>{negocio.ciudad}, de {negocio.horario}</span>
+          {negocio.ciudad}, de {negocio.horario}
         </p>
       </div>
     </div>
@@ -54,7 +88,7 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
       </svg>
     </button>
 
-    <div class="greca borde text-amarillo" aria-hidden="true"></div>
+    <Onda clase="borde" />
   </div>
 
   <div class="mostrador sobre-claro">
@@ -69,7 +103,9 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   const video = portada.querySelector("video")!;
   const boton = portada.querySelector<HTMLButtonElement>(".pausa")!;
   const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const ahorro = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection?.saveData;
 
   // La persona manda: si lo pausa, no vuelve a arrancar solo.
   let quiere = !sinMovimiento && !ahorro;
@@ -78,7 +114,10 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
 
   const rotular = () => {
     boton.dataset.estado = quiere ? "andando" : "parado";
-    boton.setAttribute("aria-label", quiere ? "Pausar el video" : "Reproducir el video");
+    boton.setAttribute(
+      "aria-label",
+      quiere ? "Pausar el video" : "Reproducir el video",
+    );
   };
   const aplicar = () => {
     rotular();
@@ -88,7 +127,9 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
       return;
     }
     if (!video.getAttribute("src")) {
-      video.src = matchMedia(video.dataset.vertical!).matches ? video.dataset.movil! : video.dataset.pc!;
+      video.src = matchMedia(video.dataset.vertical!).matches
+        ? video.dataset.movil!
+        : video.dataset.pc!;
     }
     video.muted = true;
     video.play().catch((error: DOMException) => {
@@ -132,11 +173,9 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   .portada {
     display: flex;
     flex-direction: column;
-    /* Pasa por debajo de la cabecera, que aquí es transparente. */
-    margin-top: calc(-1 * var(--alto-cabecera));
-    height: 100svh;
+    height: calc(100svh - var(--alto-cabecera));
     min-height: 40rem;
-    background: var(--color-tinta);
+    background: var(--color-crema);
   }
   .escena {
     position: relative;
@@ -146,6 +185,7 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
     align-items: flex-end;
     overflow: hidden;
     color: var(--color-crema);
+    background: #180508;
     isolation: isolate;
   }
   .medios {
@@ -182,7 +222,11 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   .capa-color {
     z-index: 1;
     background:
-      radial-gradient(ellipse 75% 70% at 50% 42%, transparent 40%, rgb(24 5 8 / 0.4) 100%),
+      radial-gradient(
+        ellipse 75% 70% at 50% 42%,
+        transparent 40%,
+        rgb(24 5 8 / 0.4) 100%
+      ),
       linear-gradient(rgb(110 18 22 / 0.1), rgb(110 18 22 / 0.1));
   }
   .capa-grano {
@@ -196,70 +240,78 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
     position: absolute;
     inset: 0;
     z-index: 3;
-    background: linear-gradient(to top, rgb(24 5 8 / 0.95) 0%, rgb(24 5 8 / 0.82) 28%, rgb(24 5 8 / 0.35) 46%, transparent 62%);
+    background: linear-gradient(
+      to top,
+      rgb(24 5 8 / 0.95) 0%,
+      rgb(24 5 8 / 0.82) 28%,
+      rgb(24 5 8 / 0.35) 46%,
+      transparent 62%
+    );
   }
 
   .texto {
-    padding-bottom: 2.25rem;
+    padding-bottom: 2.75rem;
     text-align: center;
   }
   h1 {
-    font-size: clamp(2.75rem, 13vw, 5.5rem);
-    line-height: 1;
-    /* Sticker como el del logo: letra vino, borde amarillo por detrás y sombra
-       sólida, un poco ladeado. */
-    color: var(--color-rojo-hondo);
-    -webkit-text-stroke: 0.08em var(--color-amarillo);
-    /* Más grueso o con las letras juntas, se tapa el hueco de la "a". */
-    letter-spacing: 0.025em;
-    paint-order: stroke fill;
+    font-size: clamp(2.75rem, 12vw, 5rem);
+    line-height: 0.92;
+    color: var(--color-crema);
     rotate: -3deg;
-    margin-bottom: 0.25rem;
   }
-  /* Cada línea sube desde detrás de su propio borde. */
+  /* Cada palabra sube desde detrás de su propio borde. En celular van seguidas. */
   .linea {
-    display: block;
+    display: inline-block;
     overflow: hidden;
-    /* El aire extra evita que el recorte corte el borde y la sombra. */
-    padding: 0.1em 0.18em 0.2em;
-    margin: -0.05em -0.18em -0.16em;
+    /* El aire extra evita que el recorte corte la sombra. */
+    padding: 0.06em 0.1em 0.16em;
+    margin: -0.03em -0.06em -0.12em;
   }
   .linea > span {
     display: block;
-    /* Con text-shadow la sombra se pinta sobre el borde y tapa los huecos. */
-    filter: drop-shadow(0.03em 0.06em 0 var(--color-tinta));
+    text-shadow: 0.05em 0.07em 0 var(--color-rojo);
   }
   .ultima {
+    display: block;
     color: var(--color-amarillo);
-    -webkit-text-stroke-color: var(--color-tinta);
+    font-size: 1.14em;
   }
   .apoyo {
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
     font-weight: 800;
   }
   .ver-carta {
     margin-top: 0.75rem;
-    min-height: 2.75rem;
-    border-color: var(--color-crema);
-    background: rgb(24 5 8 / 0.4);
-    color: var(--color-crema);
+    min-height: 3rem;
+    gap: 0.5rem;
   }
-  .ver-carta:hover {
-    background: var(--color-crema);
-    color: var(--color-tinta);
+  .ventajas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 800;
+  }
+  .ventajas li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .ventajas :global(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--color-amarillo);
   }
   .datos {
-    margin-top: 0.625rem;
-    font-size: 1rem;
-    line-height: 1.35;
-  }
-  .datos span {
-    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
   }
 
   .pausa {
     position: absolute;
-    top: calc(var(--alto-cabecera) + 0.25rem);
+    top: 0.75rem;
     right: var(--margen);
     display: grid;
     place-items: center;
@@ -282,64 +334,85 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
     display: none;
   }
 
-  .borde {
+  .escena :global(.borde) {
     position: absolute;
     inset-inline: 0;
     bottom: -1px;
   }
   .mostrador {
-    background: var(--color-amarillo);
+    background: var(--color-crema);
     color: var(--color-tinta);
-    padding-block: 0.5rem 1rem;
+    padding-block: 0.25rem 1rem;
   }
 
   @media (min-width: 1024px) and (orientation: landscape) {
+    .portada {
+      min-height: 33rem;
+    }
+    .datos {
+      margin-top: 0.5rem;
+    }
     .escena {
       align-items: center;
     }
-    /* El video se corre a la izquierda y deja el humo para el titular. */
+    /* El video se corre a la derecha y deja la izquierda para el titular. */
     .medios img,
     .medios video {
-      left: -15%;
-      width: 116%;
+      left: 18%;
+      width: 100%;
       max-width: none;
       object-position: 50% 62%;
     }
     .capa-color {
       background:
-        radial-gradient(ellipse 70% 85% at 38% 48%, transparent 40%, rgb(24 5 8 / 0.42) 100%),
+        radial-gradient(
+          ellipse 70% 85% at 70% 48%,
+          transparent 40%,
+          rgb(24 5 8 / 0.42) 100%
+        ),
         linear-gradient(rgb(110 18 22 / 0.1), rgb(110 18 22 / 0.1));
     }
     .medios::after {
-      background: linear-gradient(270deg, rgb(24 5 8 / 0.94) 0%, rgb(24 5 8 / 0.82) 26%, rgb(24 5 8 / 0.4) 42%, transparent 56%);
+      background: linear-gradient(
+        90deg,
+        #180508 0%,
+        #180508 19%,
+        rgb(24 5 8 / 0.78) 34%,
+        rgb(24 5 8 / 0.25) 48%,
+        transparent 60%
+      );
     }
     .texto {
       display: flex;
-      justify-content: flex-end;
-      padding-top: var(--alto-cabecera);
-      padding-bottom: 1.5rem;
+      justify-content: flex-start;
+      padding-block: 1rem 2.5rem;
+      padding-left: clamp(2rem, 7vw, 8rem);
       text-align: left;
     }
     .columna {
-      width: min(40%, 34rem);
+      width: min(44%, 36rem);
     }
     h1 {
-      font-size: clamp(3.25rem, 5.7vw, 6rem);
+      font-size: min(6.5vw, 11.5svh, 6.5rem);
+    }
+    .linea {
+      display: block;
     }
     .apoyo {
       margin-top: 1.25rem;
-      font-size: 1.375rem;
+      font-size: 1.25rem;
     }
     .ver-carta {
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       min-height: 3.25rem;
     }
-    .datos {
-      margin-top: 1.5rem;
+    .ventajas {
+      justify-content: flex-start;
+      margin-top: 1.25rem;
     }
     .pausa {
       top: auto;
-      bottom: 2.5rem;
+      bottom: 3.5rem;
     }
     .mostrador {
       padding-block: 0.5rem 1.25rem;
@@ -351,7 +424,7 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
       animation: subir-linea 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .portada:global(.entrar) .ultima > span {
-      animation-delay: 110ms;
+      animation-delay: 150ms;
     }
   }
   @keyframes subir-linea {

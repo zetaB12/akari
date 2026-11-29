@@ -1,0 +1,10 @@
+---
+interface Props {
+  clase?: string;
+}
+const { clase = "" } = Astro.props;
+---
+
+<svg viewBox="0 0 40 48" aria-hidden="true" class:list={["destellos", clase]}>
+  <path d="M10 6l7 13M4 26l15 5M31 4l-3 14"></path>
+</svg>

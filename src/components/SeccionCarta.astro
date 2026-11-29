@@ -1,18 +1,20 @@
 ---
 import Carta from "./Carta.tsx";
+import Destellos from "./Destellos.astro";
+import Promo from "./Promo.astro";
 ---
 
-<section id="carta" aria-labelledby="titulo-carta" class="bg-amarillo relative">
-  <div class="corte bg-rojo text-crema">
-    <div class="contenedor pt-20 pb-8">
-      <h2 id="titulo-carta" class="font-capitulo! text-h2 text-amarillo leading-tight">
-        Los maestros del fuego
-      </h2>
-      <p class="mt-2 font-semibold">Elige, arma tu pedido y mándalo por WhatsApp.</p>
+<section id="carta" aria-labelledby="titulo-carta" class="sobre-claro bg-crema text-tinta">
+  <div class="contenedor aparece pt-10 pb-4 text-center md:pt-14">
+    <div class="flex items-start justify-center gap-2">
+      <Destellos />
+      <h2 id="titulo-carta" class="text-h2 text-rojo leading-none">Nuestra carta</h2>
+      <span class="w-9" aria-hidden="true"></span>
     </div>
-    <div class="greca text-blanco" aria-hidden="true"></div>
+    <p class="mt-3 font-semibold">Elige tu shawarma, arma tu pedido y mándalo por WhatsApp.</p>
   </div>
-  <div class="sobre-claro bg-blanco text-tinta pt-4 pb-16">
+  <Promo />
+  <div class="pb-16">
     <Carta client:load />
   </div>
 </section>

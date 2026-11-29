@@ -13,28 +13,14 @@ export const negocio = {
   direccion: "[DIRECCIÓN]",
 };
 
-export const destacado = {
-  productoId: "shawarma-triple",
-  titulo: "¿Triple? Sabíamos.",
-  boton: "Pedir el Triple",
-};
-
 export const promo = {
   // [CONFIRMAR VIGENCIA] Se muestra solo al cambiar activa a true.
-  activa: false,
+  activa: true,
   nombre: "Dúo Mixto",
   detalle: "2 shawarmas mixtos y 2 chichas moradas.",
   precio: 45,
   mensaje: "Hola Akari, quiero la promo Dúo Mixto.",
 };
-
-export const capas = [
-  { nombre: "Pan" },
-  { nombre: "Carne" },
-  { nombre: "Ensalada" },
-  { nombre: "Papas al hilo" },
-  { nombre: "Cremas" },
-];
 
 export const somos = {
   frase: "Shawarma fusión árabe-peruana.",
@@ -44,9 +30,10 @@ export const somos = {
 };
 
 export const enlaces = [
+  { texto: "Inicio", href: "#inicio" },
   { texto: "La carta", href: "#carta" },
-  { texto: "Somos Akari", href: "#somos" },
-  { texto: "Ven", href: "#ven" },
+  { texto: "Nosotros", href: "#somos" },
+  { texto: "Ubicación", href: "#ven" },
 ];
 
 export const portada = {

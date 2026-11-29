@@ -3,11 +3,11 @@ import Base from "../layouts/Base.astro";
 import Carga from "../components/Carga.astro";
 import Cabecera from "../components/Cabecera.astro";
 import Portada from "../components/Portada.astro";
-import Destacados from "../components/Destacados.astro";
-import Arma from "../components/Arma.astro";
 import SeccionCarta from "../components/SeccionCarta.astro";
+import Elegir from "../components/Elegir.astro";
 import Somos from "../components/Somos.astro";
 import Ven from "../components/Ven.astro";
+import Pide from "../components/Pide.astro";
 import Pie from "../components/Pie.astro";
 import Pedido from "../components/pedido/Pedido.tsx";
 import { negocio, portada } from "../content";
@@ -21,11 +21,11 @@ import { negocio, portada } from "../content";
   <Cabecera />
   <main>
     <Portada />
-    <Destacados />
-    <Arma />
     <SeccionCarta />
+    <Elegir />
     <Somos />
     <Ven />
+    <Pide />
   </main>
   <Pie />
   <Pedido client:load />

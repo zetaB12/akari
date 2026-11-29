@@ -1,0 +1,22 @@
+---
+// Iconos de línea propios, todos con el mismo grosor.
+const trazos = {
+  moto: "M5.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM18.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM2 6h7v6H2zM3 15.5c0-2 1.5-3 3-3h4l1.5 4H15c0-3 1.5-4.5 3-4.5M18.5 17.5 15.500 6H13",
+  tienda: "M4 12v8h16v-8M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM10 20v-5h4v5",
+  whatsapp: "M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.5L3 21ZM9 8.5c-.5 3 3.5 7 6.5 6.5l.8-1.6-2.3-1.1-1 1c-1.2-.5-2.2-1.5-2.7-2.7l1-1-1.1-2.3Z",
+  fuego: "M12 22c-4 0-7-2.7-7-6.5C5 11 10 9 10 2c4 2.500 5 6 4.500 8.500 1-.5 1.800-1.500 2-2.500 1.700 2 2.500 4.500 2.500 7.500 0 3.800-3 6.500-7 6.500Z",
+  crema: "M8 9h8l-1 11a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2L8 9ZM9 9V6h6v3M12 6V2",
+  instagram: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 7h.01",
+  pin: "M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  reloj: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2",
+};
+interface Props {
+  nombre: keyof typeof trazos;
+  clase?: string;
+}
+const { nombre, clase = "size-6" } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={clase}>
+  <path d={trazos[nombre]}></path>
+</svg>

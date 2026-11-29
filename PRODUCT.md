@@ -43,12 +43,12 @@ Akari: shawarma fusión árabe-peruana en Trujillo, Perú. El Shawarma Triple (p
 - Nombre: Akari. Eslogan: "Tu Shawarma Favorito" (letrero y logo); la carta impresa dice "Shawarma Fusión". [CONFIRMAR ESLOGAN]
 - El logo se usa como imagen, nunca se redibuja con texto. [LOGO VECTORIAL]
 - Voz: cercana, peruana, con humor ligero. Ejemplos: "El trompo ya está girando", "¿Triple? Sabíamos", "Tu pedido sale calientito". Prohibido: "bienvenidos", "experiencia única", "descubre el sabor".
-- El concepto, los colores, las tipografías y las prohibiciones de las secciones 2, 3, 4 y 10 del brief son obligatorios. El estilo oriental es árabe, no japonés.
+- La dirección visual vigente es "Street Food moderno" (ver `DESIGN.md`), pedida por el usuario el 2026-11-29; reemplaza el concepto y los colores del brief. El estilo oriental es árabe, no japonés.
 
 ## Evidence on Hand
 
 - `public/images/`: `logo.png`, `wrap.webp`, `trompo.webp`, `trompo_pc.jpg`, `mural.jpg`, `letrero.jpg`. La carta impresa está en `referencias/carta.jpg` (solo para verificar datos; no publicar).
-- No hay fotos individuales por producto ni videos en el repositorio. No usar fotos de stock.
+- Videos de portada en `public/video/`. Las fotos de pollo, res, Triple y la mano (`src/assets/carta/`) salen de la imagen de referencia del rediseño, no de una sesión confirmada de Akari. [REEMPLAZAR POR FOTOS REALES] La del Triple muestra queso, que la carta no menciona.
 - No hay testimonios, cifras ni reconocimientos confirmados [PREMIO Y AÑO].
 
 ## Product Principles

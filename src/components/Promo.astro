@@ -1,0 +1,22 @@
+---
+// Solo se muestra al activar la promo en content.ts.
+import { formatoSoles, promo } from "../content";
+import { enlaceWhatsApp } from "../cart/mensaje";
+---
+
+{
+  promo.activa && (
+    <div class="contenedor py-4">
+      <div class="bg-amarillo flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6">
+        <div>
+          <h3 class="text-3xl">{promo.nombre}</h3>
+          <p>{promo.detalle}</p>
+        </div>
+        <p class="font-titular text-5xl">{formatoSoles(promo.precio)}</p>
+        <a href={enlaceWhatsApp(promo.mensaje)} target="_blank" rel="noopener" class="boton bg-rojo text-crema">
+          Pedir la promo por WhatsApp
+        </a>
+      </div>
+    </div>
+  )
+}
