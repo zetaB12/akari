@@ -182,8 +182,8 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   .capa-color {
     z-index: 1;
     background:
-      radial-gradient(ellipse 75% 70% at 50% 42%, transparent 30%, rgb(24 5 8 / 0.62) 100%),
-      linear-gradient(rgb(110 18 22 / 0.26), rgb(110 18 22 / 0.26));
+      radial-gradient(ellipse 75% 70% at 50% 42%, transparent 40%, rgb(24 5 8 / 0.4) 100%),
+      linear-gradient(rgb(110 18 22 / 0.1), rgb(110 18 22 / 0.1));
   }
   .capa-grano {
     z-index: 2;
@@ -205,22 +205,33 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
   }
   h1 {
     font-size: clamp(2.75rem, 13vw, 5.5rem);
-    line-height: 0.95;
-    color: var(--color-crema);
-    text-shadow: 0 2px 24px rgb(24 5 8 / 0.55);
+    line-height: 1;
+    /* Sticker como el del logo: letra vino, borde amarillo por detrás y sombra
+       sólida, un poco ladeado. */
+    color: var(--color-rojo-hondo);
+    -webkit-text-stroke: 0.08em var(--color-amarillo);
+    /* Más grueso o con las letras juntas, se tapa el hueco de la "a". */
+    letter-spacing: 0.025em;
+    paint-order: stroke fill;
+    rotate: -3deg;
+    margin-bottom: 0.25rem;
   }
   /* Cada línea sube desde detrás de su propio borde. */
   .linea {
     display: block;
     overflow: hidden;
-    padding-block: 0.06em 0.12em;
-    margin-block: -0.03em -0.08em;
+    /* El aire extra evita que el recorte corte el borde y la sombra. */
+    padding: 0.1em 0.18em 0.2em;
+    margin: -0.05em -0.18em -0.16em;
   }
   .linea > span {
     display: block;
+    /* Con text-shadow la sombra se pinta sobre el borde y tapa los huecos. */
+    filter: drop-shadow(0.03em 0.06em 0 var(--color-tinta));
   }
   .ultima {
     color: var(--color-amarillo);
+    -webkit-text-stroke-color: var(--color-tinta);
   }
   .apoyo {
     margin-top: 0.5rem;
@@ -296,8 +307,8 @@ const VERTICAL = "(max-width: 767px), (orientation: portrait)";
     }
     .capa-color {
       background:
-        radial-gradient(ellipse 70% 85% at 38% 48%, transparent 28%, rgb(24 5 8 / 0.66) 100%),
-        linear-gradient(rgb(110 18 22 / 0.26), rgb(110 18 22 / 0.26));
+        radial-gradient(ellipse 70% 85% at 38% 48%, transparent 40%, rgb(24 5 8 / 0.42) 100%),
+        linear-gradient(rgb(110 18 22 / 0.1), rgb(110 18 22 / 0.1));
     }
     .medios::after {
       background: linear-gradient(270deg, rgb(24 5 8 / 0.94) 0%, rgb(24 5 8 / 0.82) 26%, rgb(24 5 8 / 0.4) 42%, transparent 56%);
