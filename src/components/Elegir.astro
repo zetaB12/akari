@@ -18,7 +18,7 @@ const razones = [
     <img src={dibujo.src} alt="" width="200" height="240" loading="lazy" class="mx-auto h-40 w-auto md:h-60" />
     <div class="text-center">
       <div class="flex items-start justify-center gap-2">
-        <h2 id="titulo-elegir" class="text-h2 leading-tight">
+        <h2 id="titulo-elegir" class="text-h2 leading-[1.1]">
           ¿Por qué elegir <span class="text-amarillo">Akari?</span>
         </h2>
         <Destellos clase="-scale-x-100 max-sm:hidden" />
@@ -28,8 +28,8 @@ const razones = [
           razones.map((r) => (
             <li class="flex flex-col items-center px-3">
               <Icono nombre={r.icono} clase="size-11 text-amarillo" />
-              <h3 class="mt-2 text-2xl leading-tight">{r.titulo}</h3>
-              <p class="mt-1 text-base">{r.detalle}</p>
+              <h3 class="mt-2 text-producto">{r.titulo}</h3>
+              <p class="mt-1 max-w-[28ch]">{r.detalle}</p>
             </li>
           ))
         }

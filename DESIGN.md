@@ -33,6 +33,22 @@ typography:
 
 Lilita One para títulos, precios y botones principales. Nunito Sans para el resto.
 
+Jerarquía (los tamaños están en `global.css`):
+
+| Nivel | Token | Tamaño | Color |
+|---|---|---|---|
+| Titular de portada | propio | el mayor | crema y amarillo |
+| Sección (h2) | `text-h2` | 36–64px, interlineado 1.1 | rojo |
+| Categoría | `text-categoria` | 28–34px | rojo |
+| Precio de tarjeta | `text-precio` | 26px | rojo |
+| Producto y razones | `text-producto` | 22px | tinta en la carta |
+| Datos y subtítulos de formulario | `text-dato` | 20px | según fondo |
+| Cuerpo | `text-cuerpo` | 16–20px | tinta |
+| Descripción de tarjeta y panel | `text-base` | 16px | tinta |
+| Notas y créditos | `text-sm` | 14px, nada más chico | tinta |
+
+En la tarjeta, el nombre va en tinta y el precio en rojo para que no compitan.
+
 ## Layout
 
 Orden: cabecera, portada, carta, "¿Por qué elegir Akari?", "Más que un shawarma", ubicación, llamada a pedir y pie. Desde 1024px la carta muestra el panel "Tu pedido" fijo; en pantallas chicas hay barra inferior y pedido a pantalla completa.

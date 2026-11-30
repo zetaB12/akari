@@ -46,7 +46,7 @@ function Tarjeta({ p }: { p: Producto }) {
         </div>
       )}
       <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
-        <h4 className="text-producto leading-tight text-balance text-rojo">{p.nombre}</h4>
+        <h4 className="text-producto text-balance text-tinta">{p.nombre}</h4>
         {p.etiqueta && (
           <p className="sello">
             {p.etiqueta === "El más pedido" && (
@@ -59,7 +59,7 @@ function Tarjeta({ p }: { p: Producto }) {
         )}
         <p className="mt-2 text-base">{p.descripcion}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <p className={`font-titular text-rojo tabular-nums ${pedible ? "text-2xl" : "text-xl"}`}>
+          <p className={`font-titular text-rojo tabular-nums ${pedible ? "text-precio" : "text-dato"}`}>
             {pedible ? precioDeTarjeta(p) : p.precioTexto}
           </p>
           {pedible ? (
@@ -184,7 +184,7 @@ export default function Carta() {
 
         {categorias.map((c) => (
           <section key={c.id} id={`cat-${c.id}`} aria-labelledby={`h-${c.id}`} className="categoria">
-            <h3 id={`h-${c.id}`} className="text-3xl text-rojo">
+            <h3 id={`h-${c.id}`} className="text-categoria text-rojo">
               {c.nombre}
             </h3>
             {c.id === "extras" ? (

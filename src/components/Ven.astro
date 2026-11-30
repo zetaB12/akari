@@ -10,7 +10,7 @@ const direccion = negocio.direccion.startsWith("[") ? "" : `${negocio.direccion}
 
 <section id="ven" aria-labelledby="titulo-ven" class="sobre-claro bg-crema text-tinta">
   <div class="contenedor aparece py-14 md:py-20">
-    <h2 id="titulo-ven" class="text-h2 text-rojo leading-tight">Ven por el tuyo</h2>
+    <h2 id="titulo-ven" class="text-h2 text-rojo leading-[1.1]">Ven por el tuyo</h2>
     <div class="mt-6 grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
       <Image
         src={letrero}
@@ -22,15 +22,15 @@ const direccion = negocio.direccion.startsWith("[") ? "" : `${negocio.direccion}
       <div>
         <dl class="space-y-4">
           <div>
-            <dt class="font-titular text-2xl">Horario</dt>
+            <dt class="font-titular text-dato text-rojo">Horario</dt>
             <dd>De {negocio.horario}</dd>
           </div>
           <div>
-            <dt class="font-titular text-2xl">Ubicación</dt>
+            <dt class="font-titular text-dato text-rojo">Ubicación</dt>
             <dd>{direccion}{negocio.ciudad}, Perú</dd>
           </div>
           <div>
-            <dt class="font-titular text-2xl">Delivery o recojo en tienda</dt>
+            <dt class="font-titular text-dato text-rojo">Delivery o recojo en tienda</dt>
             <dd>{textosPedido.delivery}</dd>
           </div>
         </dl>
