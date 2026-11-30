@@ -49,7 +49,14 @@ function Opcion(props: {
 }
 
 export default function HojaProducto({ producto }: { producto: Producto }) {
-  const [opciones, setOpciones] = useState(sinOpciones);
+  const { combo } = producto;
+  const [opciones, setOpciones] = useState(() => ({
+    ...sinOpciones(),
+    armados: Array.from({ length: combo?.shawarmas ?? 0 }, () => ({
+      carnes: [] as string[],
+      cremas: [] as string[],
+    })),
+  }));
   const [cantidad, setCantidad] = useState(1);
   const [error, setError] = useState("");
 
@@ -61,12 +68,28 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
     }));
   };
 
+  const alternarArmado = (i: number, campo: "carnes" | "cremas", id: string) => {
+    setError("");
+    setOpciones((o) => ({
+      ...o,
+      armados: o.armados.map((a, j) =>
+        j !== i
+          ? a
+          : { ...a, [campo]: a[campo].includes(id) ? a[campo].filter((x) => x !== id) : [...a[campo], id] },
+      ),
+    }));
+  };
+  // Primer shawarma de la promo al que le faltan carnes.
+  const incompleto = opciones.armados.findIndex((a) => a.carnes.length !== combo?.carnes);
+
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const pide = producto.eligeCarnes;
     let problema = "";
     if (pide && opciones.carnes.length !== pide) {
       problema = `Escoge ${pide} carnes para tu Mixto.`;
+    } else if (combo && incompleto >= 0) {
+      problema = `Escoge ${combo.carnes} carnes para el shawarma ${incompleto + 1}.`;
     } else if (producto.sabores && !opciones.sabor) {
       problema = "Escoge un sabor.";
     }
@@ -125,6 +148,53 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
             {mensajeError}
           </fieldset>
         )}
+
+        {combo &&
+          opciones.armados.map((a, i) => (
+            <div key={i} className="space-y-3">
+              <fieldset data-requerido={i === incompleto || undefined}>
+                <legend className="subtitulo">
+                  Shawarma {i + 1}: escoge {combo.carnes} carnes
+                </legend>
+                <p className="text-base" aria-live="polite">
+                  Llevas {a.carnes.length} de {combo.carnes}.
+                  {a.carnes.length >= combo.carnes && " Para cambiar, desmarca una."}
+                </p>
+                <div className="grid grid-cols-3 gap-x-3">
+                  {carnes.map((c) => {
+                    const marcada = a.carnes.includes(c.id);
+                    return (
+                      <Opcion
+                        key={c.id}
+                        tipo="checkbox"
+                        nombre={`carnes-${i}`}
+                        texto={c.nombre}
+                        marcada={marcada}
+                        bloqueada={!marcada && a.carnes.length >= combo.carnes}
+                        alCambiar={() => alternarArmado(i, "carnes", c.id)}
+                      />
+                    );
+                  })}
+                </div>
+                {i === incompleto && mensajeError}
+              </fieldset>
+              <fieldset>
+                <legend className="font-extrabold">Cremas del shawarma {i + 1}, sin costo</legend>
+                <div className="grid grid-cols-2 gap-x-3">
+                  {cremas.map((c) => (
+                    <Opcion
+                      key={c.id}
+                      tipo="checkbox"
+                      nombre={`cremas-${i}`}
+                      texto={c.nombre}
+                      marcada={a.cremas.includes(c.id)}
+                      alCambiar={() => alternarArmado(i, "cremas", c.id)}
+                    />
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          ))}
 
         {producto.sabores && (
           <fieldset data-requerido>
@@ -191,19 +261,21 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
             ))}
               </div>
             </details>
-
-            <label className="block">
-              <span className="subtitulo block">Nota (opcional)</span>
-              <textarea
-                value={opciones.nota}
-                maxLength={MAX_NOTA}
-                rows={2}
-                placeholder="Por ejemplo: sin cebolla"
-                onChange={(e) => setOpciones((o) => ({ ...o, nota: e.target.value }))}
-                className="mt-2 w-full rounded-xl border-2 border-tinta bg-blanco p-3 text-base placeholder:text-tinta/70"
-              />
-            </label>
           </>
+        )}
+
+        {(producto.shawarma || combo) && (
+          <label className="block">
+            <span className="subtitulo block">Nota (opcional)</span>
+            <textarea
+              value={opciones.nota}
+              maxLength={MAX_NOTA}
+              rows={2}
+              placeholder="Por ejemplo: sin cebolla"
+              onChange={(e) => setOpciones((o) => ({ ...o, nota: e.target.value }))}
+              className="mt-2 w-full rounded-xl border-2 border-tinta bg-blanco p-3 text-base placeholder:text-tinta/70"
+            />
+          </label>
         )}
       </div>
 

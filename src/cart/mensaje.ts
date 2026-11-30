@@ -47,6 +47,12 @@ function lineaDelMensaje(l: Linea): string[] {
   const filas = [
     `${l.cantidad} x ${nombre}: ${soles(Math.round(precioBase(p.id, l.sabor) * 100) * l.cantidad)}`,
   ];
+  l.armados.forEach((a, i) =>
+    filas.push(
+      `   Shawarma ${i + 1}: ${nombres(a.carnes, carnes)} (cremas: ${a.cremas.length ? nombres(a.cremas, cremas) : "ninguna"})`,
+    ),
+  );
+  if (p.combo) filas.push(`   Incluye: ${p.combo.incluye}`);
   if (l.carnes.length) filas.push(`   Carnes: ${nombres(l.carnes, carnes)}`);
   if (p.shawarma)
     filas.push(`   Cremas: ${l.cremas.length ? nombres(l.cremas, cremas) : "ninguna"}`);

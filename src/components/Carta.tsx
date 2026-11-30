@@ -14,6 +14,14 @@ import ListaPedido from "./pedido/ListaPedido";
 import { creditosFotos, fotos } from "../fotos";
 import dibujo from "../assets/carta/dibujo-shawarma.svg";
 
+// Iconos de línea del menú de categorías, según la referencia.
+const iconosCategoria: Record<CategoriaId, string> = {
+  shawarmas: "M6 10h12l-1.600 10.500a1.500 1.500 0 0 1-1.500 1.300H9.100a1.500 1.500 0 0 1-1.500-1.300ZM7 10C7 4.500 11 3.500 13.600 4.400M16.900 7.800c.1.700.1 1.400.1 2.200M16.800 4.600a1.600 1.600 0 1 0-3.200 0 1.600 1.600 0 0 0 3.2 0ZM9 13.500h3M9.500 16h5M10 18.500h4",
+  especialidades: "M7 14.500c-2.500 0-4-1.700-4-3.700s1.800-3.700 4.300-3.300C8 5.300 9.800 4 12 4s4 1.300 4.700 3.500c2.500-.4 4.300 1.3 4.300 3.3s-1.500 3.700-4 3.700V20H7ZM7 17.500h10",
+  bebidas: "M5 6.500h14v3H5ZM6.500 9.500 8 21.500h8l1.500-12M11.500 6.500l1-3.500H14",
+  extras: "M5 10.500h14L17.500 21h-11ZM7.500 10.500V6H10M10 10.500V5l1.500-2L13 5v5.500M13 6h3v4.500M16 8h2v2.500",
+};
+
 /** Con varios precios por sabor, la tarjeta anuncia el menor. */
 function precioDeTarjeta(p: Producto) {
   if (!p.preciosPorSabor) return formatoSoles(p.precio!);
@@ -162,8 +170,11 @@ export default function Carta() {
                 <a
                   href={`#cat-${c.id}`}
                   aria-current={visible === c.id ? "true" : undefined}
-                  className="flex min-h-11 items-center rounded-full border-2 border-rojo px-4 text-base font-extrabold text-rojo aria-[current]:bg-rojo aria-[current]:text-crema"
+                  className="flex min-h-12 items-center gap-2 rounded-full border-2 border-rojo px-4 font-titular text-lg text-rojo aria-[current]:bg-rojo aria-[current]:text-crema sm:px-5"
                 >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-7 shrink-0">
+                    <path d={iconosCategoria[c.id]} transform={c.id === "shawarmas" ? "rotate(15 12 12)" : undefined} />
+                  </svg>
                   {c.nombre}
                 </a>
               </li>

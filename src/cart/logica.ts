@@ -2,7 +2,14 @@
 // Solo se guardan las elecciones; los precios salen siempre de content.ts.
 import { carnes, cremas, extras, productoPorId } from "../content.ts";
 
+/** Elecciones de cada shawarma dentro de una promo. */
+export interface Armado {
+  carnes: string[];
+  cremas: string[];
+}
+
 export interface Opciones {
+  armados: Armado[];
   carnes: string[];
   cremas: string[];
   extras: string[];
@@ -20,6 +27,7 @@ export const MAX_CANTIDAD = 20;
 export const MAX_NOTA = 140;
 
 export const sinOpciones = (): Opciones => ({
+  armados: [],
   carnes: [],
   cremas: [],
   extras: [],
@@ -32,6 +40,10 @@ function normalizar(o: Opciones): Opciones {
   const ordenar = (elegidas: string[], validas: readonly { id: string }[]) =>
     validas.filter((v) => elegidas.includes(v.id)).map((v) => v.id);
   return {
+    armados: o.armados.map((a) => ({
+      carnes: ordenar(a.carnes, carnes),
+      cremas: ordenar(a.cremas, cremas),
+    })),
     carnes: ordenar(o.carnes, carnes),
     cremas: ordenar(o.cremas, cremas),
     extras: ordenar(o.extras, extras),
@@ -42,7 +54,8 @@ function normalizar(o: Opciones): Opciones {
 
 export function claveDe(productoId: string, opciones: Opciones): string {
   const o = normalizar(opciones);
-  return JSON.stringify([productoId, o.carnes, o.cremas, o.extras, o.sabor, o.nota]);
+  const armados = o.armados.map((a) => [a.carnes, a.cremas]);
+  return JSON.stringify([productoId, o.carnes, o.cremas, o.extras, o.sabor, o.nota, armados]);
 }
 
 const limitar = (n: number) => Math.min(MAX_CANTIDAD, Math.max(1, Math.trunc(n)));
@@ -118,7 +131,18 @@ export function recuperar(texto: string | null): Linea[] {
     if (!esLista(d.carnes) || !esLista(d.cremas) || !esLista(d.extras)) continue;
     if (typeof d.sabor !== "string" || typeof d.nota !== "string") continue;
     if (!Number.isFinite(d.cantidad) || d.cantidad < 1) continue;
-    const o = normalizar(d);
+    // Solo las promos guardan armados; los pedidos anteriores no traen el campo.
+    const armados: unknown = producto.combo ? d.armados : [];
+    if (!Array.isArray(armados)) continue;
+    if (!armados.every((a) => a && esLista(a.carnes) && esLista(a.cremas))) continue;
+    const o = normalizar({ ...d, armados });
+    const { combo } = producto;
+    if (
+      combo &&
+      (o.armados.length !== combo.shawarmas ||
+        o.armados.some((a) => a.carnes.length !== combo.carnes))
+    )
+      continue;
     if (producto.eligeCarnes && o.carnes.length !== producto.eligeCarnes) continue;
     if (producto.sabores && !producto.sabores.includes(o.sabor)) continue;
     lineas = agregar(lineas, producto.id, o, d.cantidad);
@@ -131,6 +155,14 @@ export function detalle(l: Linea): string[] {
   const nombres = (ids: string[], lista: readonly { id: string; nombre: string }[]) =>
     lista.filter((x) => ids.includes(x.id)).map((x) => x.nombre);
   const filas: string[] = [];
+  l.armados.forEach((a, i) => {
+    const eleccion = nombres(a.cremas, cremas).join(", ");
+    filas.push(
+      `Shawarma ${i + 1}: ${nombres(a.carnes, carnes).join(" y ")}. ${eleccion ? `Cremas: ${eleccion}` : "Sin cremas"}`,
+    );
+  });
+  const incluye = productoPorId(l.productoId)?.combo?.incluye;
+  if (incluye) filas.push(`Incluye: ${incluye}`);
   if (l.sabor) filas.push(l.sabor);
   if (l.carnes.length) filas.push(`Carnes: ${nombres(l.carnes, carnes).join(", ")}`);
   if (productoPorId(l.productoId)?.shawarma) {

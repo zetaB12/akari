@@ -95,3 +95,17 @@ test("cada gaseosa cobra el precio de su sabor", () => {
   assert.match(m, /2 x Sprite: S\/ 7\.00/);
   assert.match(m, /\*Total productos: S\/ 36\.00\*/);
 });
+
+test("la promo detalla cada shawarma en el mensaje", () => {
+  const l = agregar([], "promo-duo", con({
+    armados: [
+      { carnes: ["pollo", "res"], cremas: ["ajo"] },
+      { carnes: ["res", "cerdo"], cremas: [] },
+    ],
+  }));
+  const m = armarMensaje(l, { ...datosVacios, nombre: "Ana", entrega: "recojo" });
+  assert.match(m, /1 x Dúo Mixto: S\/ 45\.00/);
+  assert.match(m, /Shawarma 1: Pollo, Res \(cremas: Ajo\)/);
+  assert.match(m, /Shawarma 2: Res, Cerdo \(cremas: ninguna\)/);
+  assert.match(m, /Incluye: 2 chichas moradas/);
+});

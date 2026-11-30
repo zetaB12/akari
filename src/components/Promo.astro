@@ -1,22 +1,117 @@
 ---
 // Solo se muestra al activar la promo en content.ts.
 import { formatoSoles, promo } from "../content";
-import { enlaceWhatsApp } from "../cart/mensaje";
+// Recortada de la referencia. [REEMPLAZAR POR FOTO REAL]
+import foto from "../assets/carta/duo.webp";
+import BotonPromo from "./pedido/BotonPromo.tsx";
 ---
 
-{
-  promo.activa && (
-    <div class="contenedor py-4">
-      <div class="bg-amarillo flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6">
-        <div>
-          <h3 class="text-3xl">{promo.nombre}</h3>
-          <p>{promo.detalle}</p>
+{promo.activa && (
+  <div class="contenedor py-4">
+    <div class="promo">
+      <img
+        src={foto.src}
+        alt=""
+        width={foto.width}
+        height={foto.height}
+        class="foto"
+      />
+      <div>
+        <div class="titulo mx-auto lg:mx-0">
+          <h3 class="nombre">{promo.nombre}</h3>
+          {/* Tres trazos en abanico junto a la última letra, como en la portada. */}
+          <svg viewBox="0 0 48 48" aria-hidden="true" class="trazos">
+            <path d="M7.8 22.3 10.6 6.6" />
+            <path d="M19.6 28.4 30.9 17.1" />
+            <path d="M25.7 40.2 41.4 37.4" />
+          </svg>
         </div>
-        <p class="font-titular text-5xl">{formatoSoles(promo.precio)}</p>
-        <a href={enlaceWhatsApp(promo.mensaje)} target="_blank" rel="noopener" class="boton boton-rojo">
-          Pedir la promo por WhatsApp
-        </a>
+        <p class="mt-1 font-semibold">{promo.detalle}</p>
       </div>
+      <p class="precio">{formatoSoles(promo.precio)}</p>
+      <BotonPromo id={promo.id} client:load />
     </div>
-  )
-}
+  </div>
+)}
+
+<style>
+  .promo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 1.5rem;
+    background: var(--color-amarillo);
+    padding: 1rem 1.25rem 1.5rem;
+    text-align: center;
+  }
+  .foto {
+    width: min(100%, 14rem);
+    height: auto;
+  }
+  /* Mismo contorno marrón del titular de la portada. */
+  .nombre {
+    font-size: 1em;
+    line-height: 1.1;
+    color: var(--color-blanco);
+    -webkit-text-stroke: 0.2em var(--color-tinta);
+    paint-order: stroke fill;
+    filter: drop-shadow(0 0.07em 0 var(--color-tinta));
+  }
+  /* Inclinado, igual que el titular de la portada. */
+  .titulo {
+    position: relative;
+    width: fit-content;
+    rotate: -2deg;
+    font-size: clamp(2.25rem, 1.4rem + 2vw, 3.25rem);
+  }
+  /* El centro del abanico cae en la esquina superior derecha de la "o". */
+  .trazos {
+    position: absolute;
+    top: -0.2em;
+    left: calc(100% - 0.12em);
+    width: 0.6em;
+    height: 0.6em;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-rojo);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+  .precio {
+    font-family: var(--font-titular);
+    font-size: clamp(2.75rem, 2rem + 1.6vw, 3.5rem);
+    line-height: 1;
+  }
+  @media (min-width: 1024px) {
+    .promo {
+      flex-direction: row;
+      gap: 1.5rem;
+      padding: 0 2rem 0 1.5rem;
+      text-align: left;
+    }
+    .foto {
+      width: 13rem;
+      flex-shrink: 0;
+    }
+    .precio {
+      margin-left: auto;
+      flex-shrink: 0;
+      border-left: 2px solid rgb(90 16 8 / 0.25);
+      padding: 0.5rem 0 0.5rem 1.5rem;
+    }
+    .promo :global(.boton) {
+      flex-shrink: 0;
+    }
+  }
+  @media (min-width: 1280px) {
+    .foto {
+      width: 15rem;
+    }
+    .precio {
+      margin-right: 1rem;
+      padding-left: 2.5rem;
+    }
+  }
+</style>

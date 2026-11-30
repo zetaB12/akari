@@ -16,10 +16,10 @@ export const negocio = {
 export const promo = {
   // [CONFIRMAR VIGENCIA] Se muestra solo al cambiar activa a true.
   activa: true,
+  id: "promo-duo",
   nombre: "Dúo Mixto",
   detalle: "2 shawarmas mixtos y 2 chichas moradas.",
   precio: 45,
-  mensaje: "Hola Akari, quiero la promo Dúo Mixto.",
 };
 
 export const somos = {
@@ -96,7 +96,8 @@ export const categorias: { id: CategoriaId; nombre: string }[] = [
 
 export interface Producto {
   id: string;
-  categoria: Exclude<CategoriaId, "extras">;
+  /** "promo" no sale en las tarjetas: se pide desde su banner. */
+  categoria: Exclude<CategoriaId, "extras"> | "promo";
   nombre: string;
   descripcion: string;
   /** Sin precio: no se puede agregar hasta confirmarlo. */
@@ -107,6 +108,8 @@ export interface Producto {
   shawarma?: boolean;
   /** Cantidad de carnes que escoge el cliente. */
   eligeCarnes?: number;
+  /** Promo con varios shawarmas: de cada uno se escogen carnes y cremas. */
+  combo?: { shawarmas: number; carnes: number; incluye: string };
   /** Sabores confirmados entre los que hay que escoger. */
   sabores?: string[];
   /** Nombre en el mensaje cuando hay sabor. */
@@ -116,6 +119,15 @@ export interface Producto {
 }
 
 export const productos: Producto[] = [
+  {
+    id: promo.id,
+    categoria: "promo",
+    nombre: promo.nombre,
+    descripcion: promo.detalle,
+    // Con la promo apagada no se puede pedir y sale de los carritos guardados.
+    precio: promo.activa ? promo.precio : undefined,
+    combo: { shawarmas: 2, carnes: 2, incluye: "2 chichas moradas" },
+  },
   {
     id: "shawarma-pollo",
     categoria: "shawarmas",

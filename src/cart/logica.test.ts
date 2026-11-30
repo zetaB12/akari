@@ -83,3 +83,22 @@ test("descarta datos dañados o productos que no se pueden pedir", () => {
     [],
   );
 });
+
+test("la promo guarda las carnes y cremas de cada shawarma", () => {
+  const armados = [
+    { carnes: ["res", "pollo"], cremas: ["ajo"] },
+    { carnes: ["cerdo", "res"], cremas: [] },
+  ];
+  const l = agregar([], "promo-duo", con({ armados }));
+  assert.equal(total(l), 45);
+  assert.deepEqual(recuperar(JSON.stringify(l)), l);
+  // Otra combinación es otra línea.
+  assert.equal(agregar(l, "promo-duo", con({ armados: [armados[0], armados[0]] })).length, 2);
+});
+
+test("descarta una promo incompleta y conserva pedidos guardados antes", () => {
+  const incompleta = agregar([], "promo-duo", con({ armados: [{ carnes: ["res"], cremas: [] }] }));
+  assert.deepEqual(recuperar(JSON.stringify(incompleta)), []);
+  const { armados, ...anterior } = agregar([], "shawarma-pollo", sinOpciones())[0];
+  assert.equal(total(recuperar(JSON.stringify([anterior]))), 18);
+});

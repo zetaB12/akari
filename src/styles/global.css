@@ -293,7 +293,7 @@
   }
   .categoria {
     /* Deja libre la barra de categorías; la cabecera ya la cubre scroll-padding. */
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 4.75rem;
     padding-top: 1.5rem;
   }
   .rejilla {
