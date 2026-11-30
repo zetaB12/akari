@@ -49,7 +49,7 @@ function lineaDelMensaje(l: Linea): string[] {
   ];
   l.armados.forEach((a, i) =>
     filas.push(
-      `   Shawarma ${i + 1}: ${nombres(a.carnes, carnes)} (cremas: ${a.cremas.length ? nombres(a.cremas, cremas) : "ninguna"})`,
+      `   Shawarma ${i + 1} (cremas: ${a.cremas.length ? nombres(a.cremas, cremas) : "ninguna"})`,
     ),
   );
   if (p.combo) filas.push(`   Incluye: ${p.combo.incluye}`);

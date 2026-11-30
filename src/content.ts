@@ -108,8 +108,8 @@ export interface Producto {
   shawarma?: boolean;
   /** Cantidad de carnes que escoge el cliente. */
   eligeCarnes?: number;
-  /** Promo con varios shawarmas: de cada uno se escogen carnes y cremas. */
-  combo?: { shawarmas: number; carnes: number; incluye: string };
+  /** Promo con varios shawarmas: de cada uno se escogen solo las cremas. */
+  combo?: { shawarmas: number; incluye: string };
   /** Sabores confirmados entre los que hay que escoger. */
   sabores?: string[];
   /** Nombre en el mensaje cuando hay sabor. */
@@ -126,7 +126,7 @@ export const productos: Producto[] = [
     descripcion: promo.detalle,
     // Con la promo apagada no se puede pedir y sale de los carritos guardados.
     precio: promo.activa ? promo.precio : undefined,
-    combo: { shawarmas: 2, carnes: 2, incluye: "2 chichas moradas" },
+    combo: { shawarmas: 2, incluye: "2 chichas moradas" },
   },
   {
     id: "shawarma-pollo",

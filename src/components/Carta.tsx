@@ -10,6 +10,7 @@ import {
 import { sinOpciones } from "../cart/logica";
 import { enlaceWhatsApp } from "../cart/mensaje";
 import { abrirHoja, agregarAlPedido, useAlmacen } from "../cart/almacen";
+import CabeceraPedido from "./pedido/CabeceraPedido";
 import ListaPedido from "./pedido/ListaPedido";
 import { creditosFotos, fotos } from "../fotos";
 import dibujo from "../assets/carta/dibujo-shawarma.svg";
@@ -225,9 +226,9 @@ export default function Carta() {
         className="panel-pedido sobre-claro max-lg:hidden"
       >
         <div className="panel-cuerpo">
-          <h3 id="titulo-panel" className="text-center text-3xl">
-            Tu pedido
-          </h3>
+          <div className="flex pt-1 pb-2">
+            <CabeceraPedido titulo="h3" id="titulo-panel" />
+          </div>
           <ListaPedido />
         </div>
       </aside>

@@ -2,11 +2,10 @@ import { useEffect } from "react";
 import { formatoSoles, productoPorId } from "../../content";
 import { total, unidades } from "../../cart/logica";
 import { cerrarCarrito, cerrarHoja, useAlmacen, verPedido } from "../../cart/almacen";
+import CabeceraPedido, { contarProductos } from "./CabeceraPedido";
 import Dialogo from "./Dialogo";
 import HojaProducto from "./HojaProducto";
 import ListaPedido from "./ListaPedido";
-
-export const contarProductos = (n: number) => `${n} ${n === 1 ? "producto" : "productos"}`;
 
 /** Hoja de producto, pedido a pantalla completa, barra flotante y avisos. */
 export default function Pedido() {
@@ -44,9 +43,11 @@ export default function Pedido() {
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-4 bg-amarillo p-4 text-tinta">
-            <h2 className="text-3xl">Tu pedido</h2>
-            <button type="button" onClick={cerrarCarrito} className="cerrar border-tinta focus-visible:outline-tinta!">
-              Cerrar
+            <CabeceraPedido titulo="h2" />
+            <button type="button" onClick={cerrarCarrito} aria-label="Cerrar" className="cerrar border-tinta focus-visible:outline-tinta!">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className="size-5">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">

@@ -4,7 +4,6 @@ import { carnes, cremas, extras, productoPorId } from "../content.ts";
 
 /** Elecciones de cada shawarma dentro de una promo. */
 export interface Armado {
-  carnes: string[];
   cremas: string[];
 }
 
@@ -41,7 +40,6 @@ function normalizar(o: Opciones): Opciones {
     validas.filter((v) => elegidas.includes(v.id)).map((v) => v.id);
   return {
     armados: o.armados.map((a) => ({
-      carnes: ordenar(a.carnes, carnes),
       cremas: ordenar(a.cremas, cremas),
     })),
     carnes: ordenar(o.carnes, carnes),
@@ -54,7 +52,7 @@ function normalizar(o: Opciones): Opciones {
 
 export function claveDe(productoId: string, opciones: Opciones): string {
   const o = normalizar(opciones);
-  const armados = o.armados.map((a) => [a.carnes, a.cremas]);
+  const armados = o.armados.map((a) => a.cremas);
   return JSON.stringify([productoId, o.carnes, o.cremas, o.extras, o.sabor, o.nota, armados]);
 }
 
@@ -134,15 +132,10 @@ export function recuperar(texto: string | null): Linea[] {
     // Solo las promos guardan armados; los pedidos anteriores no traen el campo.
     const armados: unknown = producto.combo ? d.armados : [];
     if (!Array.isArray(armados)) continue;
-    if (!armados.every((a) => a && esLista(a.carnes) && esLista(a.cremas))) continue;
+    if (!armados.every((a) => a && esLista(a.cremas))) continue;
     const o = normalizar({ ...d, armados });
     const { combo } = producto;
-    if (
-      combo &&
-      (o.armados.length !== combo.shawarmas ||
-        o.armados.some((a) => a.carnes.length !== combo.carnes))
-    )
-      continue;
+    if (combo && o.armados.length !== combo.shawarmas) continue;
     if (producto.eligeCarnes && o.carnes.length !== producto.eligeCarnes) continue;
     if (producto.sabores && !producto.sabores.includes(o.sabor)) continue;
     lineas = agregar(lineas, producto.id, o, d.cantidad);
@@ -157,9 +150,7 @@ export function detalle(l: Linea): string[] {
   const filas: string[] = [];
   l.armados.forEach((a, i) => {
     const eleccion = nombres(a.cremas, cremas).join(", ");
-    filas.push(
-      `Shawarma ${i + 1}: ${nombres(a.carnes, carnes).join(" y ")}. ${eleccion ? `Cremas: ${eleccion}` : "Sin cremas"}`,
-    );
+    filas.push(`Shawarma ${i + 1}: ${eleccion ? `Cremas: ${eleccion}` : "Sin cremas"}`);
   });
   const incluye = productoPorId(l.productoId)?.combo?.incluye;
   if (incluye) filas.push(`Incluye: ${incluye}`);

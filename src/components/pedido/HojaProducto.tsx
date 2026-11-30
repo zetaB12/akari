@@ -53,7 +53,6 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
   const [opciones, setOpciones] = useState(() => ({
     ...sinOpciones(),
     armados: Array.from({ length: combo?.shawarmas ?? 0 }, () => ({
-      carnes: [] as string[],
       cremas: [] as string[],
     })),
   }));
@@ -68,19 +67,16 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
     }));
   };
 
-  const alternarArmado = (i: number, campo: "carnes" | "cremas", id: string) => {
-    setError("");
+  const alternarCremaArmado = (i: number, id: string) => {
     setOpciones((o) => ({
       ...o,
       armados: o.armados.map((a, j) =>
         j !== i
           ? a
-          : { ...a, [campo]: a[campo].includes(id) ? a[campo].filter((x) => x !== id) : [...a[campo], id] },
+          : { cremas: a.cremas.includes(id) ? a.cremas.filter((x) => x !== id) : [...a.cremas, id] },
       ),
     }));
   };
-  // Primer shawarma de la promo al que le faltan carnes.
-  const incompleto = opciones.armados.findIndex((a) => a.carnes.length !== combo?.carnes);
 
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -88,8 +84,6 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
     let problema = "";
     if (pide && opciones.carnes.length !== pide) {
       problema = `Escoge ${pide} carnes para tu Mixto.`;
-    } else if (combo && incompleto >= 0) {
-      problema = `Escoge ${combo.carnes} carnes para el shawarma ${incompleto + 1}.`;
     } else if (producto.sabores && !opciones.sabor) {
       problema = "Escoge un sabor.";
     }
@@ -118,8 +112,10 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
           <h2 className="text-3xl leading-tight">{producto.nombre}</h2>
           <p className="mt-1 text-base">{producto.descripcion}</p>
         </div>
-        <button type="button" onClick={cerrarHoja} className="cerrar border-tinta focus-visible:outline-tinta!">
-          Cerrar
+        <button type="button" onClick={cerrarHoja} aria-label="Cerrar" className="cerrar border-tinta focus-visible:outline-tinta!">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className="size-5">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
       </div>
 
@@ -151,49 +147,22 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
 
         {combo &&
           opciones.armados.map((a, i) => (
-            <div key={i} className="space-y-3">
-              <fieldset data-requerido={i === incompleto || undefined}>
-                <legend className="subtitulo">
-                  Shawarma {i + 1}: escoge {combo.carnes} carnes
-                </legend>
-                <p className="text-base" aria-live="polite">
-                  Llevas {a.carnes.length} de {combo.carnes}.
-                  {a.carnes.length >= combo.carnes && " Para cambiar, desmarca una."}
-                </p>
-                <div className="grid grid-cols-3 gap-x-3">
-                  {carnes.map((c) => {
-                    const marcada = a.carnes.includes(c.id);
-                    return (
-                      <Opcion
-                        key={c.id}
-                        tipo="checkbox"
-                        nombre={`carnes-${i}`}
-                        texto={c.nombre}
-                        marcada={marcada}
-                        bloqueada={!marcada && a.carnes.length >= combo.carnes}
-                        alCambiar={() => alternarArmado(i, "carnes", c.id)}
-                      />
-                    );
-                  })}
-                </div>
-                {i === incompleto && mensajeError}
-              </fieldset>
-              <fieldset>
-                <legend className="font-extrabold">Cremas del shawarma {i + 1}, sin costo</legend>
-                <div className="grid grid-cols-2 gap-x-3">
-                  {cremas.map((c) => (
-                    <Opcion
-                      key={c.id}
-                      tipo="checkbox"
-                      nombre={`cremas-${i}`}
-                      texto={c.nombre}
-                      marcada={a.cremas.includes(c.id)}
-                      alCambiar={() => alternarArmado(i, "cremas", c.id)}
-                    />
-                  ))}
-                </div>
-              </fieldset>
-            </div>
+            <fieldset key={i}>
+              <legend className="subtitulo">Cremas del shawarma {i + 1}</legend>
+              <p className="text-base">Escoge las que quieras, sin costo. Si no marcas ninguna, va sin cremas.</p>
+              <div className="grid grid-cols-2 gap-x-3">
+                {cremas.map((c) => (
+                  <Opcion
+                    key={c.id}
+                    tipo="checkbox"
+                    nombre={`cremas-${i}`}
+                    texto={c.nombre}
+                    marcada={a.cremas.includes(c.id)}
+                    alCambiar={() => alternarCremaArmado(i, c.id)}
+                  />
+                ))}
+              </div>
+            </fieldset>
           ))}
 
         {producto.sabores && (
