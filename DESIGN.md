@@ -42,7 +42,15 @@ Orden: cabecera, portada, carta, "¿Por qué elegir Akari?", "Más que un shawar
 - Separador curvo con filete amarillo (`Onda.astro`).
 - Destellos de tres trazos junto a algunos títulos (`Destellos.astro`).
 - Iconos de línea propios (`Icono.astro`).
-- Botones en píldora; tarjetas con radio de 1.25rem y sombra corta.
+- Botones en píldora con borde de 2px y canto sólido sin difuminado (4px; 3px en los chicos): suben al pasar el cursor y se hunden al presionar. La imagen `referencias/botones_akari.png` es una guía, no se copia al pie de la letra.
+  - `boton-amarillo`: acción principal (ver la carta, mi pedido, barra de pedir).
+  - `boton-rojo`: agregar, y la acción principal sobre fondo amarillo.
+  - `boton-crema`: acciones complementarias.
+  - `boton-wsp`: solo enviar el pedido armado.
+  - Apagado: sin canto ni movimiento, pero legible.
+  - El carrito va solo en "Agregar" y "Mi pedido". Sin destellos en cada botón.
+  - "Agregar" de la tarjeta se hunde con márgenes: `translate` o `position` romperían el toque en toda la tarjeta.
+- Tarjetas con radio de 1.25rem y sombra corta.
 - Sellos amarillos algo ladeados para las etiquetas de producto.
 
 ## Motion

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import letrero from "../assets/letrero.jpg";
+import Icono from "./Icono.astro";
 import { negocio, textosPedido } from "../content";
 
 // Lo que va entre [CORCHETES] está sin confirmar y no se muestra.
@@ -33,8 +34,8 @@ const direccion = negocio.direccion.startsWith("[") ? "" : `${negocio.direccion}
             <dd>{textosPedido.delivery}</dd>
           </div>
         </dl>
-        <a href={negocio.mapa} target="_blank" rel="noopener" class="boton bg-rojo text-crema mt-6">
-          Abrir el mapa
+        <a href={negocio.mapa} target="_blank" rel="noopener" class="boton boton-crema mt-6 gap-2">
+          <Icono nombre="pin" /> Abrir el mapa
         </a>
       </div>
     </div>

@@ -7,13 +7,10 @@ interface Props {
 }
 
 export default function Cantidad({ valor, nombre, alCambiar }: Props) {
-  const clase =
-    "flex size-11 items-center justify-center rounded-full border-2 border-tinta cursor-pointer disabled:cursor-not-allowed disabled:opacity-35";
   return (
-    <div role="group" aria-label={`Cantidad de ${nombre}`} className="flex items-center gap-1">
+    <div role="group" aria-label={`Cantidad de ${nombre}`} className="cantidad">
       <button
         type="button"
-        className={clase}
         aria-label={`Restar uno de ${nombre}`}
         disabled={valor <= 1}
         onClick={() => alCambiar(valor - 1)}
@@ -27,7 +24,6 @@ export default function Cantidad({ valor, nombre, alCambiar }: Props) {
       </span>
       <button
         type="button"
-        className={clase}
         aria-label={`Sumar uno de ${nombre}`}
         disabled={valor >= MAX_CANTIDAD}
         onClick={() => alCambiar(valor + 1)}

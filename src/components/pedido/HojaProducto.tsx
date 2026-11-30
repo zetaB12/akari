@@ -209,7 +209,7 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
 
       <div className="flex flex-wrap items-center gap-3 border-t-2 border-tinta/15 p-4">
         <Cantidad valor={cantidad} nombre={producto.nombre} alCambiar={setCantidad} />
-        <button type="submit" className="boton boton-principal min-w-40 flex-1 flex-wrap gap-x-2 border-tinta! px-3!">
+        <button type="submit" className="boton boton-rojo min-w-40 flex-1 flex-wrap gap-x-2 px-3!">
           {faltaSaberPrecio ? (
             "Agregar"
           ) : (

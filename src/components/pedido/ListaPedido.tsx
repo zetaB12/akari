@@ -23,7 +23,7 @@ export default function ListaPedido({ alIrALaCarta }: { alIrALaCarta?: () => voi
         <div className="py-4">
           <p>{textosPedido.vacio}</p>
           {alIrALaCarta && (
-            <button type="button" onClick={alIrALaCarta} className="boton mt-4 bg-rojo text-crema">
+            <button type="button" onClick={alIrALaCarta} className="boton boton-rojo mt-4">
               Ver la carta
             </button>
           )}
@@ -103,7 +103,7 @@ export default function ListaPedido({ alIrALaCarta }: { alIrALaCarta?: () => voi
             pedirDatos();
             requestAnimationFrame(() => caja.querySelector<HTMLInputElement>("form input")?.focus());
           }}
-          className="boton mt-4 w-full bg-rojo font-titular text-xl font-normal! text-crema disabled:cursor-not-allowed disabled:bg-transparent disabled:border-tinta/40 disabled:text-tinta/70 disabled:transform-none"
+          className="boton boton-rojo mt-4 w-full"
         >
           Continuar con mis datos
         </button>

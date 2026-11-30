@@ -126,39 +126,84 @@
     padding-inline: var(--margen);
   }
 
+  /* ---------- Botones ----------
+     Píldora con borde y canto sólido: sube al pasar el cursor y se hunde al
+     presionar. Cada variante solo cambia los colores. */
   .boton {
+    --relieve: 4px;
+    --canto: var(--color-tinta);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 3.25rem;
     padding: 0.5rem 1.75rem;
-    border: 2px solid transparent;
+    border: 2px solid var(--canto);
     border-radius: 999px;
-    font-weight: 800;
+    box-shadow: 0 var(--relieve) 0 var(--canto);
+    font-family: var(--font-titular);
+    font-size: 1.25rem;
+    font-weight: 400;
     line-height: 1.2;
+    text-align: center;
     cursor: pointer;
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      translate 120ms ease,
+      box-shadow 120ms ease,
+      background-color 120ms ease;
   }
   .boton:hover {
-    transform: translateY(-2px);
+    translate: 0 -2px;
+    box-shadow: 0 calc(var(--relieve) + 2px) 0 var(--canto);
   }
   .boton:active {
-    transform: translateY(0);
+    translate: 0 calc(var(--relieve) - 1px);
+    box-shadow: 0 1px 0 var(--canto);
   }
-  .boton-principal {
-    background: var(--color-rojo);
-    color: var(--color-crema);
-    font-family: var(--font-titular);
-    font-weight: 400;
-    font-size: 1.25rem;
+  /* Para espacios reducidos, como la cabecera. */
+  .boton-chico {
+    --relieve: 3px;
   }
-  .boton-secundario {
-    border-color: var(--color-tinta);
+  /* Acción principal: ver la carta, mi pedido, pedir. */
+  .boton-amarillo {
+    background: var(--color-amarillo);
     color: var(--color-tinta);
   }
-  .boton-secundario:hover,
-  .boton-secundario:active {
+  .boton-amarillo:hover {
+    background: #ffd53d;
+  }
+  .boton-amarillo:active {
+    background: #f2bc0d;
+  }
+  /* Agregar, y la acción principal sobre fondo amarillo. */
+  .boton-rojo {
+    background: var(--color-rojo);
+    color: var(--color-crema);
+  }
+  .boton-rojo:hover {
+    background: #bb1424;
+  }
+  .boton-rojo:active {
+    background: #8f0c19;
+  }
+  /* Acción complementaria. */
+  .boton-crema {
+    background: var(--color-blanco);
+    color: var(--color-tinta);
+  }
+  .boton-crema:hover {
+    background: #fff;
+  }
+  .boton-crema:active {
     background: var(--color-crema);
+  }
+  /* Apagado: sin canto ni movimiento, pero legible. */
+  .boton:disabled {
+    translate: none;
+    border-color: rgb(90 16 8 / 0.4);
+    box-shadow: none;
+    background: transparent;
+    color: rgb(90 16 8 / 0.7);
+    cursor: not-allowed;
   }
 
   /* Destellos dibujados junto a los títulos, como en el logo. */
@@ -169,13 +214,6 @@
     stroke: var(--color-amarillo);
     stroke-width: 5;
     stroke-linecap: round;
-  }
-  .boton-amarillo {
-    background: var(--color-amarillo);
-    color: var(--color-tinta);
-    font-family: var(--font-titular);
-    font-weight: 400;
-    font-size: 1.25rem;
   }
 
   /* Aparición suave al bajar; donde no hay soporte, se ve todo desde el inicio. */
@@ -317,13 +355,18 @@
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
+    border: 2px solid var(--color-tinta);
     border-radius: 999px;
+    box-shadow: 0 3px 0 var(--color-tinta);
     background: var(--color-rojo);
-    padding-inline: 1.125rem;
+    padding-inline: 1rem;
     color: var(--color-crema);
-    font-size: 1rem;
-    font-weight: 800;
+    font-family: var(--font-titular);
+    font-size: 1.125rem;
     cursor: pointer;
+  }
+  .agregar-tarjeta:hover {
+    background: #bb1424;
   }
   /* Toda la tarjeta responde al toque. */
   .agregar-tarjeta::after {
@@ -331,8 +374,11 @@
     position: absolute;
     inset: 0;
   }
+  /* Se hunde con márgenes: translate o position encogerían la zona de toque. */
   .agregar-tarjeta:active {
-    background: var(--color-tinta);
+    margin-block: 2px -2px;
+    box-shadow: 0 1px 0 var(--color-tinta);
+    background: #8f0c19;
   }
   .panel-pedido {
     position: sticky;
@@ -479,11 +525,42 @@
     font-size: 1rem;
     font-weight: 800;
   }
+  /* Solo para enviar el pedido armado. */
   .boton-wsp {
-    border-color: var(--color-wsp-tinta);
+    --canto: var(--color-wsp-tinta);
     background: var(--color-wsp);
     color: var(--color-wsp-tinta);
-    font-size: 1.125rem;
+  }
+
+  /* Selector de cantidad: una sola píldora, con el "+" en amarillo. */
+  .cantidad {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--color-tinta);
+    background: var(--color-blanco);
+  }
+  .cantidad button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .cantidad button:last-child {
+    background: var(--color-amarillo);
+  }
+  .cantidad button:active {
+    scale: 0.92;
+  }
+  .cantidad button:disabled {
+    scale: none;
+    background: transparent;
+    cursor: not-allowed;
+    opacity: 0.35;
   }
   /* En el panel de PC, total y botón quedan siempre a la vista. */
   .panel-pedido .pie-pedido {
