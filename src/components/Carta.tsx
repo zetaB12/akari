@@ -11,6 +11,7 @@ import { sinOpciones } from "../cart/logica";
 import { enlaceWhatsApp } from "../cart/mensaje";
 import { abrirHoja, agregarAlPedido, useAlmacen } from "../cart/almacen";
 import CabeceraPedido from "./pedido/CabeceraPedido";
+import ConContador, { useEnPedido } from "./pedido/ConContador";
 import ListaPedido from "./pedido/ListaPedido";
 import { creditosFotos, fotos } from "../fotos";
 import dibujo from "../assets/carta/dibujo-shawarma.svg";
@@ -33,6 +34,7 @@ function Tarjeta({ p }: { p: Producto }) {
   const conHoja = p.shawarma || !!p.sabores;
   const elegir = () => (conHoja ? abrirHoja(p.id) : agregarAlPedido(p.id, sinOpciones()));
   const pedible = p.precio !== undefined;
+  const enPedido = useEnPedido(p.id);
 
   return (
     <li className="tarjeta">
@@ -65,17 +67,19 @@ function Tarjeta({ p }: { p: Producto }) {
           </p>
           {pedible ? (
             // El pseudoelemento hace que toda la tarjeta responda al toque.
-            <button
-              type="button"
-              onClick={elegir}
-              aria-label={`Agregar ${p.nombre}`}
-              className="agregar-tarjeta"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
-                <path d="M2 3h3l2.5 12h11L21 7H6M9 20h.01M17 20h.01" />
-              </svg>
-              Agregar
-            </button>
+            <ConContador n={enPedido}>
+              <button
+                type="button"
+                onClick={elegir}
+                aria-label={`Agregar ${p.nombre}${enPedido ? ` (${enPedido} en tu pedido)` : ""}`}
+                className="agregar-tarjeta"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
+                  <path d="M2 3h3l2.5 12h11L21 7H6M9 20h.01M17 20h.01" />
+                </svg>
+                Agregar
+              </button>
+            </ConContador>
           ) : (
             <a
               href={enlaceWhatsApp(`Hola Akari, ¿qué presentaciones y sabores de ${p.nombre} tienen?`)}

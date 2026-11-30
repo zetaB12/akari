@@ -7,7 +7,7 @@ export const negocio = {
   // [CONFIRMAR DÍAS]
   horario: "4:00 a 11:00 p. m.",
   ciudad: "Trujillo",
-  whatsapp: "51928600705",
+  whatsapp: "51942768787",
   instagram: "https://www.instagram.com/akarishawarmafusion/", // [CONFIRMAR USUARIO]
   mapa: "https://maps.app.goo.gl/E3KLmUoJ1zReSmLWA",
   direccion: "[DIRECCIÓN]",

@@ -40,14 +40,14 @@ Actúa como director de arte y desarrollador frontend. Construye la landing de *
 
 ```css
 @theme {
-  --color-rojo:      #9E0F25; /* dominante: portada y cabeceras */
-  --color-amarillo:  #F7C61C; /* botón principal, franja de la carta, panel del pedido */
-  --color-crema:     #FFF4D6; /* tarjetas y texto sobre rojo */
-  --color-tinta:     #2A0A10; /* texto principal y pie */
-  --color-blanco:    #FFFFFF; /* fondo de la carta */
-  --color-brasa:     #EF4B0D; /* solo fuego, brillos y detalles del logo */
-  --color-rojo-hondo:#771005; /* sombras y estados activos */
-  --color-wsp:       #25D366; /* solo el botón de WhatsApp, texto #08210F */
+  --color-rojo: #9e0f25; /* dominante: portada y cabeceras */
+  --color-amarillo: #f7c61c; /* botón principal, franja de la carta, panel del pedido */
+  --color-crema: #fff4d6; /* tarjetas y texto sobre rojo */
+  --color-tinta: #2a0a10; /* texto principal y pie */
+  --color-blanco: #ffffff; /* fondo de la carta */
+  --color-brasa: #ef4b0d; /* solo fuego, brillos y detalles del logo */
+  --color-rojo-hondo: #771005; /* sombras y estados activos */
+  --color-wsp: #25d366; /* solo el botón de WhatsApp, texto #08210F */
 }
 ```
 
@@ -55,21 +55,21 @@ Proporción orientativa: rojo 50 %, crema y blanco 30 %, amarillo 15 %, tinta y 
 
 ## 4. Tipografías
 
-| Uso | Fuente | Paquete |
-|---|---|---|
-| Titulares, precios grandes, botón principal | **Lilita One** 400 | `@fontsource/lilita-one` |
-| Texto, botones y formularios | **Nunito Sans** 400, 600, 800 | `@fontsource/nunito-sans` |
-| Acento oriental, solo nombres de capítulo | **Rakkas** 400 | `@fontsource/rakkas` |
+| Uso                                         | Fuente                        | Paquete                   |
+| ------------------------------------------- | ----------------------------- | ------------------------- |
+| Titulares, precios grandes, botón principal | **Lilita One** 400            | `@fontsource/lilita-one`  |
+| Texto, botones y formularios                | **Nunito Sans** 400, 600, 800 | `@fontsource/nunito-sans` |
+| Acento oriental, solo nombres de capítulo   | **Rakkas** 400                | `@fontsource/rakkas`      |
 
 Escala con `clamp()`: H1 de 56 a 112 px (interlineado 0.98), H2 de 36 a 64 px, nombre de producto 24 px, texto 16 a 20 px. El logo se usa como imagen, nunca se redibuja con texto.
 
 ## 5. Referencias y qué tomar de cada una
 
-| Referencia | Tomar |
-|---|---|
+| Referencia                     | Tomar                                                                                                                                                                                  |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | https://muahburgers.rayyan.pe/ | Marca protagonista, botón que se convierte en contador, barra flotante "N productos · total · Pedir", formulario corto (nombre, delivery o recojo, dirección, referencia, comentarios) |
-| https://capullana.rayyan.pe/ | Botón "Mi pedido" fijo, armado del producto al hacer scroll, destacados, carta con categorías fijas |
-| https://bajonazo.rayyan.pe/ | Selector visual en la portada que actualiza imagen y precio, secciones de carta con identidad, barra de pedido siempre visible |
+| https://capullana.rayyan.pe/   | Botón "Mi pedido" fijo, armado del producto al hacer scroll, destacados, carta con categorías fijas                                                                                    |
+| https://bajonazo.rayyan.pe/    | Selector visual en la portada que actualiza imagen y precio, secciones de carta con identidad, barra de pedido siempre visible                                                         |
 
 No copies su diseño, textos ni imágenes: solo la arquitectura.
 
@@ -130,7 +130,7 @@ No copies su diseño, textos ni imágenes: solo la arquitectura.
 - Datos: nombre (obligatorio), **Delivery** o **Recojo en tienda**, dirección (obligatoria en delivery), referencia, comentarios. Medios de pago: [MEDIOS DE PAGO]; no mostrar el campo hasta confirmarlos.
 - Delivery: [ZONAS, COSTO Y PEDIDO MÍNIMO]. Mientras falte, decir "El costo de delivery se confirma por WhatsApp".
 - Validaciones con mensajes claros junto a cada campo. Carrito vacío: botón desactivado.
-- Envío con enlace `https://wa.me/51928600705?text=` + `encodeURIComponent(mensaje)`. No afirmar que el pedido fue enviado: el cliente debe pulsar enviar en WhatsApp. No vaciar el carrito automáticamente.
+- Envío con enlace `https://wa.me/51942768787?text=` + `encodeURIComponent(mensaje)`. No afirmar que el pedido fue enviado: el cliente debe pulsar enviar en WhatsApp. No vaciar el carrito automáticamente.
 
 Formato del mensaje:
 
@@ -153,15 +153,15 @@ Comentarios: [Comentarios]
 
 ## 9. Imágenes (`public/images/`)
 
-| Archivo | Qué es | Uso | Cuidado |
-|---|---|---|---|
-| logo.png | Logo circular | Cabecera, carga, favicon | Viene de una captura pequeña: pedir original [LOGO VECTORIAL] |
-| wrap.webp | Shawarma recortado | Portada | Sale de un cartel; no mostrar grande en exceso |
-| trompo.webp | Trompo recortado | Carga y selector | Fotograma de video |
-| trompo_pc.jpg | Trompo con parrilla | Fondo o sección de fuego | Fotograma de video |
-| mural.jpg | Mural del local | Somos Akari | |
-| letrero.jpg | Fachada iluminada | Ven por el tuyo, Open Graph | Recortar |
-| carta.jpg | Carta impresa | Solo para verificar datos | No publicar |
+| Archivo       | Qué es              | Uso                         | Cuidado                                                       |
+| ------------- | ------------------- | --------------------------- | ------------------------------------------------------------- |
+| logo.png      | Logo circular       | Cabecera, carga, favicon    | Viene de una captura pequeña: pedir original [LOGO VECTORIAL] |
+| wrap.webp     | Shawarma recortado  | Portada                     | Sale de un cartel; no mostrar grande en exceso                |
+| trompo.webp   | Trompo recortado    | Carga y selector            | Fotograma de video                                            |
+| trompo_pc.jpg | Trompo con parrilla | Fondo o sección de fuego    | Fotograma de video                                            |
+| mural.jpg     | Mural del local     | Somos Akari                 |                                                               |
+| letrero.jpg   | Fachada iluminada   | Ven por el tuyo, Open Graph | Recortar                                                      |
+| carta.jpg     | Carta impresa       | Solo para verificar datos   | No publicar                                                   |
 
 Videos originales (IMG_2996, 3001, 3003 y 3004.MOV): si están en la carpeta, convertir IMG_3003 a MP4 H.264 sin audio, con póster, para la portada o la sección de fuego. Faltan fotos individuales de cada producto: usar espacios bien diseñados, nunca fotos de stock.
 

@@ -385,6 +385,45 @@
     box-shadow: 0 1px 0 var(--color-tinta);
     background: #8f0c19;
   }
+  /* Círculo con lo que ya está en el pedido, sobre la esquina del botón.
+     Se apilan en la misma celda de la rejilla, sin usar "position". */
+  .con-contador {
+    display: inline-grid;
+    flex-shrink: 0;
+  }
+  .con-contador > * {
+    grid-area: 1 / 1;
+  }
+  .contador {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    place-self: start end;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    translate: 0.375rem -50%;
+    border: 2px solid var(--color-tinta);
+    border-radius: 999px;
+    background: var(--color-amarillo);
+    padding-inline: 0.375rem;
+    color: var(--color-tinta);
+    font-family: var(--font-titular);
+    font-size: 1rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    animation: saltar 240ms ease-out;
+  }
+  @keyframes saltar {
+    50% {
+      scale: 1.25;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contador {
+      animation: none;
+    }
+  }
   .panel-pedido {
     position: sticky;
     top: calc(var(--alto-cabecera) + 0.5rem);

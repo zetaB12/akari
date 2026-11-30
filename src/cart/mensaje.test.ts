@@ -79,7 +79,7 @@ test("exige nombre, entrega y dirección solo en delivery", () => {
 test("el enlace codifica el mensaje completo", () => {
   const texto = "*Pedido Akari*\nCremas: Ajo & Rocoto #1";
   const url = new URL(enlaceWhatsApp(texto));
-  assert.equal(url.host + url.pathname, "wa.me/51928600705");
+  assert.equal(url.host + url.pathname, "wa.me/51942768787");
   assert.equal(url.searchParams.get("text"), texto);
 });
 
