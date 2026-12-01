@@ -297,6 +297,7 @@
     scrollbar-width: none;
   }
   .categoria {
+    container-type: inline-size;
     /* Deja libre la barra de categorías; la cabecera ya la cubre scroll-padding. */
     scroll-margin-top: 4.75rem;
     padding-top: 1.5rem;
@@ -306,6 +307,40 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
     gap: 1rem;
     margin-top: 0.75rem;
+  }
+  /* Si la última tarjeta queda sola en su fila, la ocupa entera.
+     Con dos columnas (35 a 53 rem) y con tres (53 a 71 rem). */
+  @container (min-width: 35rem) and (max-width: 52.99rem) {
+    .rejilla > .tarjeta:last-child:nth-child(2n + 1) {
+      grid-column: 1 / -1;
+      flex-direction: row;
+    }
+    .rejilla > .tarjeta:last-child:nth-child(2n + 1) > .foto-tarjeta {
+      width: 50%;
+      flex-shrink: 0;
+      aspect-ratio: auto;
+      min-height: 11rem;
+    }
+    .rejilla > .tarjeta:last-child:nth-child(2n + 1) .sello {
+      right: auto;
+      left: 0.625rem;
+    }
+  }
+  @container (min-width: 53rem) and (max-width: 70.99rem) {
+    .rejilla > .tarjeta:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+      flex-direction: row;
+    }
+    .rejilla > .tarjeta:last-child:nth-child(3n + 1) > .foto-tarjeta {
+      width: 50%;
+      flex-shrink: 0;
+      aspect-ratio: auto;
+      min-height: 11rem;
+    }
+    .rejilla > .tarjeta:last-child:nth-child(3n + 1) .sello {
+      right: auto;
+      left: 0.625rem;
+    }
   }
   .tarjeta {
     position: relative;

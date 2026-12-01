@@ -198,14 +198,11 @@ export const productos: Producto[] = [
     nombreConSabor: "{sabor} 350 ml",
   },
   {
-    id: "gaseosa",
+    id: "agua",
     categoria: "bebidas",
-    nombre: "Gaseosas",
-    descripcion: "Coca-Cola, Inca Kola, Crush, Fanta o Sprite.", // [OTROS SABORES]
-    precio: 4,
-    sabores: ["Coca-Cola", "Inca Kola", "Crush", "Fanta", "Sprite"],
-    nombreConSabor: "{sabor}",
-    preciosPorSabor: { Crush: 3, Fanta: 3.5, Sprite: 3.5 },
+    nombre: "Agua San Luis o saborizada 625 ml",
+    descripcion: "Variedad de sabores.", // [SABORES]
+    precio: 3,
   },
   {
     id: "aloe",
@@ -215,11 +212,14 @@ export const productos: Producto[] = [
     precio: 10,
   },
   {
-    id: "agua",
+    id: "gaseosa",
     categoria: "bebidas",
-    nombre: "Agua San Luis o saborizada 625 ml",
-    descripcion: "Variedad de sabores.", // [SABORES]
-    precio: 3,
+    nombre: "Gaseosas",
+    descripcion: "Coca-Cola, Inca Kola, Crush, Fanta o Sprite.", // [OTROS SABORES]
+    precio: 4,
+    sabores: ["Coca-Cola", "Inca Kola", "Crush", "Fanta", "Sprite"],
+    nombreConSabor: "{sabor}",
+    preciosPorSabor: { Crush: 3, Fanta: 3.5, Sprite: 3.5 },
   },
 ];
 

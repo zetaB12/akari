@@ -24,9 +24,16 @@ const iconosCategoria: Record<CategoriaId, string> = {
   extras: "M5 10.500h14L17.500 21h-11ZM7.500 10.500V6H10M10 10.500V5l1.500-2L13 5v5.500M13 6h3v4.500M16 8h2v2.500",
 };
 
-/** Con varios precios por sabor, la tarjeta muestra el menor. */
+/** Con varios precios por sabor, la tarjeta muestra el menor con "Desde". */
 function precioDeTarjeta(p: Producto) {
-  return formatoSoles(Math.min(p.precio!, ...Object.values(p.preciosPorSabor ?? {})));
+  const precios = [p.precio!, ...Object.values(p.preciosPorSabor ?? {})];
+  const menor = Math.min(...precios);
+  return (
+    <>
+      {menor < Math.max(...precios) && <span className="block font-texto text-sm leading-none font-extrabold">Desde</span>}
+      <span className="whitespace-nowrap">{formatoSoles(menor)}</span>
+    </>
+  );
 }
 
 function Tarjeta({ p }: { p: Producto }) {
@@ -60,7 +67,7 @@ function Tarjeta({ p }: { p: Producto }) {
           </p>
         )}
         <p className="mt-2 text-base">{p.descripcion}</p>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <p className={`font-titular text-rojo tabular-nums ${pedible ? "text-precio" : "text-dato"}`}>
             {pedible ? precioDeTarjeta(p) : p.precioTexto}
           </p>
@@ -197,7 +204,7 @@ export default function Carta() {
         ))}
       </div>
 
-      <aside
+      <section
         id="panel-pedido"
         tabIndex={-1}
         aria-labelledby="titulo-panel"
@@ -209,7 +216,7 @@ export default function Carta() {
           </div>
           <ListaPedido />
         </div>
-      </aside>
+      </section>
     </div>
   );
 }
