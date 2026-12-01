@@ -23,9 +23,8 @@ export const promo = {
 };
 
 export const somos = {
-  frase: "Shawarma fusión árabe-peruana.",
   texto:
-    "En Trujillo, con trompo de tres capas junto al fuego. Tú escoges la carne y las cremas.",
+    "En Akari preparamos cada shawarma con ingredientes de calidad, recetas propias y mucha pasión por la buena comida.",
   pendiente: "[HISTORIA Y EQUIPO]",
 };
 
@@ -206,14 +205,14 @@ export const productos: Producto[] = [
     id: "aloe",
     categoria: "bebidas",
     nombre: "Aloe coreano",
-    descripcion: "El sabor se confirma por WhatsApp.", // [SABORES]
+    descripcion: "Varios sabores refrescantes.", // [SABORES]
     precio: 10,
   },
   {
     id: "agua",
     categoria: "bebidas",
     nombre: "Agua San Luis o saborizada 625 ml",
-    descripcion: "El tipo y el sabor se confirman por WhatsApp.", // [SABORES]
+    descripcion: "Variedad de sabores.", // [SABORES]
     precio: 3,
   },
 ];

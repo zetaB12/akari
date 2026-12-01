@@ -45,4 +45,4 @@ Define la variable de entorno `SITE_URL` con la dirección pública (por ejemplo
 ## Carpetas que no se publican
 
 `brief/` (instrucciones del proyecto) y `referencias/` (bocetos y carta impresa).
-`public/` se publica completa, incluidas las fotos originales de `public/images/`.
+`public/` se publica completa: deja ahí solo lo que el sitio usa.

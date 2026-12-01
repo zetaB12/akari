@@ -83,7 +83,9 @@ export default function FormularioPedido() {
               ["recojo", "Recojo en tienda"],
             ] as const
           ).map(([valor, texto]) => (
-            <label key={valor} className="cursor-pointer">
+            // "relative" deja la opción oculta junto a su botón: sin él, al recibir
+            // el foco el navegador desplaza todo el card y el pedido se pierde de vista.
+            <label key={valor} className="relative cursor-pointer">
               <input
                 type="radio"
                 name={grupo}

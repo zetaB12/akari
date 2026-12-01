@@ -1,7 +1,7 @@
 ---
 // Solo atributos confirmados en la carta y en el contenido del negocio.
-import dibujo from "../assets/carta/dibujo-shawarma.svg";
-import Destellos from "./Destellos.astro";
+import dibujo from "../assets/elegir-shawarma.svg";
+import rayitas from "../assets/elegir-rayitas.svg";
 import Icono from "./Icono.astro";
 import Onda from "./Onda.astro";
 
@@ -14,15 +14,16 @@ const razones = [
 
 <section aria-labelledby="titulo-elegir" class="sobre-oscuro bg-rojo text-crema">
   <Onda clase="bg-crema text-rojo!" />
-  <div class="contenedor aparece grid items-center gap-6 py-10 md:grid-cols-[auto_1fr] md:gap-12 md:py-14">
-    <img src={dibujo.src} alt="" width="200" height="240" loading="lazy" class="mx-auto h-40 w-auto md:h-60" />
+  {/* "relative z-10": en PC el wrap baja sobre la onda inferior, como en la referencia. */}
+  <div class="contenedor aparece relative z-10 grid items-center gap-6 py-10 lg:grid-cols-[auto_1fr] lg:gap-8 lg:py-14 xl:grid-cols-[auto_1fr_auto]">
+    {/* En PC la caja corta el extremo de abajo del wrap justo en el borde de la onda. */}
+    <div class="mx-auto lg:-mt-12 lg:-mb-[calc(3.5rem+clamp(1.25rem,2.8vw,2.5rem))] lg:h-80 lg:self-end lg:overflow-hidden">
+      <img src={dibujo.src} alt="" width="725" height="802" loading="lazy" class="h-52 w-auto lg:h-[22.5rem]" />
+    </div>
     <div class="text-center">
-      <div class="flex items-start justify-center gap-2">
-        <h2 id="titulo-elegir" class="text-h2 leading-[1.1]">
-          ¿Por qué elegir <span class="text-amarillo">Akari?</span>
-        </h2>
-        <Destellos clase="-scale-x-100 max-sm:hidden" />
-      </div>
+      <h2 id="titulo-elegir" class="text-h2 leading-[1.1]">
+        ¿Por qué elegir <span class="text-amarillo">Akari?</span>
+      </h2>
       <ul class="mt-8 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x-2 sm:divide-crema/30">
         {
           razones.map((r) => (
@@ -35,6 +36,7 @@ const razones = [
         }
       </ul>
     </div>
+    <img src={rayitas.src} alt="" width="207" height="227" loading="lazy" class="w-16 max-xl:hidden" />
   </div>
   <Onda clase="rotate-180 bg-crema text-rojo!" />
 </section>

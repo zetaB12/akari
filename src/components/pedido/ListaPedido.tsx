@@ -1,6 +1,6 @@
 import { useId, useRef } from "react";
 import { formatoSoles, productoPorId, textosPedido } from "../../content";
-import { detalle, subtotal, total } from "../../cart/logica";
+import { detalle, precioUnitario, subtotal, total } from "../../cart/logica";
 import {
   avisar,
   cambiarCantidad,
@@ -72,6 +72,10 @@ export default function ListaPedido({
                       {formatoSoles(subtotal(l))}
                     </p>
                   </div>
+                  {/* Precio unitario, con los extras incluidos. */}
+                  <p className="mt-1 text-sm leading-snug tabular-nums">
+                    {formatoSoles(precioUnitario(l.productoId, l.extras, l.sabor))} c/u
+                  </p>
                   {!combo &&
                     filas.map((fila) => (
                       <p

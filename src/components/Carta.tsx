@@ -13,7 +13,7 @@ import { abrirHoja, agregarAlPedido, useAlmacen } from "../cart/almacen";
 import CabeceraPedido from "./pedido/CabeceraPedido";
 import ConContador, { useEnPedido } from "./pedido/ConContador";
 import ListaPedido from "./pedido/ListaPedido";
-import { creditosFotos, fotos } from "../fotos";
+import { fotos } from "../fotos";
 import dibujo from "../assets/carta/dibujo-shawarma.svg";
 
 // Iconos de línea del menú de categorías, según la referencia.
@@ -24,10 +24,9 @@ const iconosCategoria: Record<CategoriaId, string> = {
   extras: "M5 10.500h14L17.500 21h-11ZM7.500 10.500V6H10M10 10.500V5l1.500-2L13 5v5.500M13 6h3v4.500M16 8h2v2.500",
 };
 
-/** Con varios precios por sabor, la tarjeta anuncia el menor. */
+/** Con varios precios por sabor, la tarjeta muestra el menor. */
 function precioDeTarjeta(p: Producto) {
-  if (!p.preciosPorSabor) return formatoSoles(p.precio!);
-  return `Desde ${formatoSoles(Math.min(p.precio!, ...Object.values(p.preciosPorSabor)))}`;
+  return formatoSoles(Math.min(p.precio!, ...Object.values(p.preciosPorSabor ?? {})));
 }
 
 function Tarjeta({ p }: { p: Producto }) {
@@ -102,30 +101,6 @@ const lineasExtras = [
   { nombre: "Porción extra de crema", detalle: "Ajo, tocino, huancaína o rocoto.", grupo: "crema" },
   { nombre: "Papas al hilo", detalle: "Porción extra.", grupo: "papas" },
 ];
-
-function CreditosFotos() {
-  const enlace = "underline underline-offset-2";
-  return (
-    <details className="mt-6 text-sm">
-      <summary className="flex min-h-11 cursor-pointer items-center font-extrabold">Créditos de las fotos</summary>
-      <p>Recortadas y ajustadas. Cada una conserva la licencia indicada.</p>
-      <ul className="mt-2 space-y-1">
-        {creditosFotos.map((f) => (
-          <li key={f.pagina} className="break-words">
-            {productos.find((p) => p.id === f.productoId)?.nombre}:{" "}
-            <a href={f.pagina} target="_blank" rel="noopener" className={enlace}>
-              {f.titulo}
-            </a>
-            , de {f.autor},{" "}
-            <a href={f.enlaceLicencia} target="_blank" rel="noopener" className={enlace}>
-              {f.licencia}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
 
 function useCategoriaVisible() {
   const [visible, setVisible] = useState<CategoriaId>("shawarmas");
@@ -220,7 +195,6 @@ export default function Carta() {
             )}
           </section>
         ))}
-        <CreditosFotos />
       </div>
 
       <aside

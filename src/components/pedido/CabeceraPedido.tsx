@@ -29,18 +29,6 @@ export default function CabeceraPedido({
 
   return (
     <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="size-9 shrink-0"
-      >
-        <path d="M2 3h3l2.500 12h11L21 7H6M9 20h.010M17 20h.010" />
-      </svg>
       <span className="relative mr-3 shrink-0">
         <Titulo id={id} className="text-[1.75rem] leading-tight">
           Tu pedido
