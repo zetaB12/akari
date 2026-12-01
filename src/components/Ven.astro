@@ -1,43 +1,196 @@
 ---
-import { Image } from "astro:assets";
-import letrero from "../assets/letrero.jpg";
 import Icono from "./Icono.astro";
+import { enlaceWhatsApp } from "../cart/mensaje";
 import { negocio, textosPedido } from "../content";
 
 // Lo que va entre [CORCHETES] está sin confirmar y no se muestra.
 const direccion = negocio.direccion.startsWith("[") ? "" : `${negocio.direccion}, `;
+
+const datos = [
+  { icono: "reloj", titulo: "Horario de atención", detalle: `De ${negocio.horario}` },
+  { icono: "pin", titulo: "Ubicación", detalle: `${direccion}${negocio.ciudad}, Perú` },
+  { icono: "moto", titulo: "Delivery o recojo en tienda", detalle: textosPedido.delivery },
+] as const;
 ---
 
 <section id="ven" aria-labelledby="titulo-ven" class="sobre-claro bg-crema text-tinta">
   <div class="contenedor aparece py-14 md:py-20">
-    <h2 id="titulo-ven" class="text-h2 text-rojo leading-[1.1]">Ven por el tuyo</h2>
-    <div class="mt-6 grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
-      <Image
-        src={letrero}
-        alt="Fachada de Akari con su letrero iluminado: Akari, tu shawarma favorito"
-        widths={[390, 640, 960]}
-        sizes="(min-width: 1024px) 760px, 100vw"
-        class="h-auto w-full rounded-3xl"
-      />
-      <div>
-        <dl class="space-y-4">
-          <div>
-            <dt class="font-titular text-dato text-rojo">Horario</dt>
-            <dd>De {negocio.horario}</dd>
-          </div>
-          <div>
-            <dt class="font-titular text-dato text-rojo">Ubicación</dt>
-            <dd>{direccion}{negocio.ciudad}, Perú</dd>
-          </div>
-          <div>
-            <dt class="font-titular text-dato text-rojo">Delivery o recojo en tienda</dt>
-            <dd>{textosPedido.delivery}</dd>
-          </div>
+    <div class="flex items-start gap-3 md:gap-5">
+      <div class="relative mt-2 shrink-0 md:mt-4">
+        <svg viewBox="0 0 48 58" aria-hidden="true" class="w-9 md:w-16">
+          <path d="M24 55C12 42 4 33 4 22a20 20 0 0 1 40 0c0 11-8 20-20 33Z" fill="var(--color-amarillo)" stroke="var(--color-tinta)" stroke-width="5" stroke-linejoin="round"></path>
+          <circle cx="24" cy="22" r="7" fill="var(--color-crema)" stroke="var(--color-tinta)" stroke-width="5"></circle>
+        </svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true" class="absolute -top-4 -right-2 w-5 md:-top-7 md:-right-4 md:w-9">
+          <path d="M6 22 12 5M13 28 29 13M19 35l17-4" fill="none" stroke="var(--color-rojo)" stroke-width="5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <h2 id="titulo-ven" class="titulo text-rojo">
+        Ven por el{" "}
+        <span class="relative inline-block">
+          tuyo
+          <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" class="absolute -bottom-2 left-0 h-3 w-[112%] md:h-4">
+            <path d="M3 17C55 6 130 2 197 9c1 2 0 4-3 4C130 9 62 11 5 19c-3 0-4-1-2-2Z" fill="var(--color-amarillo)"></path>
+          </svg>
+        </span>
+      </h2>
+    </div>
+    <p class="mt-4 max-w-[60ch] text-pretty md:pl-[5.25rem] md:text-xl">
+      Visítanos en nuestra tienda o pide tu shawarma favorito por delivery.
+    </p>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
+      <div class="mapa" data-mapa>
+        <iframe
+          src={negocio.mapaIncrustado}
+          title="Mapa con la ubicación de Akari en Trujillo"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          tabindex="-1"></iframe>
+        {/* Capa inicial: muestra el marcador de Akari y evita que el mapa atrape el desplazamiento. */}
+        <button type="button" class="capa" aria-label="Activar el mapa para moverlo y acercarlo">
+          <span class="marcador" aria-hidden="true">
+            <svg viewBox="0 0 48 64" class="w-14">
+              <path d="M24 63C13 47 3 37 3 24a21 21 0 0 1 42 0c0 13-10 23-21 39Z" fill="var(--color-rojo)" stroke="var(--color-blanco)" stroke-width="2"></path>
+              {/* El trompo del logo. */}
+              <path d="M17 13h14l-4 24h-6Z" fill="var(--color-blanco)"></path>
+              <path d="M24 8v34M18 19l12-3M19 25l11-3M20 31l9-3" fill="none" stroke="var(--color-rojo)" stroke-width="2"></path>
+              <path d="M24 7v6M24 37v6M19 43h10" fill="none" stroke="var(--color-blanco)" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+            <span class="globo">
+              <span class="block font-titular text-lg leading-tight text-rojo sm:text-2xl">Akari</span>
+              <span class="block text-xs leading-snug whitespace-nowrap sm:text-sm">Tu Shawarma Favorito</span>
+            </span>
+          </span>
+          <span class="pista" aria-hidden="true">Toca para mover el mapa</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col justify-between gap-5 rounded-[2rem] bg-blanco p-4 shadow-lg sm:p-6">
+        <dl class="divide-y-2 divide-amarillo/50">
+          {
+            datos.map((d) => (
+              <div class="flex items-center gap-4 py-4 first:pt-0">
+                <span aria-hidden="true" class="grid size-16 shrink-0 place-items-center rounded-2xl bg-amarillo/55 text-tinta">
+                  <Icono nombre={d.icono} clase="size-9" />
+                </span>
+                <div>
+                  <dt class="font-titular text-dato leading-tight text-rojo">{d.titulo}</dt>
+                  <dd class="mt-1 text-base">{d.detalle}</dd>
+                </div>
+              </div>
+            ))
+          }
         </dl>
-        <a href={negocio.mapa} target="_blank" rel="noopener" class="boton boton-crema mt-6 gap-2">
-          <Icono nombre="pin" /> Abrir el mapa
-        </a>
+        <div class="flex flex-wrap gap-3 *:flex-1 *:whitespace-nowrap max-[22.5rem]:*:px-3 max-[22.5rem]:*:text-base">
+          <a href={negocio.mapa} target="_blank" rel="noopener" class="boton gap-2 border-2 border-tinta bg-blanco text-tinta">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="size-6 shrink-0" fill="currentColor">
+              <path d="M21 3 3 10.500l7.500 3 3 7.500Z"></path>
+            </svg>
+            Cómo llegar
+          </a>
+          <a href={enlaceWhatsApp("Hola Akari, quiero hacer un pedido.")} target="_blank" rel="noopener" class="boton boton-rojo gap-2">
+            <Icono nombre="whatsapp" clase="size-7 shrink-0" />
+            Pedir por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 shrink-0">
+              <path d="m9 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  // Al activar el mapa se quita la capa y el mapa de Google queda libre.
+  const mapa = document.querySelector<HTMLElement>("[data-mapa]");
+  mapa?.querySelector("button")?.addEventListener("click", (e) => {
+    const marco = mapa.querySelector("iframe")!;
+    (e.currentTarget as HTMLButtonElement).remove();
+    marco.removeAttribute("tabindex");
+    marco.focus();
+  });
+</script>
+
+<style>
+  .titulo {
+    rotate: -2.5deg;
+    transform-origin: left bottom;
+    font-family: var(--font-titular);
+    font-size: clamp(2.25rem, 7vw, 4.75rem);
+    line-height: 1.1;
+  }
+  .mapa {
+    position: relative;
+    min-height: 22rem;
+    overflow: hidden;
+    border: 3px solid var(--color-tinta);
+    border-radius: 2rem;
+    background: var(--color-blanco);
+  }
+  .mapa iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+  }
+  .capa:focus-visible {
+    outline: 4px solid var(--color-rojo);
+    outline-offset: -8px;
+    border-radius: 1.75rem;
+  }
+  /* La punta del marcador cae en el centro, donde Google pone la dirección. */
+  .marcador {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    translate: -50% 0;
+    display: block;
+  }
+  .marcador svg {
+    display: block;
+    height: auto;
+    filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.3));
+  }
+  .globo {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 80%;
+    border: 1px solid rgb(166 16 32 / 0.4);
+    border-radius: 1rem 1rem 1rem 0.25rem;
+    background: var(--color-blanco);
+    padding: 0.375rem 0.75rem;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  }
+  /* En celular la etiqueta va encima del marcador para que no se corte. */
+  @media (max-width: 30rem) {
+    .globo {
+      bottom: calc(100% + 0.25rem);
+      left: 50%;
+      translate: -50% 0;
+      border-radius: 0.875rem;
+      text-align: center;
+    }
+  }
+  .pista {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 3rem;
+    border-radius: 999px;
+    background: var(--color-tinta);
+    padding: 0.375rem 0.875rem;
+    color: var(--color-crema);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+</style>

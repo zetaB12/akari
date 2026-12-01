@@ -18,7 +18,7 @@ const restaurante = {
   "@type": "Restaurant",
   name: negocio.nombre,
   telephone: `+${negocio.whatsapp}`,
-  address: { "@type": "PostalAddress", addressLocality: negocio.ciudad, addressCountry: "PE" },
+  address: { "@type": "PostalAddress", streetAddress: negocio.direccion, addressLocality: negocio.ciudad, addressCountry: "PE" },
   hasMap: negocio.mapa,
   sameAs: [negocio.instagram],
   ...(url && { url, image: imagen }),

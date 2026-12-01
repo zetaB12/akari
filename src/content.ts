@@ -5,12 +5,18 @@ export const negocio = {
   descripcion:
     "Shawarma fusión árabe-peruana en Trujillo. Arma tu pedido y envíalo por WhatsApp.",
   // [CONFIRMAR DÍAS]
-  horario: "4:00 a 11:00 p. m.",
+  horario: "4:00 p. m. a 11:00 p. m.",
   ciudad: "Trujillo",
   whatsapp: "51942768787",
   instagram: "https://www.instagram.com/akarishawarmafusion/", // [CONFIRMAR USUARIO]
+  // [FALTAN ENLACES] Cada red aparece en el pie cuando se completa.
+  tiktok: "",
+  facebook: "",
   mapa: "https://maps.app.goo.gl/E3KLmUoJ1zReSmLWA",
-  direccion: "[DIRECCIÓN]",
+  // Mapa de la sección "Ven por el tuyo"; la dirección es la que abre el enlace de arriba.
+  mapaIncrustado:
+    "https://www.google.com/maps?q=Akari+Shawarma+Fusi%C3%B3n,+Av.+F%C3%A1tima+625,+Trujillo+13008&hl=es&z=17&output=embed",
+  direccion: "Av. Fátima 625",
 };
 
 export const promo = {
