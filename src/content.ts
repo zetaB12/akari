@@ -8,10 +8,10 @@ export const negocio = {
   horario: "4:00 p. m. a 11:00 p. m.",
   ciudad: "Trujillo",
   whatsapp: "51942768787",
-  instagram: "https://www.instagram.com/akarishawarmafusion/", // [CONFIRMAR USUARIO]
-  // [FALTAN ENLACES] Al completarlos, su icono del pie se vuelve un enlace.
-  tiktok: "",
-  facebook: "",
+  instagram: "https://www.instagram.com/akarishawarmafusion/",
+  // Sin enlace, su icono del pie se muestra pero no se puede tocar.
+  tiktok: "https://www.tiktok.com/@akarishawarmafusion",
+  facebook: "https://www.facebook.com/akari.shawarmafusion",
   mapa: "https://maps.app.goo.gl/E3KLmUoJ1zReSmLWA",
   // Mapa de la sección "Ven por el tuyo"; la dirección es la que abre el enlace de arriba.
   mapaIncrustado:

@@ -1,35 +1,33 @@
 ---
-import { enlaceWhatsApp } from "../cart/mensaje";
+import moto from "../assets/moto-reparto.svg";
 import Destellos from "./Destellos.astro";
 import Icono from "./Icono.astro";
 ---
 
-<section aria-labelledby="titulo-pide" class="sobre-claro bg-amarillo text-tinta">
-  <div class="contenedor aparece flex flex-col items-center gap-6 py-10 text-center lg:flex-row lg:justify-between lg:text-left">
-    <div class="flex flex-col items-center gap-4 sm:flex-row">
-      <Icono nombre="moto" clase="size-24 shrink-0 text-rojo" />
-      <div>
-        <h2 id="titulo-pide" class="text-h2 leading-[1.1]">
-          ¡Pide el tuyo <span class="text-rojo">ahora!</span>
-        </h2>
-        <p class="mt-2 font-extrabold">Delivery o recojo en tienda.</p>
+<section aria-labelledby="titulo-pide" class="sobre-claro bg-crema pt-2 pb-4 text-tinta">
+  <div class="contenedor aparece">
+    <div class="flex flex-col items-center gap-6 rounded-[2rem] bg-amarillo px-5 py-7 text-center sm:px-10 lg:flex-row lg:gap-10 lg:text-left">
+      <img src={moto.src} alt="" width="220" height="140" loading="lazy" class="h-auto w-44 shrink-0 lg:w-48 xl:ml-8 xl:w-56" />
+      {/* La línea separa el dibujo del texto: horizontal en celular, vertical en PC. */}
+      <div class="border-rojo/40 max-lg:w-full max-lg:border-t max-lg:pt-5 lg:content-center lg:self-stretch lg:border-l lg:pl-10">
+        <h2 id="titulo-pide" class="text-h2 leading-[1.1] text-rojo">¡Pide el tuyo ahora!</h2>
+        <p class="mt-2 font-semibold">Delivery o recojo en tienda.</p>
       </div>
-    </div>
-    <div class="flex flex-col items-center gap-1">
-      <div class="flex items-center gap-3">
-        <a
-          href={enlaceWhatsApp("Hola Akari, quiero hacer un pedido.")}
-          target="_blank"
-          rel="noopener"
-          class="boton boton-rojo gap-3"
-        >
-          <Icono nombre="whatsapp" /> Pedir por WhatsApp
+      <div class="flex flex-col items-center gap-2 lg:ml-auto xl:mr-6">
+        <div class="relative">
+          <a href="#carta" class="boton boton-rojo gap-2 whitespace-nowrap max-[22.5rem]:px-3 max-[22.5rem]:text-base">
+            <Icono nombre="whatsapp" clase="size-7 shrink-0" />
+            Pedir por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 shrink-0">
+              <path d="m9 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <Destellos clase="absolute -top-6 -right-7 w-7! -scale-x-100 stroke-rojo! max-sm:hidden" />
+        </div>
+        <a href="#carta" class="flex min-h-11 items-center text-base font-extrabold text-rojo underline decoration-2 underline-offset-8">
+          O arma tu pedido en la carta
         </a>
-        <Destellos clase="-scale-x-100 stroke-rojo! max-sm:hidden" />
       </div>
-      <a href="#carta" class="flex min-h-11 items-center text-base font-extrabold underline underline-offset-4">
-        O arma tu pedido en la carta
-      </a>
     </div>
   </div>
 </section>

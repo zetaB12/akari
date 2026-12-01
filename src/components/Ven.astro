@@ -1,6 +1,6 @@
 ---
+import logo from "../assets/logo.svg";
 import Icono from "./Icono.astro";
-import { enlaceWhatsApp } from "../cart/mensaje";
 import { negocio, textosPedido } from "../content";
 
 // Lo que va entre [CORCHETES] está sin confirmar y no se muestra.
@@ -33,7 +33,7 @@ const datos = [
   class="sobre-claro bg-crema text-tinta"
 >
   <div class="contenedor aparece py-14 md:py-20">
-    <div class="text-center">
+    <div>
       <h2 id="titulo-ven" class="text-h2 text-rojo leading-[1.1]">
         Ven por el{" "}
         <span class="relative inline-block">
@@ -51,7 +51,7 @@ const datos = [
           </svg>
         </span>
       </h2>
-      <p class="mx-auto mt-4 max-w-[60ch] text-pretty md:text-xl">
+      <p class="mt-4 max-w-[60ch] text-pretty md:text-xl">
         Visítanos en nuestra tienda o pide tu shawarma favorito por delivery.
       </p>
     </div>
@@ -73,28 +73,15 @@ const datos = [
           aria-label="Activar el mapa para moverlo y acercarlo"
         >
           <span class="marcador" aria-hidden="true">
-            <svg viewBox="0 0 48 64" class="w-14">
+            <svg viewBox="0 0 48 64" class="w-20 sm:w-24">
               <path
                 d="M24 63C13 47 3 37 3 24a21 21 0 0 1 42 0c0 13-10 23-21 39Z"
                 fill="var(--color-rojo)"
                 stroke="var(--color-blanco)"
                 stroke-width="2"
               ></path>
-              {/* El trompo del logo. */}
-              <path d="M17 13h14l-4 24h-6Z" fill="var(--color-blanco)"></path>
-              <path
-                d="M24 8v34M18 19l12-3M19 25l11-3M20 31l9-3"
-                fill="none"
-                stroke="var(--color-rojo)"
-                stroke-width="2"
-              ></path>
-              <path
-                d="M24 7v6M24 37v6M19 43h10"
-                fill="none"
-                stroke="var(--color-blanco)"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              ></path>
+              {/* El logo completo. */}
+              <image href={logo.src} x="5" y="5" width="38" height="38"></image>
             </svg>
             <span class="globo">
               <span class="block font-titular text-lg leading-tight text-rojo sm:text-2xl">
@@ -148,9 +135,7 @@ const datos = [
             Cómo llegar
           </a>
           <a
-            href={enlaceWhatsApp("Hola Akari, quiero hacer un pedido.")}
-            target="_blank"
-            rel="noopener"
+            href="#carta"
             class="boton boton-rojo gap-2"
           >
             <Icono nombre="whatsapp" clase="size-7 shrink-0" />
@@ -228,8 +213,8 @@ const datos = [
   }
   .globo {
     position: absolute;
-    bottom: 1.25rem;
-    left: 80%;
+    bottom: 0.5rem;
+    left: 85%;
     border: 1px solid rgb(166 16 32 / 0.4);
     border-radius: 1rem 1rem 1rem 0.25rem;
     background: var(--color-blanco);

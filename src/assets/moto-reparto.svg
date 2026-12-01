@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140">
+  <!-- Halo claro, como una calcomanía -->
+  <path fill="#fff1d5" d="M66 22q4-12 18-10l46 6q10 2 10 12l14-3q6-14 20-9 12 6 6 19l-6 8 20 40q22 8 20 30-3 22-25 22-17 0-23-15h-52q-6 17-25 17-21-1-25-20-14-5-10-21 3-12 14-20Z"/>
+  <g stroke="#840c11" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Líneas de velocidad -->
+    <path fill="none" d="M8 62h38M24 78h26M4 94h34"/>
+    <!-- Horquilla, manubrio y espejo -->
+    <path fill="none" d="m163 40 24 66M163 40l-14-2M165 38l9-14"/>
+    <!-- Carrocería -->
+    <path fill="#fbcb21" d="M66 82h46q8 0 10 8l3 10h20q2-34 16-52l13 6q-6 10-6 20 20 8 24 28h-14q-18 2-20 16H92q-3-20-24-20-17 0-24 12H34q2-24 32-28Z"/>
+    <!-- Asiento -->
+    <path fill="#840c11" d="M84 72h34q8 0 8 10H78Z"/>
+    <!-- Faro -->
+    <path fill="#fbcb21" d="M166 36q14-4 14 12l-14 4Z"/>
+    <!-- Caja de reparto -->
+    <path fill="#fbcb21" d="m78 20 52 5q5 1 5 6l-4 38q-1 5-6 5l-52-5q-5-1-5-6l4-38q1-6 6-5Z"/>
+    <path fill="none" d="m73 33 61 6"/>
+    <!-- Ruedas -->
+    <circle fill="#fff1d5" stroke-width="9" cx="68" cy="112" r="15"/>
+    <circle fill="#fff1d5" stroke-width="9" cx="187" cy="112" r="15"/>
+  </g>
+  <!-- Trompo sobre la caja -->
+  <path fill="#a80f1f" d="M89 50c0-8 7-9 15-9s16 2 15 11c-1 8-8 15-16 21-8-7-14-14-14-23Z"/>
+  <path fill="#fbcb21" d="m97 46 15 1-5 16h-5Z"/>
+  <path fill="none" stroke="#fbcb21" stroke-width="2" stroke-linecap="round" d="M105 42v25"/>
+  <path fill="none" stroke="#a80f1f" stroke-width="1.5" d="m99 51 11-1m-10 6 8-1m-7 6 6-1"/>
+</svg>
