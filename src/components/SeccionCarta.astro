@@ -1,17 +1,25 @@
 ---
 import Carta from "./Carta.tsx";
-import Destellos from "./Destellos.astro";
 import Promo from "./Promo.astro";
 ---
 
-<section id="carta" aria-labelledby="titulo-carta" class="sobre-claro bg-crema text-tinta">
+<section
+  id="carta"
+  aria-labelledby="titulo-carta"
+  class="sobre-claro bg-crema text-tinta"
+>
   <div class="contenedor aparece pt-10 pb-4 text-center md:pt-14">
     <div class="relative mx-auto w-fit">
-      <Destellos clase="absolute -left-4 bottom-[calc(100%-0.5rem)]" />
-      <h2 id="titulo-carta" class="text-h2 text-rojo leading-[1.1]">Nuestra carta</h2>
+      <h2 id="titulo-carta" class="text-h2 text-rojo leading-[1.1]">
+        Nuestra carta
+      </h2>
     </div>
-    <p class="mt-3 font-semibold">Elige tu shawarma, arma tu pedido y mándalo por WhatsApp.</p>
-    <p class="mt-1 text-sm">Las fotos son referenciales: el producto y la marca pueden variar.</p>
+    <p class="mt-3 font-semibold">
+      Elige tu shawarma, arma tu pedido y mándalo por WhatsApp.
+    </p>
+    <p class="mt-1 text-sm">
+      Las fotos son referenciales: el producto y la marca pueden variar.
+    </p>
   </div>
   <Promo />
   <div class="pb-16">
