@@ -83,14 +83,6 @@ const datos = [
               {/* El logo completo. */}
               <image href={logo.src} x="5" y="5" width="38" height="38"></image>
             </svg>
-            <span class="globo">
-              <span class="block font-titular text-lg leading-tight text-rojo sm:text-2xl">
-                Akari
-              </span>
-              <span class="block text-xs leading-snug whitespace-nowrap sm:text-sm">
-                Tu Shawarma Favorito
-              </span>
-            </span>
           </span>
           <span class="pista" aria-hidden="true">
             Toca para mover el mapa
@@ -99,9 +91,9 @@ const datos = [
       </div>
 
       <div class="flex flex-col justify-between gap-5 rounded-[2rem] bg-blanco p-4 shadow-lg sm:p-6">
-        <dl class="divide-y-2 divide-amarillo/50">
+        <ul class="divide-y-2 divide-amarillo/50">
           {datos.map((d) => (
-            <div class="flex items-center gap-4 py-4 first:pt-0">
+            <li class="flex items-center gap-4 py-4 first:pt-0">
               <span
                 aria-hidden="true"
                 class="grid size-16 shrink-0 place-items-center rounded-2xl bg-amarillo/55 text-tinta"
@@ -109,14 +101,14 @@ const datos = [
                 <Icono nombre={d.icono} clase="size-9" />
               </span>
               <div>
-                <dt class="font-titular text-dato leading-tight text-rojo">
+                <p class="font-titular text-dato leading-tight text-rojo">
                   {d.titulo}
-                </dt>
-                <dd class="mt-1 text-base">{d.detalle}</dd>
+                </p>
+                <p class="mt-1 text-base">{d.detalle}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </dl>
+        </ul>
         <div class="flex flex-wrap gap-3 *:flex-1 *:whitespace-nowrap max-[22.5rem]:*:px-3 max-[22.5rem]:*:text-base">
           <a
             href={negocio.mapa}
@@ -209,26 +201,6 @@ const datos = [
     display: block;
     height: auto;
     filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.3));
-  }
-  .globo {
-    position: absolute;
-    bottom: 0.5rem;
-    left: 85%;
-    border: 1px solid rgb(166 16 32 / 0.4);
-    border-radius: 1rem 1rem 1rem 0.25rem;
-    background: var(--color-blanco);
-    padding: 0.375rem 0.75rem;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
-  }
-  /* En celular la etiqueta va encima del marcador para que no se corte. */
-  @media (max-width: 30rem) {
-    .globo {
-      bottom: calc(100% + 0.25rem);
-      left: 50%;
-      translate: -50% 0;
-      border-radius: 0.875rem;
-      text-align: center;
-    }
   }
   .pista {
     position: absolute;
