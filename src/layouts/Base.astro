@@ -12,7 +12,7 @@ const { titulo, descripcion } = Astro.props;
 const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imagen = Astro.site ? new URL("/og.jpg", Astro.site).href : "/og.jpg";
 
-// Solo datos confirmados: faltan la dirección y los días de atención.
+// Solo datos confirmados: faltan los días de atención.
 const restaurante = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
@@ -20,7 +20,7 @@ const restaurante = {
   telephone: `+${negocio.whatsapp}`,
   address: { "@type": "PostalAddress", streetAddress: negocio.direccion, addressLocality: negocio.ciudad, addressCountry: "PE" },
   hasMap: negocio.mapa,
-  sameAs: [negocio.instagram],
+  sameAs: [negocio.instagram, negocio.facebook, negocio.tiktok].filter(Boolean),
   ...(url && { url, image: imagen }),
 };
 ---
