@@ -9,7 +9,7 @@ export const negocio = {
   ciudad: "Trujillo",
   whatsapp: "51942768787",
   instagram: "https://www.instagram.com/akarishawarmafusion/", // [CONFIRMAR USUARIO]
-  // [FALTAN ENLACES] Cada red aparece en el pie cuando se completa.
+  // [FALTAN ENLACES] Al completarlos, su icono del pie se vuelve un enlace.
   tiktok: "",
   facebook: "",
   mapa: "https://maps.app.goo.gl/E3KLmUoJ1zReSmLWA",

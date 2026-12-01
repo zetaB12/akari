@@ -16,14 +16,13 @@ const enlaces = [
   { texto: "Contacto", href: enlaceWhatsApp("Hola Akari, tengo una consulta."), externo: true },
 ];
 
-// Cada red aparece solo cuando tiene su enlace en content.ts.
-const redes = (
-  [
-    { icono: "instagram", nombre: "Instagram", href: negocio.instagram },
-    { icono: "tiktok", nombre: "TikTok", href: negocio.tiktok },
-    { icono: "facebook", nombre: "Facebook", href: negocio.facebook },
-  ] as const
-).filter((r) => r.href);
+// Sin enlace en content.ts, el icono se muestra pero no se puede tocar.
+const redes = [
+  { icono: "instagram", nombre: "Instagram", href: negocio.instagram },
+  { icono: "tiktok", nombre: "TikTok", href: negocio.tiktok },
+  { icono: "facebook", nombre: "Facebook", href: negocio.facebook },
+] as const;
+const caja = "grid size-12 place-items-center rounded-xl bg-crema text-tinta";
 
 const sellos = [
   { icono: "hoja", texto: ["Ingredientes", "frescos"] },
@@ -50,9 +49,15 @@ const sellos = [
             {
               redes.map((r) => (
                 <li>
-                  <a href={r.href} target="_blank" rel="noopener" aria-label={r.nombre} class="grid size-12 place-items-center rounded-xl bg-crema text-tinta hover:bg-amarillo">
-                    <Icono nombre={r.icono} clase="size-7" />
-                  </a>
+                  {r.href ? (
+                    <a href={r.href} target="_blank" rel="noopener" aria-label={r.nombre} class:list={[caja, "hover:bg-amarillo"]}>
+                      <Icono nombre={r.icono} clase="size-7" />
+                    </a>
+                  ) : (
+                    <span role="img" aria-label={r.nombre} class={caja}>
+                      <Icono nombre={r.icono} clase="size-7" />
+                    </span>
+                  )}
                 </li>
               ))
             }
