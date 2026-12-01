@@ -1,8 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource/lilita-one/400.css";
-@import "@fontsource/nunito-sans/400.css";
-@import "@fontsource/nunito-sans/600.css";
-@import "@fontsource/nunito-sans/800.css";
+@import "@fontsource/lilita-one/latin-400.css";
+@import "@fontsource/nunito-sans/latin-400.css";
+@import "@fontsource/nunito-sans/latin-600.css";
+@import "@fontsource/nunito-sans/latin-800.css";
 
 @theme {
   --color-rojo: #a80f1f; /* acciones, precios y títulos */
