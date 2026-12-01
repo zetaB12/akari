@@ -19,9 +19,4 @@
     <circle fill="#fff1d5" stroke-width="9" cx="68" cy="112" r="15"/>
     <circle fill="#fff1d5" stroke-width="9" cx="187" cy="112" r="15"/>
   </g>
-  <!-- Trompo sobre la caja -->
-  <path fill="#a80f1f" d="M89 50c0-8 7-9 15-9s16 2 15 11c-1 8-8 15-16 21-8-7-14-14-14-23Z"/>
-  <path fill="#fbcb21" d="m97 46 15 1-5 16h-5Z"/>
-  <path fill="none" stroke="#fbcb21" stroke-width="2" stroke-linecap="round" d="M105 42v25"/>
-  <path fill="none" stroke="#a80f1f" stroke-width="1.5" d="m99 51 11-1m-10 6 8-1m-7 6 6-1"/>
 </svg>

@@ -92,8 +92,10 @@ export default function HojaProducto({ producto }: { producto: Producto }) {
       e.currentTarget.querySelector<HTMLInputElement>("[data-requerido] input:not(:disabled)")?.focus();
       return;
     }
+    // La animación sale del botón de enviar, antes de que la hoja se cierre.
+    const origen = e.currentTarget.querySelector<HTMLElement>("button[type=submit]")?.getBoundingClientRect();
     cerrarHoja();
-    agregarAlPedido(producto.id, opciones, cantidad);
+    agregarAlPedido(producto.id, opciones, cantidad, origen);
   };
 
   const monto = precioUnitario(producto.id, opciones.extras, opciones.sabor) * cantidad;

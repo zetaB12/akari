@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import {
   categorias,
   extras,
@@ -38,7 +38,8 @@ function precioDeTarjeta(p: Producto) {
 
 function Tarjeta({ p }: { p: Producto }) {
   const conHoja = p.shawarma || !!p.sabores;
-  const elegir = () => (conHoja ? abrirHoja(p.id) : agregarAlPedido(p.id, sinOpciones()));
+  const elegir = (e: MouseEvent<HTMLButtonElement>) =>
+    conHoja ? abrirHoja(p.id) : agregarAlPedido(p.id, sinOpciones(), 1, e.currentTarget.getBoundingClientRect());
   const pedible = p.precio !== undefined;
   const enPedido = useEnPedido(p.id);
 

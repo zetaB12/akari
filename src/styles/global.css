@@ -513,18 +513,58 @@
       border-radius: 1.75rem;
     }
   }
-  .dialogo[open] {
-    animation: subir 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    /* La hoja sube con un pequeño rebote y el fondo se enfoca de a poco. */
+    .dialogo[open] {
+      animation: subir 520ms cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+    .dialogo[open]::backdrop {
+      animation: velo 380ms ease-out;
+    }
+    .pedido-completo[open] {
+      animation: subir-total 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* El contenido de la hoja entra en cascada, pieza por pieza. */
+    .hoja[open] form > *,
+    .pedido-completo[open] .lista-entra > * {
+      animation: entra 480ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    .hoja[open] form > :nth-child(2) { animation-delay: 70ms; }
+    .hoja[open] form > :nth-child(3) { animation-delay: 140ms; }
+    .hoja[open] form > :nth-child(n + 4) { animation-delay: 210ms; }
+    .barra-flotante {
+      animation: barra 520ms cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+  }
+  .dialogo::backdrop {
+    backdrop-filter: blur(5px);
   }
   @keyframes subir {
     from {
-      transform: translateY(1.5rem);
-      opacity: 0.6;
+      transform: translateY(2.5rem) scale(0.94);
+      opacity: 0;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .dialogo[open] {
-      animation: none;
+  @keyframes subir-total {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes velo {
+    from {
+      opacity: 0;
+      backdrop-filter: blur(0);
+    }
+  }
+  @keyframes entra {
+    from {
+      transform: translateY(0.75rem);
+      opacity: 0;
+    }
+  }
+  @keyframes barra {
+    from {
+      transform: translateY(100%);
     }
   }
   .cerrar {

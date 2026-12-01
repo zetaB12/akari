@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import { productoPorId, textosPedido } from "../content";
 import * as logica from "./logica";
 import { datosVacios, type Datos } from "./mensaje";
+import { volarAlPedido } from "./vuelo";
 
 const CLAVE = "akari:pedido";
 
@@ -92,6 +93,8 @@ export function agregarAlPedido(
   productoId: string,
   opciones: logica.Opciones,
   cantidad = 1,
+  /** Botón de donde sale la animación hacia "Mi pedido". */
+  origen?: DOMRect,
 ) {
   cargar();
   const antes = logica.unidades(estado.lineas);
@@ -100,6 +103,7 @@ export function agregarAlPedido(
     avisar(`El máximo es ${logica.MAX_CANTIDAD} por producto con las mismas opciones.`);
     return;
   }
+  volarAlPedido(origen);
   const extra = productoId === "shawarma-triple" ? `. ${textosPedido.agregadoTriple}` : "";
   avisar(`Agregado: ${productoPorId(productoId)?.nombre}${extra}`);
 }

@@ -60,8 +60,8 @@ export default function Pedido() {
       </Dialogo>
 
       {n > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-20 bg-tinta p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
-          <button type="button" onClick={verPedido} className="boton boton-amarillo w-full justify-between! px-5!">
+        <div className="barra-flotante fixed inset-x-0 bottom-0 z-20 bg-tinta p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+          <button type="button" data-destino-pedido onClick={verPedido} className="boton boton-amarillo w-full justify-between! px-5!">
             <span>{contarProductos(n)}</span>
             <span className="tabular-nums">{formatoSoles(total(lineas))}</span>
             <span className="underline underline-offset-4">Pedir</span>
