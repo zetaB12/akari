@@ -9,7 +9,9 @@ interface Props {
 const { titulo, descripcion } = Astro.props;
 
 // La imagen para compartir necesita la dirección pública del sitio (SITE_URL).
-const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const url = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).href
+  : undefined;
 const imagen = Astro.site ? new URL("/og.jpg", Astro.site).href : "/og.jpg";
 
 // Solo datos confirmados: faltan los días de atención.
@@ -18,7 +20,12 @@ const restaurante = {
   "@type": "Restaurant",
   name: negocio.nombre,
   telephone: `+${negocio.whatsapp}`,
-  address: { "@type": "PostalAddress", streetAddress: negocio.direccion, addressLocality: negocio.ciudad, addressCountry: "PE" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: negocio.direccion,
+    addressLocality: negocio.ciudad,
+    addressCountry: "PE",
+  },
   hasMap: negocio.mapa,
   sameAs: [negocio.instagram, negocio.facebook, negocio.tiktok].filter(Boolean),
   ...(url && { url, image: imagen }),
@@ -46,7 +53,20 @@ const restaurante = {
     <meta property="og:image:height" content="630" />
     {url && <meta property="og:url" content={url} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(restaurante)} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(restaurante)}
+    />
+    {/* Firma de NEAL.PE (proyecto aparte). */}
+    <script
+      is:inline
+      src="https://neal.pe/signature.js"
+      data-intro="true"
+      data-after="#carga"
+      data-avoid=".barra-flotante"
+      defer
+    ></script>
   </head>
   <body>
     <slot />
