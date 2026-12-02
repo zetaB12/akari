@@ -109,3 +109,12 @@ test("la promo detalla cada shawarma en el mensaje", () => {
   assert.match(m, /Shawarma 2 \(cremas: ninguna\)/);
   assert.match(m, /Incluye: 2 chichas moradas/);
 });
+
+const NL = String.fromCharCode(10);
+test("en versión de prueba el mensaje empieza con la web de origen", () => {
+  const datos = { ...datosVacios, nombre: "Ana", entrega: "recojo" as const };
+  const lineas = agregar([], "shawarma-triple", con());
+  const mensaje = armarMensaje(lineas, datos, "akari.neal.pe");
+  assert.deepEqual(mensaje.split(NL).slice(0, 3), ["*VERSIÓN DE PRUEBA*", "Web: akari.neal.pe", "*Pedido Akari*"]);
+  assert.equal(armarMensaje(lineas, datos, "").split(NL)[0], "*Pedido Akari*");
+});

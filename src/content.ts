@@ -19,6 +19,10 @@ export const negocio = {
   direccion: "Av. Fátima 625",
 };
 
+// Mientras la web sea una prueba (aún no es del negocio), cada pedido sale marcado
+// con "VERSIÓN DE PRUEBA" y la web de la que viene. Pon false al entregarla.
+export const versionPrueba = true;
+
 export const promo = {
   // [CONFIRMAR VIGENCIA] Se muestra solo al cambiar activa a true.
   activa: true,

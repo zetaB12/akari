@@ -1,5 +1,5 @@
 // Datos del pedido, validación y mensaje de WhatsApp. Lógica pura.
-import { extras, cremas, carnes, negocio, productoPorId } from "../content.ts";
+import { extras, cremas, carnes, negocio, productoPorId, versionPrueba } from "../content.ts";
 import { precioBase, total, type Linea } from "./logica.ts";
 
 export type Entrega = "delivery" | "recojo";
@@ -62,9 +62,14 @@ function lineaDelMensaje(l: Linea): string[] {
   return filas;
 }
 
-export function armarMensaje(lineas: Linea[], d: Datos): string {
+/** Web desde la que se arma el pedido (solo en el navegador y solo en versión de prueba). */
+export const origenWeb = () =>
+  versionPrueba && typeof location !== "undefined" ? location.host : "";
+
+export function armarMensaje(lineas: Linea[], d: Datos, origen = origenWeb()): string {
   const delivery = d.entrega === "delivery";
   const filas = [
+    ...(origen ? ["*VERSIÓN DE PRUEBA*", `Web: ${origen}`] : []),
     `*Pedido ${negocio.nombre}*`,
     `Nombre: ${unaLinea(d.nombre)}`,
     `Entrega: ${delivery ? "Delivery" : "Recojo en tienda"}`,
