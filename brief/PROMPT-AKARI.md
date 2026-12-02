@@ -130,7 +130,7 @@ No copies su diseño, textos ni imágenes: solo la arquitectura.
 - Datos: nombre (obligatorio), **Delivery** o **Recojo en tienda**, dirección (obligatoria en delivery), referencia, comentarios. Medios de pago: [MEDIOS DE PAGO]; no mostrar el campo hasta confirmarlos.
 - Delivery: [ZONAS, COSTO Y PEDIDO MÍNIMO]. Mientras falte, decir "El costo de delivery se confirma por WhatsApp".
 - Validaciones con mensajes claros junto a cada campo. Carrito vacío: botón desactivado.
-- Envío con enlace `https://wa.me/51942768787?text=` + `encodeURIComponent(mensaje)`. No afirmar que el pedido fue enviado: el cliente debe pulsar enviar en WhatsApp. No vaciar el carrito automáticamente.
+- Envío con enlace `https://wa.me/51928600705?text=` + `encodeURIComponent(mensaje)`. No afirmar que el pedido fue enviado: el cliente debe pulsar enviar en WhatsApp. No vaciar el carrito automáticamente.
 
 Formato del mensaje:
 
