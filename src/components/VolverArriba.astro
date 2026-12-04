@@ -2,7 +2,7 @@
 import Icono from "./Icono.astro";
 ---
 
-{/* Aparece al bajar un poco y devuelve al inicio de una vez. */}
+{/* Aparece al recorrer el 75 % de la página y devuelve al inicio de una vez. */}
 <button type="button" id="volver-arriba" class="boton boton-amarillo volver-arriba" aria-label="Volver arriba" tabindex="-1">
   <Icono nombre="arriba" clase="size-6" />
 </button>
@@ -51,7 +51,9 @@ import Icono from "./Icono.astro";
   if (boton) {
     let visible = false;
     const revisar = () => {
-      const ahora = window.scrollY > 700;
+      // Cuánto se ha recorrido de la página: 0 arriba del todo, 1 al final.
+      const recorrible = document.documentElement.scrollHeight - window.innerHeight;
+      const ahora = recorrible > 0 && window.scrollY / recorrible >= 0.75;
       if (ahora === visible) return;
       visible = ahora;
       boton.classList.toggle("visible", ahora);
