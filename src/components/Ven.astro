@@ -3,7 +3,7 @@ import logo from "../assets/logo.svg";
 import Icono from "./Icono.astro";
 import { negocio, textosPedido } from "../content";
 
-// Lo que va entre [CORCHETES] está sin confirmar y no se muestra.
+// Lo que va entre [CORCHETES] está sin confirmar y no se muestra
 const direccion = negocio.direccion.startsWith("[")
   ? ""
   : `${negocio.direccion}, `;
@@ -81,7 +81,7 @@ const datos = [
                 stroke-width="2"
               ></path>
               {/* El logo completo. */}
-              <image href={logo.src} x="5" y="5" width="38" height="38"></image>
+              <image href={logo.src} x="5" y="5" width="38" height="38" />
             </svg>
           </span>
           <span class="pista" aria-hidden="true">
@@ -126,10 +126,7 @@ const datos = [
             </svg>
             Cómo llegar
           </a>
-          <a
-            href="#carta"
-            class="boton boton-amarillo gap-2"
-          >
+          <a href="#carta" class="boton boton-amarillo gap-2">
             Ver la carta
             <svg
               viewBox="0 0 24 24"
